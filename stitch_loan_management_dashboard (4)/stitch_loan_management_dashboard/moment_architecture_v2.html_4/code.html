@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Moment — Salas de Comunidad Verificadas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+:root {
+  --ink: #0d0f12;
+  --paper: #f8f5f0;
+  --warm: #1a1614;
+  --surface: #12100e;
+  --edge: #2a2520;
+  --gold: #c9a84c;
+  --gold2: #e8c97a;
+  --red: #c0392b;
+  --teal: #1a7a6e;
+  --blue: #1e4d8c;
+  --muted: #8a8278;
+  --text: #e8e2d8;
+  --subtext: #b5afa6;
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'Playfair Display', serif;
+  --sans: 'Space Grotesk', sans-serif;
+}
+body {
+  background-color: var(--ink);
+  color: var(--text);
+  font-family: var(--sans);
+}body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+.font-serif { font-family: var(--serif); }
+.font-mono { font-family: var(--mono); }
+.font-sans { font-family: var(--sans); }
+.text-gold { color: var(--gold); }
+.text-gold2 { color: var(--gold2); }
+.text-muted { color: var(--muted); }
+.text-subtext { color: var(--subtext); }
+.bg-surface { background-color: var(--surface); }
+.border-edge { border-color: var(--edge); }
+.h-rule { height: 1px; background: var(--edge); width: 100%; }.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+<header class="pt-12 pb-8 border-b border-[#2a2520] relative z-10">
+<div class="max-w-[1380px] mx-auto px-6 md:px-10">
+<div class="flex items-center gap-4 text-[10px] tracking-[4px] uppercase text-[#c9a84c] mb-5 font-mono">
+<div class="w-10 h-[1px] bg-[#c9a84c]"></div>
+<span>Comunidad Verificada</span>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-serif text-5xl md:text-7xl font-black leading-[0.9] tracking-[-2px] text-[#f8f5f0] mb-2">
+<em>Moment</em><br/>Community Rooms
+            </h1>
+<p class="font-mono text-xs tracking-widest text-[#8a8278] uppercase mt-4">
+            Debate Inteligente · Moderación Activa · Latam
+            </p>
+</div>
+<div class="hidden md:flex gap-8">
+<div class="text-right">
+<div class="font-mono text-[9px] uppercase tracking-widest text-[#8a8278] mb-1">Usuarios Online</div>
+<div class="font-mono text-xl text-[#c9a84c] font-bold">4,821</div>
+</div>
+<div class="text-right">
+<div class="font-mono text-[9px] uppercase tracking-widest text-[#8a8278] mb-1">Threads Activos</div>
+<div class="font-mono text-xl text-[#e8e2d8] font-bold">142</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div class="sticky top-0 z-50 bg-[#0d0f12]/95 backdrop-blur-md border-b border-[#2a2520]">
+<div class="max-w-[1380px] mx-auto px-6 md:px-10">
+<div class="flex overflow-x-auto no-scrollbar gap-8">
+<button class="py-4 font-mono text-[11px] tracking-[1.5px] uppercase text-[#c9a84c] border-b-2 border-[#c9a84c]">Salas Activas</button>
+<button class="py-4 font-mono text-[11px] tracking-[1.5px] uppercase text-[#8a8278] hover:text-[#e8e2d8] transition-colors">Mis Debates</button>
+<button class="py-4 font-mono text-[11px] tracking-[1.5px] uppercase text-[#8a8278] hover:text-[#e8e2d8] transition-colors">Guardados</button>
+<button class="py-4 font-mono text-[11px] tracking-[1.5px] uppercase text-[#8a8278] hover:text-[#e8e2d8] transition-colors">Reglas</button>
+</div>
+</div>
+</div>
+<main class="flex-grow max-w-[1380px] mx-auto px-6 md:px-10 py-10 w-full">
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+<div class="lg:col-span-3 space-y-4">
+<div class="flex flex-wrap items-center justify-between mb-6 pb-4 border-b border-[#2a2520]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#c9a84c]">forum</span>
+<h2 class="font-mono text-sm tracking-widest uppercase text-[#e8e2d8]">Discusiones recientes</h2>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-3 py-1.5 border border-[#2a2520] rounded bg-[#12100e] text-[#b5afa6] hover:border-[#c9a84c] transition-colors text-[10px] uppercase font-mono tracking-wider">
+<span class="material-symbols-outlined text-[14px]">filter_list</span> Filtrar
+            </button>
+<button class="flex items-center gap-2 px-3 py-1.5 border border-[#2a2520] rounded bg-[#12100e] text-[#b5afa6] hover:border-[#c9a84c] transition-colors text-[10px] uppercase font-mono tracking-wider">
+<span class="material-symbols-outlined text-[14px]">sort</span> Recientes
+            </button>
+</div>
+</div>
+<article class="group relative bg-[#12100e] border border-[#2a2520] hover:border-[#c9a84c]/40 transition-all duration-300 rounded-sm p-5 md:p-6">
+<div class="flex flex-col md:flex-row gap-6">
+<div class="flex md:flex-col items-center md:items-start gap-4 md:w-24 shrink-0 border-b md:border-b-0 md:border-r border-[#2a2520] pb-4 md:pb-0 md:pr-4">
+<div class="text-center md:text-left">
+<span class="block font-mono text-[10px] text-[#8a8278] uppercase tracking-wider mb-1">Actividad</span>
+<div class="flex items-center gap-1 text-[#4ecdc4]">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span class="font-mono text-xs font-bold">Alta</span>
+</div>
+</div>
+<div class="text-center md:text-left">
+<span class="block font-mono text-[10px] text-[#8a8278] uppercase tracking-wider mb-1">Score</span>
+<div class="inline-flex px-2 py-0.5 border border-[#c9a84c]/30 bg-[#c9a84c]/10 text-[#c9a84c] text-[10px] font-mono rounded-sm">
+                        98/100
+                    </div>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex flex-wrap items-center gap-3 mb-2">
+<span class="px-2 py-0.5 text-[9px] uppercase tracking-wider font-mono border border-[#1e4d8c]/40 bg-[#1e4d8c]/10 text-[#6faee8] rounded-sm">Tecnología</span>
+<span class="flex items-center gap-1 text-[10px] text-[#8a8278] font-mono">
+<span class="w-1.5 h-1.5 rounded-full bg-[#c9a84c]"></span>
+                        En vivo
+                    </span>
+<span class="text-[10px] text-[#8a8278] font-mono ml-auto">hace 12 min</span>
+</div>
+<h3 class="font-serif text-xl md:text-2xl text-[#f8f5f0] font-bold leading-tight mb-3 group-hover:text-[#c9a84c] transition-colors cursor-pointer">
+                    Impacto de la regulación de IA en el desarrollo de software en LATAM
+                </h3>
+<p class="text-sm text-[#b5afa6] line-clamp-2 leading-relaxed mb-4 font-sans">
+                    Análisis profundo sobre cómo las nuevas normativas de la UE podrían influir indirectamente en las startups tecnológicas de México y Colombia. Discusión centrada en la fuga de talentos y adaptación legal.
+                </p>
+<div class="flex items-center justify-between pt-4 border-t border-[#2a2520]/50">
+<div class="flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-[#2a2520] border border-[#12100e] flex items-center justify-center text-[8px] text-[#8a8278] font-mono">MJ</div>
+<div class="w-6 h-6 rounded-full bg-[#333] border border-[#12100e] flex items-center justify-center text-[8px] text-[#8a8278] font-mono">LA</div>
+<div class="w-6 h-6 rounded-full bg-[#c9a84c] border border-[#12100e] flex items-center justify-center text-[8px] text-[#12100e] font-mono font-bold">+5</div>
+</div>
+<span class="text-[10px] text-[#8a8278] font-mono">8 participantes activos</span>
+</div>
+<button class="text-[10px] uppercase tracking-widest text-[#c9a84c] hover:text-[#f8f5f0] font-mono transition-colors flex items-center gap-1">
+                        Unirse <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<article class="group relative bg-[#12100e] border border-[#2a2520] hover:border-[#c9a84c]/40 transition-all duration-300 rounded-sm p-5 md:p-6">
+<div class="flex flex-col md:flex-row gap-6">
+<div class="flex md:flex-col items-center md:items-start gap-4 md:w-24 shrink-0 border-b md:border-b-0 md:border-r border-[#2a2520] pb-4 md:pb-0 md:pr-4">
+<div class="text-center md:text-left">
+<span class="block font-mono text-[10px] text-[#8a8278] uppercase tracking-wider mb-1">Actividad</span>
+<div class="flex items-center gap-1 text-[#e8e2d8]">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+<span class="font-mono text-xs">Media</span>
+</div>
+</div>
+<div class="text-center md:text-left">
+<span class="block font-mono text-[10px] text-[#8a8278] uppercase tracking-wider mb-1">Score</span>
+<div class="inline-flex px-2 py-0.5 border border-[#1a7a6e]/30 bg-[#1a7a6e]/10 text-[#4ecdc4] text-[10px] font-mono rounded-sm">
+                        Verified
+                    </div>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex flex-wrap items-center gap-3 mb-2">
+<span class="px-2 py-0.5 text-[9px] uppercase tracking-wider font-mono border border-[#c0392b]/40 bg-[#c0392b]/10 text-[#e07060] rounded-sm">Economía</span>
+<span class="text-[10px] text-[#8a8278] font-mono ml-auto">hace 45 min</span>
+</div>
+<h3 class="font-serif text-xl md:text-2xl text-[#f8f5f0] font-bold leading-tight mb-3 group-hover:text-[#c9a84c] transition-colors cursor-pointer">
+                    Mercados emergentes: El rebote del Real Brasileño
+                </h3>
+<p class="text-sm text-[#b5afa6] line-clamp-2 leading-relaxed mb-4 font-sans">
+                    Hilo oficial para discutir los últimos reportes financieros del Banco Central de Brasil. Se requiere citar fuentes para gráficas.
+                </p>
+<div class="flex items-center justify-between pt-4 border-t border-[#2a2520]/50">
+<div class="flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-[#1e4d8c] border border-[#12100e] flex items-center justify-center text-[8px] text-white font-mono">R</div>
+<div class="w-6 h-6 rounded-full bg-[#2a2520] border border-[#12100e] flex items-center justify-center text-[8px] text-[#8a8278] font-mono">T</div>
+</div>
+<span class="text-[10px] text-[#8a8278] font-mono">12 comentarios</span>
+</div>
+<button class="text-[10px] uppercase tracking-widest text-[#8a8278] hover:text-[#f8f5f0] font-mono transition-colors flex items-center gap-1">
+                        Leer <span class="material-symbols-outlined text-[12px]">visibility</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<article class="group relative bg-[#12100e] border border-[#2a2520] hover:border-[#c9a84c]/40 transition-all duration-300 rounded-sm p-5 md:p-6 opacity-75 hover:opacity-100">
+<div class="flex flex-col md:flex-row gap-6">
+<div class="flex md:flex-col items-center md:items-start gap-4 md:w-24 shrink-0 border-b md:border-b-0 md:border-r border-[#2a2520] pb-4 md:pb-0 md:pr-4">
+<div class="text-center md:text-left">
+<span class="block font-mono text-[10px] text-[#8a8278] uppercase tracking-wider mb-1">Actividad</span>
+<div class="flex items-center gap-1 text-[#8a8278]">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+<span class="font-mono text-xs">Baja</span>
+</div>
+</div>
+<div class="text-center md:text-left">
+<span class="block font-mono text-[10px] text-[#8a8278] uppercase tracking-wider mb-1">Score</span>
+<div class="inline-flex px-2 py-0.5 border border-[#8a8278]/30 bg-[#8a8278]/10 text-[#b5afa6] text-[10px] font-mono rounded-sm">
+                        N/A
+                    </div>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex flex-wrap items-center gap-3 mb-2">
+<span class="px-2 py-0.5 text-[9px] uppercase tracking-wider font-mono border border-[#1a7a6e]/40 bg-[#1a7a6e]/10 text-[#4ecdc4] rounded-sm">Ciencia</span>
+<span class="text-[10px] text-[#8a8278] font-mono ml-auto">hace 3h</span>
+</div>
+<h3 class="font-serif text-xl md:text-2xl text-[#f8f5f0] font-bold leading-tight mb-3 group-hover:text-[#c9a84c] transition-colors cursor-pointer">
+                    Avances en fusión nuclear: ¿Hito real o hype mediático?
+                </h3>
+<p class="text-sm text-[#b5afa6] line-clamp-2 leading-relaxed mb-4 font-sans">
+                    Revisión de los papers publicados en Nature esta semana. Buscamos físicos para validar la interpretación de los datos energéticos.
+                </p>
+<div class="flex items-center justify-between pt-4 border-t border-[#2a2520]/50">
+<div class="flex items-center gap-4">
+<span class="text-[10px] text-[#8a8278] font-mono">Archivo de lectura</span>
+</div>
+<button class="text-[10px] uppercase tracking-widest text-[#8a8278] hover:text-[#f8f5f0] font-mono transition-colors flex items-center gap-1">
+                        Leer <span class="material-symbols-outlined text-[12px]">visibility</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+</div>
+<div class="lg:col-span-1 space-y-6">
+<div class="bg-[#1a1614]/50 border border-[#2a2520] p-5 rounded-sm">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#c9a84c] to-[#12100e] p-[1px]">
+<div class="w-full h-full rounded-full bg-[#12100e] flex items-center justify-center">
+<span class="font-serif text-[#c9a84c] font-bold italic">M</span>
+</div>
+</div>
+<div>
+<div class="font-mono text-[10px] text-[#8a8278] uppercase tracking-wider">Tu perfil</div>
+<div class="font-bold text-[#e8e2d8] text-sm">Analista Senior</div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[11px] font-mono text-[#b5afa6]">
+<span>Reputación</span>
+<span class="text-[#c9a84c]">Top 5%</span>
+</div>
+<div class="w-full h-1 bg-[#2a2520] rounded-full overflow-hidden">
+<div class="h-full bg-[#c9a84c] w-[85%]"></div>
+</div>
+<div class="flex justify-between text-[11px] font-mono text-[#b5afa6] pt-1">
+<span>Moderación</span>
+<span class="text-[#4ecdc4]">Impecable</span>
+</div>
+</div>
+</div>
+<div class="bg-[#12100e] border border-[#2a2520] p-5 rounded-sm">
+<div class="flex items-center gap-2 mb-4 pb-3 border-b border-[#2a2520]">
+<span class="material-symbols-outlined text-[#c9a84c] text-sm">auto_awesome</span>
+<h4 class="font-mono text-[10px] uppercase tracking-widest text-[#8a8278]">Sugerido por IA</h4>
+</div>
+<ul class="space-y-4">
+<li class="group cursor-pointer">
+<div class="flex justify-between items-start mb-1">
+<h5 class="text-[#e8e2d8] font-bold text-sm group-hover:text-[#c9a84c] transition-colors">Arquitectura Sostenible</h5>
+<span class="text-[9px] font-mono text-[#4ecdc4] border border-[#1a7a6e]/30 px-1 rounded bg-[#1a7a6e]/10">98% match</span>
+</div>
+<p class="text-xs text-[#8a8278] leading-relaxed line-clamp-2">
+                    Debates sobre nuevos materiales y urbanismo en ciudades densas.
+                </p>
+<div class="mt-2 flex items-center gap-2">
+<button class="text-[9px] font-mono uppercase text-[#c9a84c] border border-[#c9a84c]/30 px-2 py-0.5 rounded hover:bg-[#c9a84c] hover:text-[#12100e] transition-colors">
+                        Unirse
+                    </button>
+<span class="text-[9px] text-[#8a8278] font-mono">1.2k miembros</span>
+</div>
+</li>
+<li class="group cursor-pointer pt-3 border-t border-[#2a2520]/50">
+<div class="flex justify-between items-start mb-1">
+<h5 class="text-[#e8e2d8] font-bold text-sm group-hover:text-[#c9a84c] transition-colors">Fintech Policy</h5>
+<span class="text-[9px] font-mono text-[#4ecdc4] border border-[#1a7a6e]/30 px-1 rounded bg-[#1a7a6e]/10">85% match</span>
+</div>
+<p class="text-xs text-[#8a8278] leading-relaxed line-clamp-2">
+                    Regulación bancaria y criptoactivos en el mercado hispano.
+                </p>
+<div class="mt-2 flex items-center gap-2">
+<button class="text-[9px] font-mono uppercase text-[#c9a84c] border border-[#c9a84c]/30 px-2 py-0.5 rounded hover:bg-[#c9a84c] hover:text-[#12100e] transition-colors">
+                        Unirse
+                    </button>
+<span class="text-[9px] text-[#8a8278] font-mono">850 miembros</span>
+</div>
+</li>
+</ul>
+</div>
+<div class="bg-[#12100e] border border-[#2a2520] p-5 rounded-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-[#1e4d8c]/20 to-transparent pointer-events-none"></div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-[#6faee8] text-sm">shield</span>
+<h4 class="font-mono text-[10px] uppercase tracking-widest text-[#8a8278]">Estado del sistema</h4>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs">
+<span class="text-[#b5afa6]">Nivel de Spam</span>
+<span class="font-mono text-[#4ecdc4]">0.2% (Bajo)</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-[#b5afa6]">Fact-Checking AI</span>
+<span class="font-mono text-[#c9a84c]">Activo</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-[#b5afa6]">Cola de reportes</span>
+<span class="font-mono text-[#e8e2d8]">Vacia</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-[#2a2520]">
+<p class="text-[10px] text-[#8a8278] italic leading-relaxed">
+                "La calidad del debate depende de la veracidad de las fuentes."
+             </p>
+</div>
+</div>
+<div class="p-4 border border-[#c0392b]/20 bg-[#c0392b]/5 rounded-sm">
+<h4 class="font-mono text-[10px] uppercase tracking-widest text-[#e07060] mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[12px]">gavel</span> Reglas rápidas
+         </h4>
+<ul class="list-disc list-inside text-[11px] text-[#b5afa6] space-y-1">
+<li>Cita fuentes primarias.</li>
+<li>Sin ad-hominem.</li>
+<li>Mantén el tema del hilo.</li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+<footer class="border-t border-[#2a2520] mt-auto py-8">
+<div class="max-w-[1380px] mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-[10px] font-mono text-[#8a8278] uppercase tracking-widest">
+            Moment Intelligence System v1.0
+        </div>
+<div class="flex gap-6">
+<a class="text-[10px] font-mono text-[#8a8278] hover:text-[#c9a84c] uppercase tracking-widest transition-colors" href="#">Privacidad</a>
+<a class="text-[10px] font-mono text-[#8a8278] hover:text-[#c9a84c] uppercase tracking-widest transition-colors" href="#">Términos</a>
+<a class="text-[10px] font-mono text-[#8a8278] hover:text-[#c9a84c] uppercase tracking-widest transition-colors" href="#">Soporte</a>
+</div>
+</div>
+</footer>
+
+</body></html>

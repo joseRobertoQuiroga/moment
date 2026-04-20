@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Moment — Memoria &amp; Ledger</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+:root {
+  --ink: #0d0f12;
+  --paper: #f8f5f0;
+  --warm: #1a1614;
+  --surface: #12100e;
+  --surface-highlight: #1a1816;
+  --edge: #2a2520;
+  --gold: #c9a84c;
+  --gold-dim: rgba(201, 168, 76, 0.15);
+  --gold2: #e8c97a;
+  --red: #c0392b;
+  --teal: #1a7a6e;
+  --blue: #1e4d8c;
+  --indigo: #4338ca;
+  --muted: #8a8278;
+  --text: #e8e2d8;
+  --subtext: #b5afa6;
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'Playfair Display', serif;
+  --sans: 'Space Grotesk', sans-serif;
+}
+body {
+  background-color: var(--ink);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+.font-serif { font-family: var(--serif); }
+.font-mono { font-family: var(--mono); }
+.font-sans { font-family: var(--sans); }
+.text-gold { color: var(--gold); }
+.text-gold2 { color: var(--gold2); }
+.bg-gold-dim { background-color: var(--gold-dim); }
+.border-gold-dim { border-color: var(--gold-dim); }
+.border-edge { border-color: var(--edge); }
+.bg-surface { background-color: var(--surface); }
+.bg-surface-highlight { background-color: var(--surface-highlight); }.ledger-grid {
+  display: grid;
+  grid-template-columns: 80px 1fr 120px 120px;
+}.dot { @apply w-1.5 h-1.5 rounded-full inline-block mr-1; }
+.dot-work { @apply bg-blue-600; }
+.dot-study { @apply bg-teal-600; }
+.dot-hobby { @apply bg-amber-600; }
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+</style>
+</head>
+<body class="antialiased selection:bg-[#c9a84c] selection:text-[#0d0f12]">
+<header class="border-b border-edge sticky top-0 z-50 bg-[#0d0f12]/95 backdrop-blur-md">
+<div class="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-8">
+<h1 class="font-serif italic text-2xl tracking-tighter text-white">Moment <span class="not-italic text-xs font-mono tracking-widest text-gold ml-2 uppercase opacity-80">Memory</span></h1>
+<nav class="hidden md:flex gap-1">
+<a class="px-4 py-1.5 text-[11px] font-mono uppercase tracking-widest text-gold border border-gold/20 bg-gold/5 rounded-sm" href="#">Calendario</a>
+<a class="px-4 py-1.5 text-[11px] font-mono uppercase tracking-widest text-[#8a8278] hover:text-[#e8e2d8] transition-colors" href="#">Feed</a>
+<a class="px-4 py-1.5 text-[11px] font-mono uppercase tracking-widest text-[#8a8278] hover:text-[#e8e2d8] transition-colors" href="#">Comunidades</a>
+<a class="px-4 py-1.5 text-[11px] font-mono uppercase tracking-widest text-[#8a8278] hover:text-[#e8e2d8] transition-colors" href="#">Archivo</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center gap-3 text-xs font-mono text-[#8a8278]">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-600"></span> Trabajo</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-teal-600"></span> Estudio</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-600"></span> Hobby</span>
+</div>
+<div class="h-8 w-[1px] bg-edge"></div>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface border border-edge flex items-center justify-center text-[#e8e2d8] font-serif italic font-bold">JD</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-4 min-h-[calc(100vh-64px)]">
+<div class="lg:col-span-3 border-r border-edge flex flex-col">
+<div class="p-6 border-b border-edge flex items-center justify-between bg-surface">
+<div>
+<h2 class="font-serif text-3xl font-bold text-[#e8e2d8]">Octubre 2023</h2>
+<p class="font-mono text-[10px] tracking-[3px] uppercase text-gold mt-1">Ledger de consumo informativo</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 border border-edge hover:border-gold/50 flex items-center justify-center text-[#8a8278] hover:text-gold transition-all rounded-sm">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="px-4 h-9 border border-edge hover:border-gold/50 flex items-center justify-center font-mono text-xs text-[#e8e2d8] hover:text-gold transition-all rounded-sm">
+            HOY
+          </button>
+<button class="w-9 h-9 border border-edge hover:border-gold/50 flex items-center justify-center text-[#8a8278] hover:text-gold transition-all rounded-sm">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-7 border-b border-edge bg-[#0d0f12]">
+<div class="h-10 border-r border-b border-edge flex items-center justify-center font-mono text-[10px] uppercase text-[#8a8278] tracking-widest">Dom</div>
+<div class="h-10 border-r border-b border-edge flex items-center justify-center font-mono text-[10px] uppercase text-[#8a8278] tracking-widest">Lun</div>
+<div class="h-10 border-r border-b border-edge flex items-center justify-center font-mono text-[10px] uppercase text-[#8a8278] tracking-widest">Mar</div>
+<div class="h-10 border-r border-b border-edge flex items-center justify-center font-mono text-[10px] uppercase text-[#8a8278] tracking-widest">Mié</div>
+<div class="h-10 border-r border-b border-edge flex items-center justify-center font-mono text-[10px] uppercase text-[#8a8278] tracking-widest">Jue</div>
+<div class="h-10 border-r border-b border-edge flex items-center justify-center font-mono text-[10px] uppercase text-[#8a8278] tracking-widest">Vie</div>
+<div class="h-10 border-b border-edge flex items-center justify-center font-mono text-[10px] uppercase text-[#8a8278] tracking-widest">Sáb</div>
+<div class="h-32 border-r border-b border-edge bg-surface-highlight/30"></div>
+<div class="h-32 border-r border-b border-edge bg-surface-highlight/30"></div>
+<div class="h-32 border-r border-b border-edge p-3 relative hover:bg-surface-highlight transition-colors cursor-pointer group">
+<span class="font-mono text-xs text-[#8a8278] group-hover:text-gold">01</span>
+</div>
+<div class="h-32 border-r border-b border-edge p-3 relative hover:bg-surface-highlight transition-colors cursor-pointer group">
+<span class="font-mono text-xs text-[#8a8278] group-hover:text-gold">02</span>
+<div class="mt-2 flex flex-wrap gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-blue-600"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-blue-600"></div>
+</div>
+</div>
+<div class="h-32 border-r border-b border-edge p-3 relative hover:bg-surface-highlight transition-colors cursor-pointer group">
+<span class="font-mono text-xs text-[#8a8278] group-hover:text-gold">03</span>
+<div class="mt-2 flex flex-wrap gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-amber-600"></div>
+</div>
+</div>
+<div class="h-32 border-r border-b border-edge p-3 relative hover:bg-surface-highlight transition-colors cursor-pointer group">
+<span class="font-mono text-xs text-[#8a8278] group-hover:text-gold">04</span>
+</div>
+<div class="h-32 border-b border-edge p-3 relative hover:bg-surface-highlight transition-colors cursor-pointer group">
+<span class="font-mono text-xs text-[#8a8278] group-hover:text-gold">05</span>
+<div class="mt-2 flex flex-wrap gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-teal-600"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-teal-600"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-blue-600"></div>
+</div>
+</div>
+<div class="h-32 border-r border-b border-edge p-3 relative hover:bg-surface-highlight transition-colors cursor-pointer group">
+<span class="font-mono text-xs text-[#8a8278] group-hover:text-gold">06</span>
+</div>
+<div class="h-32 border-r border-b border-edge p-3 relative hover:bg-surface-highlight transition-colors cursor-pointer group">
+<span class="font-mono text-xs text-[#8a8278] group-hover:text-gold">07</span>
+<div class="mt-2 flex flex-wrap gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-amber-600"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-amber-600"></div>
+</div>
+</div>
+<div class="h-32 border-r border-b border-edge p-3 relative hover:bg-surface-highlight transition-colors cursor-pointer group">
+<span class="font-mono text-xs text-[#8a8278] group-hover:text-gold">08</span>
+<div class="mt-2 flex flex-wrap gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-blue-600"></div>
+</div>
+</div>
+<div class="h-32 border-r border-b border-edge p-3 relative hover:bg-surface-highlight transition-colors cursor-pointer group">
+<span class="font-mono text-xs text-[#8a8278] group-hover:text-gold">09</span>
+</div>
+<div class="h-32 border-r border-b border-edge p-3 relative bg-surface-highlight/10 ring-1 ring-inset ring-gold/20 hover:bg-surface-highlight transition-colors cursor-pointer group">
+<span class="font-mono text-xs text-gold font-bold">10</span>
+<div class="mt-2 flex flex-wrap gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-blue-600"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-teal-600"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-amber-600"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-amber-600"></div>
+</div>
+</div>
+<div class="h-32 border-r border-b border-edge p-3 relative hover:bg-surface-highlight transition-colors cursor-pointer group">
+<span class="font-mono text-xs text-[#8a8278] group-hover:text-gold">11</span>
+</div>
+<div class="h-32 border-b border-edge p-3 relative hover:bg-surface-highlight transition-colors cursor-pointer group">
+<span class="font-mono text-xs text-[#8a8278] group-hover:text-gold">12</span>
+<div class="mt-2 flex flex-wrap gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-teal-600"></div>
+</div>
+</div>
+<div class="h-32 border-r border-b border-edge p-3"><span class="font-mono text-xs text-[#8a8278]">13</span></div>
+<div class="h-32 border-r border-b border-edge p-3"><span class="font-mono text-xs text-[#8a8278]">14</span></div>
+<div class="h-32 border-r border-b border-edge p-3"><span class="font-mono text-xs text-[#8a8278]">15</span></div>
+<div class="h-32 border-r border-b border-edge p-3"><span class="font-mono text-xs text-[#8a8278]">16</span></div>
+<div class="h-32 border-r border-b border-edge p-3"><span class="font-mono text-xs text-[#8a8278]">17</span></div>
+<div class="h-32 border-r border-b border-edge p-3"><span class="font-mono text-xs text-[#8a8278]">18</span></div>
+<div class="h-32 border-b border-edge p-3"><span class="font-mono text-xs text-[#8a8278]">19</span></div>
+</div>
+<div class="flex-1 bg-surface p-6 overflow-y-auto">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 border border-gold/30 rounded-sm bg-gold/5 flex flex-col items-center justify-center text-gold">
+<span class="font-mono text-[10px] uppercase">OCT</span>
+<span class="font-serif text-xl font-bold">10</span>
+</div>
+<div>
+<h3 class="font-mono text-xs uppercase tracking-widest text-[#8a8278]">Registro Diario</h3>
+<p class="text-[#e8e2d8] text-lg font-serif italic">Resumen de Actividad</p>
+</div>
+<div class="ml-auto flex gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 border border-edge rounded-sm hover:border-gold/30 text-xs font-mono text-[#b5afa6] hover:text-gold transition-colors">
+<span class="material-symbols-outlined text-[14px]">edit_note</span>
+              Añadir Nota
+            </button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-4 pb-3 border-b border-edge mb-2 font-mono text-[9px] uppercase tracking-widest text-[#8a8278]">
+<div class="col-span-1">Hora</div>
+<div class="col-span-1">Tipo</div>
+<div class="col-span-6">Contenido / Nota</div>
+<div class="col-span-2">Etiqueta</div>
+<div class="col-span-2 text-right">Tiempo</div>
+</div>
+<div class="space-y-1">
+<div class="grid grid-cols-12 gap-4 py-3 border-b border-edge/40 items-start hover:bg-surface-highlight/50 transition-colors group cursor-pointer">
+<div class="col-span-1 font-mono text-xs text-[#8a8278]">08:45</div>
+<div class="col-span-1"><span class="material-symbols-outlined text-[16px] text-[#e8e2d8]">article</span></div>
+<div class="col-span-6">
+<h4 class="text-sm font-medium text-[#e8e2d8] group-hover:text-gold transition-colors">La crisis de semiconductores en 2024</h4>
+<p class="text-xs text-[#8a8278] mt-1 font-mono">Financial Times via Reuters</p>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-blue-900/20 border border-blue-900/40 text-[9px] font-mono uppercase tracking-wide text-blue-400">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Trabajo
+              </span>
+</div>
+<div class="col-span-2 text-right font-mono text-xs text-[#8a8278]">8 min</div>
+</div>
+<div class="grid grid-cols-12 gap-4 py-3 border-b border-edge/40 items-start hover:bg-surface-highlight/50 transition-colors group cursor-pointer">
+<div class="col-span-1 font-mono text-xs text-[#8a8278]">12:30</div>
+<div class="col-span-1"><span class="material-symbols-outlined text-[16px] text-gold">sticky_note_2</span></div>
+<div class="col-span-6">
+<div class="bg-surface-highlight border-l-2 border-gold p-3 rounded-r-sm">
+<p class="text-xs text-[#b5afa6] italic leading-relaxed">"Importante revisar la sección sobre ASML y las nuevas regulaciones de exportación europeas. Podría impactar en el Q4."</p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-blue-900/20 border border-blue-900/40 text-[9px] font-mono uppercase tracking-wide text-blue-400">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Trabajo
+              </span>
+</div>
+<div class="col-span-2 text-right font-mono text-xs text-[#8a8278]">—</div>
+</div>
+<div class="grid grid-cols-12 gap-4 py-3 border-b border-edge/40 items-start hover:bg-surface-highlight/50 transition-colors group cursor-pointer">
+<div class="col-span-1 font-mono text-xs text-[#8a8278]">18:15</div>
+<div class="col-span-1"><span class="material-symbols-outlined text-[16px] text-[#e8e2d8]">headphones</span></div>
+<div class="col-span-6">
+<h4 class="text-sm font-medium text-[#e8e2d8] group-hover:text-gold transition-colors">Podcast: Arquitectura Sostenible #42</h4>
+<p class="text-xs text-[#8a8278] mt-1 font-mono">Audio generated by Moment</p>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-amber-900/20 border border-amber-900/40 text-[9px] font-mono uppercase tracking-wide text-amber-400">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Hobby
+              </span>
+</div>
+<div class="col-span-2 text-right font-mono text-xs text-[#8a8278]">24 min</div>
+</div>
+<div class="grid grid-cols-12 gap-4 py-3 border-b border-edge/40 items-start hover:bg-surface-highlight/50 transition-colors group cursor-pointer">
+<div class="col-span-1 font-mono text-xs text-[#8a8278]">20:00</div>
+<div class="col-span-1"><span class="material-symbols-outlined text-[16px] text-[#e8e2d8]">article</span></div>
+<div class="col-span-6">
+<h4 class="text-sm font-medium text-[#e8e2d8] group-hover:text-gold transition-colors">Go 1.22 Release Notes</h4>
+<p class="text-xs text-[#8a8278] mt-1 font-mono">Go Blog</p>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-teal-900/20 border border-teal-900/40 text-[9px] font-mono uppercase tracking-wide text-teal-400">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span> Estudio
+              </span>
+</div>
+<div class="col-span-2 text-right font-mono text-xs text-[#8a8278]">15 min</div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-1 bg-[#0a0c0e] flex flex-col h-full border-l border-edge">
+<div class="p-6 border-b border-edge">
+<h2 class="font-serif text-xl font-bold text-[#e8e2d8] mb-1">Memory Insights</h2>
+<p class="font-mono text-[10px] text-[#8a8278] uppercase tracking-wider">Análisis Mensual</p>
+</div>
+<div class="p-6 flex-1 overflow-y-auto space-y-8">
+<div class="bg-gradient-to-br from-[#1a1816] to-[#0d0f12] border border-gold/30 p-5 rounded-sm relative overflow-hidden group cursor-pointer">
+<div class="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-gold">auto_awesome</span>
+</div>
+<h3 class="font-serif text-lg text-gold mb-2 relative z-10">Daily Digest</h3>
+<p class="text-xs text-[#b5afa6] mb-4 leading-relaxed relative z-10">
+            Generar resumen ejecutivo de tus lecturas de ayer y agenda para hoy.
+          </p>
+<button class="w-full py-2 bg-gold/10 border border-gold/40 text-gold text-[10px] font-mono uppercase tracking-widest hover:bg-gold hover:text-black transition-all relative z-10">
+            Generar con IA
+          </button>
+</div>
+<div>
+<h4 class="font-mono text-[9px] uppercase tracking-widest text-[#8a8278] mb-4 flex items-center gap-2">
+            Distribución de Tiempo
+            <span class="h-[1px] flex-1 bg-edge"></span>
+</h4>
+<div class="flex items-end gap-1 h-24 mb-2">
+<div class="w-full bg-blue-900/20 relative group h-full">
+<div class="absolute bottom-0 w-full bg-blue-600/80 h-[65%] group-hover:bg-blue-500 transition-colors"></div>
+</div>
+<div class="w-full bg-teal-900/20 relative group h-full">
+<div class="absolute bottom-0 w-full bg-teal-600/80 h-[25%] group-hover:bg-teal-500 transition-colors"></div>
+</div>
+<div class="w-full bg-amber-900/20 relative group h-full">
+<div class="absolute bottom-0 w-full bg-amber-600/80 h-[10%] group-hover:bg-amber-500 transition-colors"></div>
+</div>
+</div>
+<div class="flex justify-between text-[9px] font-mono text-[#8a8278] uppercase">
+<span>Trabajo</span>
+<span>Estudio</span>
+<span>Hobby</span>
+</div>
+</div>
+<div>
+<h4 class="font-mono text-[9px] uppercase tracking-widest text-[#8a8278] mb-4 flex items-center gap-2">
+            Top Tópicos
+            <span class="h-[1px] flex-1 bg-edge"></span>
+</h4>
+<ul class="space-y-3">
+<li class="flex items-center justify-between group cursor-pointer">
+<span class="text-xs text-[#e8e2d8] group-hover:text-gold transition-colors font-medium">Tecnología</span>
+<span class="font-mono text-[10px] text-[#8a8278]">4h 12m</span>
+</li>
+<li class="flex items-center justify-between group cursor-pointer">
+<span class="text-xs text-[#e8e2d8] group-hover:text-gold transition-colors font-medium">Economía</span>
+<span class="font-mono text-[10px] text-[#8a8278]">2h 45m</span>
+</li>
+<li class="flex items-center justify-between group cursor-pointer">
+<span class="text-xs text-[#e8e2d8] group-hover:text-gold transition-colors font-medium">Arquitectura</span>
+<span class="font-mono text-[10px] text-[#8a8278]">1h 30m</span>
+</li>
+<li class="flex items-center justify-between group cursor-pointer">
+<span class="text-xs text-[#e8e2d8] group-hover:text-gold transition-colors font-medium">Política LATAM</span>
+<span class="font-mono text-[10px] text-[#8a8278]">45m</span>
+</li>
+</ul>
+</div>
+<div>
+<h4 class="font-mono text-[9px] uppercase tracking-widest text-[#8a8278] mb-4 flex items-center gap-2">
+            Hábito de Lectura
+            <span class="h-[1px] flex-1 bg-edge"></span>
+</h4>
+<div class="flex items-center justify-between bg-surface border border-edge p-4 rounded-sm">
+<div>
+<span class="block text-3xl font-serif text-gold font-bold">12</span>
+<span class="text-[9px] font-mono uppercase text-[#8a8278]">Días seguidos</span>
+</div>
+<div class="h-10 w-10 rounded-full border-2 border-gold/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-gold">local_fire_department</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 border-t border-edge mt-auto">
+<button class="w-full flex items-center justify-center gap-2 text-[#8a8278] hover:text-[#e8e2d8] transition-colors text-xs font-mono uppercase tracking-widest">
+<span class="material-symbols-outlined text-[14px]">download</span>
+          Exportar Reporte
+        </button>
+</div>
+</div>
+</main>
+
+</body></html>

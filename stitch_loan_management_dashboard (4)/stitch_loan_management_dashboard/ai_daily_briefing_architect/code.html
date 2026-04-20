@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Daily Briefing Architect - Moment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13c8ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101f22",
+                        "surface-dark": "#182b2f",
+                        "border-dark": "#234248"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-border-dark px-10 py-3 bg-white dark:bg-background-dark sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined text-2xl">auto_awesome</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Moment</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Briefing</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Library</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Settings</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary hover:bg-cyan-400 transition-colors text-background-dark text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Generate Digest</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 ring-2 ring-primary/20" data-alt="User profile picture placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBZEcu44haw7DOLO7DY3e5xAuOl7TU44Xa7U1rKPIPbM0HPCaLk8AQbU1Ve_uZpyNPB18F1BQr0p1k3BM8p7VRsXGyqag119s1WkF8qqnhJYuyeTVoztjxBk6VXuv7UEgzAubVrJjs-TkqDA-F9TXftq92WYI2g4u4aLsLTPQFnI8nHnI8_Q44CRO_z1GyrA08N-Chjf3AUNW8koWuWtP05zfTYqi_eNOe9IiuWnzAD4KHCk__fbcZ83cgwMc4zArqWwp_gLsLCtw");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex justify-center py-8 px-4 sm:px-6 lg:px-8">
+<div class="w-full max-w-[1280px] flex flex-col gap-6">
+<!-- Page Header -->
+<div class="flex flex-col gap-2">
+<h1 class="text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em] text-slate-900 dark:text-white">Daily Briefing Architect</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal">Customize your AI-generated daily digest priorities, duration, and persona.</p>
+</div>
+<!-- Main Content Area -->
+<div class="flex flex-col lg:flex-row gap-6 mt-4">
+<!-- LEFT COLUMN (75%) -->
+<div class="w-full lg:w-3/4 flex flex-col gap-6">
+<!-- Duration Card -->
+<div class="bg-white dark:bg-surface-dark rounded-xl p-6 border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">schedule</span>
+                                    Target Duration
+                                </h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Adjust the length of your daily audio briefing.</p>
+</div>
+<div class="px-4 py-2 bg-slate-100 dark:bg-background-dark rounded-lg border border-slate-200 dark:border-border-dark">
+<span class="text-2xl font-bold text-slate-900 dark:text-white">15</span>
+<span class="text-xs text-slate-500 dark:text-slate-400 uppercase font-semibold ml-1">mins</span>
+</div>
+</div>
+<div class="px-2">
+<input class="w-full h-2 bg-slate-200 dark:bg-background-dark rounded-lg appearance-none cursor-pointer accent-primary" max="30" min="5" type="range" value="15"/>
+<div class="flex justify-between mt-2 text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+<span>5 min</span>
+<span>15 min</span>
+<span>30 min</span>
+</div>
+</div>
+</div>
+<!-- Digest Composer -->
+<div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark shadow-sm flex flex-col flex-1 min-h-[500px]">
+<div class="p-6 border-b border-slate-200 dark:border-border-dark flex items-center justify-between">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">view_list</span>
+                                    Digest Composer
+                                </h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Drag and drop topics to reorder priority. Top items get more airtime.</p>
+</div>
+<button class="text-primary hover:text-cyan-400 text-sm font-semibold flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                                Add Topic
+                            </button>
+</div>
+<div class="p-6 flex flex-col gap-3">
+<!-- Draggable Item 1 (Active) -->
+<div class="group relative flex items-center gap-4 p-4 rounded-lg bg-background-light dark:bg-background-dark border border-primary/30 hover:border-primary transition-all cursor-move shadow-sm">
+<div class="text-slate-400 dark:text-slate-500 cursor-move">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<div class="bg-primary/10 p-2 rounded-md text-primary">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="font-bold text-slate-900 dark:text-white">Global Economy &amp; Markets</h4>
+<span class="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full uppercase tracking-wide">High Priority</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5 truncate">Focus on US tech stocks, Asian markets opening, and crypto trends.</p>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
+<button class="p-2 hover:bg-slate-200 dark:hover:bg-surface-dark rounded-full text-slate-500 dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 hover:bg-red-500/10 hover:text-red-400 rounded-full text-slate-500 dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</div>
+<!-- Draggable Item 2 -->
+<div class="group relative flex items-center gap-4 p-4 rounded-lg bg-background-light dark:bg-background-dark border border-slate-200 dark:border-border-dark hover:border-slate-400 dark:hover:border-slate-500 transition-all cursor-move">
+<div class="text-slate-400 dark:text-slate-500 cursor-move">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<div class="bg-purple-500/10 p-2 rounded-md text-purple-500">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="font-bold text-slate-900 dark:text-white">Artificial Intelligence Research</h4>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded-full uppercase tracking-wide">Medium Priority</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5 truncate">Latest papers from arXiv, major model releases.</p>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
+<button class="p-2 hover:bg-slate-200 dark:hover:bg-surface-dark rounded-full text-slate-500 dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 hover:bg-red-500/10 hover:text-red-400 rounded-full text-slate-500 dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</div>
+<!-- Draggable Item 3 -->
+<div class="group relative flex items-center gap-4 p-4 rounded-lg bg-background-light dark:bg-background-dark border border-slate-200 dark:border-border-dark hover:border-slate-400 dark:hover:border-slate-500 transition-all cursor-move">
+<div class="text-slate-400 dark:text-slate-500 cursor-move">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<div class="bg-emerald-500/10 p-2 rounded-md text-emerald-500">
+<span class="material-symbols-outlined">theater_comedy</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="font-bold text-slate-900 dark:text-white">Culture &amp; Arts</h4>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded-full uppercase tracking-wide">Low Priority</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5 truncate">Exhibition openings in NYC, film festival winners.</p>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
+<button class="p-2 hover:bg-slate-200 dark:hover:bg-surface-dark rounded-full text-slate-500 dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 hover:bg-red-500/10 hover:text-red-400 rounded-full text-slate-500 dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</div>
+<!-- Draggable Item 4 -->
+<div class="group relative flex items-center gap-4 p-4 rounded-lg bg-background-light dark:bg-background-dark border border-slate-200 dark:border-border-dark hover:border-slate-400 dark:hover:border-slate-500 transition-all cursor-move">
+<div class="text-slate-400 dark:text-slate-500 cursor-move">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<div class="bg-orange-500/10 p-2 rounded-md text-orange-500">
+<span class="material-symbols-outlined">policy</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="font-bold text-slate-900 dark:text-white">Geopolitics</h4>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded-full uppercase tracking-wide">Low Priority</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5 truncate">Updates on UN summits, trade agreements.</p>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
+<button class="p-2 hover:bg-slate-200 dark:hover:bg-surface-dark rounded-full text-slate-500 dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 hover:bg-red-500/10 hover:text-red-400 rounded-full text-slate-500 dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</div>
+<!-- Add New Placeholder -->
+<button class="mt-2 border-2 border-dashed border-slate-300 dark:border-border-dark rounded-lg p-4 flex items-center justify-center text-slate-400 hover:text-primary hover:border-primary transition-colors gap-2">
+<span class="material-symbols-outlined">add</span>
+<span class="text-sm font-medium">Add another topic module</span>
+</button>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN (25%) -->
+<div class="w-full lg:w-1/4 flex flex-col gap-6">
+<!-- Voice Persona -->
+<div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark shadow-sm overflow-hidden h-full">
+<div class="p-6 border-b border-slate-200 dark:border-border-dark">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">record_voice_over</span>
+                                Persona
+                            </h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Select your AI host's tone.</p>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<!-- Persona Card: Professional -->
+<label class="cursor-pointer relative flex flex-col gap-2 p-4 rounded-lg bg-primary/10 border-2 border-primary transition-all">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-800 flex items-center justify-center text-white bg-cover bg-center" data-alt="Professional male avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCP6f__XhswXETmlWsDrIlkSsIceOrMZSMRO-f5TF7PnpapvTmzBHdTq3FABeLHyhkKWPvxHzmXhFwrfdf7t0c0abo6LWw-A_pFBX8K5CUGZ5Y_Q-7zY3Azo8kvzn4aWY0Ww49kp0Q-p5diC2sWg8SOqU7eTHwPQwXgR__psLX0XI9g82FCfHJH_eJCIiT5pud8qSSNEz1T2_OTIaQbew3Cr7RXBcy37vbvaHSXI3O-Qyz6_UUnoiQchzSlJprbOkcuqfXXJ040eQ')">
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white text-sm">Professional</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">Concise, Objective</p>
+</div>
+</div>
+<div class="size-5 rounded-full border-2 border-primary flex items-center justify-center">
+<div class="size-2.5 rounded-full bg-primary"></div>
+</div>
+</div>
+<input checked="" class="hidden" name="persona" type="radio"/>
+</label>
+<!-- Persona Card: Casual -->
+<label class="cursor-pointer group relative flex flex-col gap-2 p-4 rounded-lg bg-background-light dark:bg-background-dark border-2 border-transparent hover:border-slate-300 dark:hover:border-slate-600 transition-all">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-800 flex items-center justify-center text-white bg-cover bg-center grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all" data-alt="Casual female avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBIHtHWuK_mPLwAmS3KGFkWY33_ApDgl-JMNjWbRyJGbHOxVdgBBHEwQdR5JCYyMm7rXo7hy7adqpnDmXI2X8LkSlEya_T-zHsdpFE1mDk3_F16M-5rVRVQgveBAhDqkUni-_t5gXy-w3Itcg9Gkx79SbbwWxoWt1qzlTiBzAvlP5UhmkIdDpUqYMLtisD3yyhrjtF0tWgWFy7ieShok1suAfRnm0eDNb9kFTY7cGSmRQmuFi0q0LI5jFF61qb2D9h0EwZTib6Ywg')">
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white text-sm">Casual</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">Conversational, Warm</p>
+</div>
+</div>
+<div class="size-5 rounded-full border-2 border-slate-300 dark:border-slate-600 group-hover:border-primary transition-colors"></div>
+</div>
+<input class="hidden" name="persona" type="radio"/>
+</label>
+<!-- Persona Card: Academic -->
+<label class="cursor-pointer group relative flex flex-col gap-2 p-4 rounded-lg bg-background-light dark:bg-background-dark border-2 border-transparent hover:border-slate-300 dark:hover:border-slate-600 transition-all">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-800 flex items-center justify-center text-white bg-cover bg-center grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all" data-alt="Academic male avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuARnCqiAg1REXHYO_pKuWGDId6h79kVhc34nUkqoYvYFJZtvXnO-PW8s_XTEmNH4-gVHJ0QDbymD1QEzlTTYCMmgih-LIiPPa7qqUG7CvekpSV2_EhMK5vI9rinVsifAi_13q663UIAJjj9YNP7jdfDjOPK4V53MGEqd_3_t-X-f79MQ-wwdOSeCT9rGaSxXKucw1_BBFkw6nw0cd0pHhAf6E-FW7yXnijLS5zJfSyYA_QtAZsNTeyKGDx44uWxb207ZQTvTyzNrA')">
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white text-sm">Academic</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">Detailed, Analytical</p>
+</div>
+</div>
+<div class="size-5 rounded-full border-2 border-slate-300 dark:border-slate-600 group-hover:border-primary transition-colors"></div>
+</div>
+<input class="hidden" name="persona" type="radio"/>
+</label>
+</div>
+<!-- Test Audio Section -->
+<div class="p-6 mt-auto border-t border-slate-200 dark:border-border-dark bg-slate-50 dark:bg-[#152327]">
+<p class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-3">Preview Voice</p>
+<!-- Audio Waveform Visualization (Abstract) -->
+<div class="flex items-end justify-center gap-1 h-8 mb-4">
+<div class="w-1 bg-primary/40 rounded-full h-3 animate-[pulse_1s_ease-in-out_infinite]"></div>
+<div class="w-1 bg-primary/60 rounded-full h-5 animate-[pulse_1.2s_ease-in-out_infinite]"></div>
+<div class="w-1 bg-primary rounded-full h-8 animate-[pulse_0.8s_ease-in-out_infinite]"></div>
+<div class="w-1 bg-primary/80 rounded-full h-6 animate-[pulse_1.1s_ease-in-out_infinite]"></div>
+<div class="w-1 bg-primary/50 rounded-full h-4 animate-[pulse_0.9s_ease-in-out_infinite]"></div>
+<div class="w-1 bg-primary/30 rounded-full h-2 animate-[pulse_1.3s_ease-in-out_infinite]"></div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-background-dark transition-colors font-medium text-sm">
+<span class="material-symbols-outlined text-lg">play_arrow</span>
+                                Play Sample
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Bar (Sticky Mobile / Regular Desktop) -->
+<div class="flex flex-col sm:flex-row justify-between items-center gap-4 py-6 border-t border-slate-200 dark:border-border-dark mt-4">
+<div class="text-sm text-slate-500 dark:text-slate-400">
+<span class="font-medium text-slate-900 dark:text-white">Last updated:</span> 2 minutes ago
+                </div>
+<div class="flex gap-4 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-6 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 font-bold text-sm hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors">
+                        Reset Defaults
+                    </button>
+<button class="flex-1 sm:flex-none px-8 py-2.5 rounded-lg bg-primary hover:bg-cyan-400 text-background-dark font-bold text-sm shadow-lg shadow-primary/20 transition-all transform hover:scale-[1.02]">
+                        Save &amp; Generate
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple script to toggle range slider visualization if needed, strictly purely presentational
+        const range = document.querySelector('input[type="range"]');
+        if(range) {
+            range.addEventListener('input', (e) => {
+                // Logic to update visual feedback could go here
+            });
+        }
+    </script>
+</body></html>

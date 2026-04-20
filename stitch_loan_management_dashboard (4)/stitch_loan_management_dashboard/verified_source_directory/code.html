@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Moment - Verified Source Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111a22",
+                        "surface-dark": "#192633",
+                        "border-dark": "#233648",
+                        "text-secondary": "#92adc9",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-border-dark px-10 py-3 bg-white dark:bg-surface-dark shrink-0">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-slate-900 dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="currentColor" viewbox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+<path d="M224,48H32a8,8,0,0,0-8,8V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V56A8,8,0,0,0,224,48ZM216,192a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V64H216Zm-24-80a8,8,0,0,1-8,8H152a8,8,0,0,1,0-16h32A8,8,0,0,1,192,112Zm0,32a8,8,0,0,1-8,8H152a8,8,0,0,1,0-16h32A8,8,0,0,1,192,144Z"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Moment</h2>
+</div>
+<div class="hidden lg:flex items-center gap-9">
+<a class="text-slate-600 dark:text-text-secondary hover:text-primary dark:hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-text-secondary hover:text-primary dark:hover:text-white text-sm font-medium leading-normal transition-colors" href="#">News Feed</a>
+<a class="text-primary dark:text-white text-sm font-medium leading-normal" href="#">Source Directory</a>
+<a class="text-slate-600 dark:text-text-secondary hover:text-primary dark:hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Verification Tools</a>
+<a class="text-slate-600 dark:text-text-secondary hover:text-primary dark:hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center justify-end gap-6">
+<label class="flex flex-col min-w-40 !h-10 max-w-64 hidden sm:block">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-slate-100 dark:bg-border-dark overflow-hidden">
+<div class="text-slate-400 dark:text-text-secondary flex items-center justify-center pl-4 pr-2">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full bg-transparent border-none text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-text-secondary focus:ring-0 h-full" placeholder="Search sources..."/>
+</div>
+</label>
+<div class="flex items-center gap-3">
+<button class="bg-slate-100 dark:bg-border-dark text-slate-500 dark:text-text-secondary hover:text-primary dark:hover:text-white rounded-full size-10 flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border border-slate-200 dark:border-border-dark" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBwl8c22Xt7JTM_5p8jlwQXbDiE4PuCdKsmMivBE9adMRQedH5_XKamCDef1LbBObTdcG6-Y57Ji9l6zN39drFAR2YBaGdaCh9bOcbdKJxbj2EYkYfDlSGfG3tu3WLl6i8H7qrc0qzsjn37W7rSoQ3M5roTFhvVHO28c24MjULYsl43e345Zq1ItsV1jBdewshTFUF1eLYohqB8aUpyICiIplBvPcrPtq79YBPLnX5ItGD99ctQEha8dLllBiG09Qey8OAfMukruA");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="flex flex-1 overflow-hidden">
+<!-- Left Panel: Data Grid (3/4) -->
+<div class="flex-1 flex flex-col min-w-0 border-r border-slate-200 dark:border-border-dark overflow-hidden bg-background-light dark:bg-background-dark">
+<div class="px-8 pt-8 pb-4 flex items-center justify-between shrink-0">
+<div>
+<h1 class="text-2xl font-bold leading-tight text-slate-900 dark:text-white">Verified Source Transparency Directory</h1>
+<p class="text-slate-500 dark:text-text-secondary text-sm mt-1">Real-time audit of 1,240 global news organizations</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-lg text-sm font-medium text-slate-700 dark:text-text-secondary hover:bg-slate-50 dark:hover:bg-border-dark transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filter
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-lg text-sm font-medium text-slate-700 dark:text-text-secondary hover:bg-slate-50 dark:hover:bg-border-dark transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export
+                    </button>
+</div>
+</div>
+<div class="flex-1 overflow-auto px-8 pb-8">
+<div class="min-w-full inline-block align-middle">
+<div class="border border-slate-200 dark:border-border-dark rounded-xl overflow-hidden bg-white dark:bg-surface-dark shadow-sm">
+<table class="min-w-full divide-y divide-slate-200 dark:divide-border-dark">
+<thead class="bg-slate-50 dark:bg-[#1f2e3d]">
+<tr>
+<th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-text-secondary uppercase tracking-wider" scope="col">Source Name</th>
+<th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-text-secondary uppercase tracking-wider" scope="col">Reliability Score</th>
+<th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-text-secondary uppercase tracking-wider" scope="col">Political Leaning</th>
+<th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-text-secondary uppercase tracking-wider" scope="col">Avg. Verification</th>
+<th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-text-secondary uppercase tracking-wider" scope="col">Frequency</th>
+<th class="relative px-6 py-4" scope="col">
+<span class="sr-only">Edit</span>
+</th>
+</tr>
+</thead>
+<tbody class="bg-white dark:bg-surface-dark divide-y divide-slate-200 dark:divide-border-dark">
+<!-- Row 1: Active -->
+<tr class="bg-slate-50 dark:bg-border-dark/30 hover:bg-slate-100 dark:hover:bg-border-dark/50 transition-colors cursor-pointer group">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="flex-shrink-0 h-10 w-10 bg-white rounded-lg p-1 border border-slate-100 dark:border-border-dark flex items-center justify-center">
+<span class="font-bold text-slate-800 dark:text-slate-200 text-xs">REU</span>
+</div>
+<div class="ml-4">
+<div class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors">Reuters</div>
+<div class="text-xs text-slate-500 dark:text-text-secondary">Global Wire</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-24 h-2 bg-slate-200 dark:bg-border-dark rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 w-[98%]"></div>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">98/100</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-border-dark text-slate-800 dark:text-slate-200">
+                                            Center
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-text-secondary">
+                                        2m 15s
+                                    </td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-text-secondary">
+<div class="flex items-center gap-1.5">
+<span class="size-2 rounded-full bg-primary"></span>
+                                            High
+                                        </div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer text-[20px]">chevron_right</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-border-dark/30 transition-colors cursor-pointer group">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="flex-shrink-0 h-10 w-10 bg-white rounded-lg p-1 border border-slate-100 dark:border-border-dark flex items-center justify-center">
+<span class="font-bold text-slate-800 dark:text-slate-200 text-xs">BBC</span>
+</div>
+<div class="ml-4">
+<div class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors">BBC World</div>
+<div class="text-xs text-slate-500 dark:text-text-secondary">Public Broadcaster</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-24 h-2 bg-slate-200 dark:bg-border-dark rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 w-[96%]"></div>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">96/100</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-border-dark text-slate-800 dark:text-slate-200">
+                                            Center-Left
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-text-secondary">
+                                        3m 42s
+                                    </td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-text-secondary">
+<div class="flex items-center gap-1.5">
+<span class="size-2 rounded-full bg-primary"></span>
+                                            High
+                                        </div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer text-[20px]">chevron_right</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-border-dark/30 transition-colors cursor-pointer group">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="flex-shrink-0 h-10 w-10 bg-white rounded-lg p-1 border border-slate-100 dark:border-border-dark flex items-center justify-center">
+<span class="font-bold text-slate-800 dark:text-slate-200 text-xs">ELP</span>
+</div>
+<div class="ml-4">
+<div class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors">El País</div>
+<div class="text-xs text-slate-500 dark:text-text-secondary">Newspaper</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-24 h-2 bg-slate-200 dark:bg-border-dark rounded-full overflow-hidden">
+<div class="h-full bg-emerald-400 w-[92%]"></div>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">92/100</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                                            Left-Leaning
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-text-secondary">
+                                        4m 10s
+                                    </td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-text-secondary">
+<div class="flex items-center gap-1.5">
+<span class="size-2 rounded-full bg-yellow-500"></span>
+                                            Medium
+                                        </div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer text-[20px]">chevron_right</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-border-dark/30 transition-colors cursor-pointer group">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="flex-shrink-0 h-10 w-10 bg-white rounded-lg p-1 border border-slate-100 dark:border-border-dark flex items-center justify-center">
+<span class="font-bold text-slate-800 dark:text-slate-200 text-xs">WSJ</span>
+</div>
+<div class="ml-4">
+<div class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors">The Wall Street Journal</div>
+<div class="text-xs text-slate-500 dark:text-text-secondary">Financial Newspaper</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-24 h-2 bg-slate-200 dark:bg-border-dark rounded-full overflow-hidden">
+<div class="h-full bg-emerald-400 w-[94%]"></div>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">94/100</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800">
+                                            Center-Right
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-text-secondary">
+                                        3m 05s
+                                    </td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-text-secondary">
+<div class="flex items-center gap-1.5">
+<span class="size-2 rounded-full bg-primary"></span>
+                                            High
+                                        </div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer text-[20px]">chevron_right</span>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-border-dark/30 transition-colors cursor-pointer group">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="flex-shrink-0 h-10 w-10 bg-white rounded-lg p-1 border border-slate-100 dark:border-border-dark flex items-center justify-center">
+<span class="font-bold text-slate-800 dark:text-slate-200 text-xs">ALJ</span>
+</div>
+<div class="ml-4">
+<div class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors">Al Jazeera</div>
+<div class="text-xs text-slate-500 dark:text-text-secondary">Broadcaster</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-24 h-2 bg-slate-200 dark:bg-border-dark rounded-full overflow-hidden">
+<div class="h-full bg-emerald-400 w-[89%]"></div>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">89/100</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+                                            Variable
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-text-secondary">
+                                        5m 20s
+                                    </td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-text-secondary">
+<div class="flex items-center gap-1.5">
+<span class="size-2 rounded-full bg-yellow-500"></span>
+                                            Medium
+                                        </div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer text-[20px]">chevron_right</span>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-border-dark/30 transition-colors cursor-pointer group">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="flex-shrink-0 h-10 w-10 bg-white rounded-lg p-1 border border-slate-100 dark:border-border-dark flex items-center justify-center">
+<span class="font-bold text-slate-800 dark:text-slate-200 text-xs">AP</span>
+</div>
+<div class="ml-4">
+<div class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors">Associated Press</div>
+<div class="text-xs text-slate-500 dark:text-text-secondary">Wire Service</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-24 h-2 bg-slate-200 dark:bg-border-dark rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 w-[99%]"></div>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">99/100</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-border-dark text-slate-800 dark:text-slate-200">
+                                            Center
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-text-secondary">
+                                        1m 55s
+                                    </td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-text-secondary">
+<div class="flex items-center gap-1.5">
+<span class="size-2 rounded-full bg-primary"></span>
+                                            Very High
+                                        </div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer text-[20px]">chevron_right</span>
+</td>
+</tr>
+<!-- Row 7 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-border-dark/30 transition-colors cursor-pointer group">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="flex-shrink-0 h-10 w-10 bg-white rounded-lg p-1 border border-slate-100 dark:border-border-dark flex items-center justify-center">
+<span class="font-bold text-slate-800 dark:text-slate-200 text-xs">BLO</span>
+</div>
+<div class="ml-4">
+<div class="text-sm font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors">Bloomberg</div>
+<div class="text-xs text-slate-500 dark:text-text-secondary">Financial News</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="w-24 h-2 bg-slate-200 dark:bg-border-dark rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 w-[95%]"></div>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">95/100</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-border-dark text-slate-800 dark:text-slate-200">
+                                            Center
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-text-secondary">
+                                        2m 45s
+                                    </td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500 dark:text-text-secondary">
+<div class="flex items-center gap-1.5">
+<span class="size-2 rounded-full bg-primary"></span>
+                                            High
+                                        </div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer text-[20px]">chevron_right</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Sidebar (1/4) -->
+<aside class="w-96 flex flex-col bg-white dark:bg-surface-dark border-l border-slate-200 dark:border-border-dark shadow-xl shrink-0 overflow-y-auto">
+<!-- Header Image Area -->
+<div class="relative h-48 w-full bg-slate-200 dark:bg-border-dark shrink-0">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Modern glass corporate building representing Reuters HQ" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCFGDsKAmoyzYrsMGFEq5UoRIXZ1V28h9YuWkBABTKtC_AGiLj00bHIpHBQ5utellES8wHl4WYc7xCF5tLbAGw25KEu21QZYFErdC3SQvFngB_Aycv_X5r1LjteNg_GtQ2J4b07eC-Ri4d6HhHnrLCJ8EoDDYhK5G5TecNddyqHBUQoI4s7MpKupsuIQ7LFo1kxF929P4PuLEmZhQuxUsXVKtiDiy6xM68SFzlNhw7yer48FkDiNCZrfROARYULq4-5lYBVeKvLeA");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 text-white">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-primary/90 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Verified</span>
+<span class="bg-white/20 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider border border-white/20">Tier 1 Source</span>
+</div>
+<h2 class="text-2xl font-bold">Reuters</h2>
+<p class="text-white/80 text-sm">London, United Kingdom</p>
+</div>
+</div>
+<!-- Content Area -->
+<div class="p-6 flex flex-col gap-8">
+<!-- Quick Stats -->
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 rounded-lg bg-slate-50 dark:bg-background-dark border border-slate-200 dark:border-border-dark">
+<p class="text-xs text-slate-500 dark:text-text-secondary uppercase font-semibold">Trust Score</p>
+<p class="text-xl font-bold text-primary dark:text-primary mt-1">98/100</p>
+</div>
+<div class="p-3 rounded-lg bg-slate-50 dark:bg-background-dark border border-slate-200 dark:border-border-dark">
+<p class="text-xs text-slate-500 dark:text-text-secondary uppercase font-semibold">Bias Rating</p>
+<p class="text-xl font-bold text-slate-900 dark:text-white mt-1">Center</p>
+</div>
+</div>
+<!-- About Section -->
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">info</span>
+                        Organization Profile
+                    </h3>
+<p class="text-sm text-slate-600 dark:text-text-secondary leading-relaxed mb-4">
+                        Founded in 1851, Reuters is an international news organization owned by Thomson Reuters. It is known for its 'Trust Principles' of independence, integrity, and freedom from bias.
+                    </p>
+<div class="flex gap-2">
+<span class="text-xs px-2 py-1 bg-slate-100 dark:bg-border-dark rounded text-slate-600 dark:text-text-secondary">Est. 1851</span>
+<span class="text-xs px-2 py-1 bg-slate-100 dark:bg-border-dark rounded text-slate-600 dark:text-text-secondary">2,500+ Journalists</span>
+<span class="text-xs px-2 py-1 bg-slate-100 dark:bg-border-dark rounded text-slate-600 dark:text-text-secondary">200 Locations</span>
+</div>
+</div>
+<div class="h-px bg-slate-200 dark:bg-border-dark w-full"></div>
+<!-- Financial / Funding -->
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">account_balance</span>
+                        Funding &amp; Ownership
+                    </h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-border-dark/50 border-dashed">
+<span class="text-sm text-slate-500 dark:text-text-secondary">Ownership Type</span>
+<span class="text-sm font-medium text-slate-900 dark:text-white">Public (TRI)</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-border-dark/50 border-dashed">
+<span class="text-sm text-slate-500 dark:text-text-secondary">Revenue (2023)</span>
+<span class="text-sm font-medium text-slate-900 dark:text-white">$6.63 Billion</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-border-dark/50 border-dashed">
+<span class="text-sm text-slate-500 dark:text-text-secondary">Primary Market</span>
+<span class="text-sm font-medium text-slate-900 dark:text-white">NYSE / TSX</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-sm text-slate-500 dark:text-text-secondary">Major Shareholders</span>
+<span class="text-sm font-medium text-slate-900 dark:text-white text-right">Woodbridge Co.<br/><span class="text-xs text-slate-400 font-normal">Controlling Interest</span></span>
+</div>
+</div>
+</div>
+<div class="h-px bg-slate-200 dark:bg-border-dark w-full"></div>
+<!-- Verification History -->
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">history</span>
+                        Recent Verification Log
+                    </h3>
+<div class="relative pl-4 border-l border-slate-200 dark:border-border-dark space-y-6">
+<div class="relative">
+<div class="absolute -left-[21px] top-1 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-surface-dark"></div>
+<p class="text-xs text-slate-400 dark:text-text-secondary mb-0.5">Today, 10:42 AM</p>
+<p class="text-sm text-slate-900 dark:text-white">Fact-check passed: Global Market Report</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[21px] top-1 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-surface-dark"></div>
+<p class="text-xs text-slate-400 dark:text-text-secondary mb-0.5">Yesterday, 04:15 PM</p>
+<p class="text-sm text-slate-900 dark:text-white">Source audit completed: No anomalies</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[21px] top-1 h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600 ring-4 ring-white dark:ring-surface-dark"></div>
+<p class="text-xs text-slate-400 dark:text-text-secondary mb-0.5">Oct 24, 2023</p>
+<p class="text-sm text-slate-900 dark:text-white">Quarterly Transparency Report Filed</p>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="pt-4">
+<button class="w-full py-2.5 bg-primary hover:bg-blue-600 text-white text-sm font-medium rounded-lg transition-colors shadow-lg shadow-blue-500/20 mb-3">
+                        View Full Audit Report
+                    </button>
+<button class="w-full py-2.5 bg-transparent border border-slate-200 dark:border-border-dark text-slate-600 dark:text-text-secondary hover:text-slate-900 dark:hover:text-white text-sm font-medium rounded-lg transition-colors">
+                        Flag for Review
+                    </button>
+</div>
+</div>
+</aside>
+</main>
+</body></html>

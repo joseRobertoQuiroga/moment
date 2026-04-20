@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Knowledge Impact Analytics - Moment</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1313ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101022",
+                        "surface-dark": "#1a1a2e",
+                        "surface-light": "#ffffff",
+                        "border-dark": "#2a2a45",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for better aesthetics in dark mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101022; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a45; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3a3a5e; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-border-dark px-6 py-3 bg-surface-light dark:bg-background-dark z-20">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-slate-900 dark:text-white">
+<div class="size-8 rounded-lg bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">bolt</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Moment</h2>
+</div>
+<nav class="hidden md:flex items-center gap-1">
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 px-3 py-2 rounded-lg text-sm font-medium transition-colors" href="#">News Feed</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 px-3 py-2 rounded-lg text-sm font-medium transition-colors" href="#">Verification</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 px-3 py-2 rounded-lg text-sm font-medium transition-colors" href="#">My Library</a>
+<a class="text-primary dark:text-white bg-primary/10 dark:bg-white/10 px-3 py-2 rounded-lg text-sm font-medium" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4">
+<label class="hidden sm:flex flex-col w-full max-w-xs h-10">
+<div class="flex w-full flex-1 items-center rounded-lg h-full bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-border-dark focus-within:border-primary transition-colors">
+<div class="text-slate-400 dark:text-slate-500 flex items-center justify-center pl-3">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden bg-transparent border-none focus:ring-0 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 h-full px-3" placeholder="Search topics, authors..." value=""/>
+</div>
+</label>
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-primary hover:bg-blue-700 text-white text-sm font-bold transition-colors shadow-lg shadow-primary/25">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="hidden lg:inline">New Note</span>
+</button>
+<div class="relative group cursor-pointer">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-slate-200 dark:border-border-dark" data-alt="User profile avatar showing a stylized portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBKZunFqW-4uVA2oFeU1mfrsPMSp3DN7PsHJOB_J_Ay8TAmtY5ivBIDRiRTdL-ARGPIkuXItKuCBs7YAi2oL3e5kAb2YnaMAOMKuWLNePNhVG9ew8p-jP18cZgjpHmjh86pLFf7H-_YjGMl5h5dD3_flX2GkbS4i_8L_MeEo5QWZRSCerIfw4gew4XR6-BAgCZbNr3KpCT1uPeyF1J1SEVRAmRMHFGbperPaS0FMkzp7j_YZ6fNCwec3s9fHuBxFpTLSDxc8HxZzA");'></div>
+<div class="absolute bottom-0 right-0 size-3 bg-green-500 rounded-full border-2 border-white dark:border-background-dark"></div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex flex-1 overflow-hidden h-[calc(100vh-65px)]">
+<!-- Left Panel: Analytics & Map (3/4) -->
+<div class="flex-1 flex flex-col overflow-y-auto min-w-0 bg-background-light dark:bg-background-dark p-6 lg:p-10 gap-8">
+<!-- Header Section -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary text-sm font-semibold uppercase tracking-wider">
+<span class="material-symbols-outlined text-lg">analytics</span>
+<span>Performance Overview</span>
+</div>
+<h1 class="text-3xl lg:text-4xl font-black text-slate-900 dark:text-white tracking-tight">Knowledge Impact Analytics</h1>
+<p class="text-slate-500 dark:text-slate-400 max-w-2xl">Analyze your reading history, verify your retention rates, and discover new areas for intellectual growth.</p>
+</div>
+<!-- Key Metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Metric 1 -->
+<div class="p-6 rounded-xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-primary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<span class="text-xs font-medium text-green-500 flex items-center gap-1 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-sm">trending_up</span> +12%
+                        </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Topics Mastered</p>
+<p class="text-3xl font-bold text-slate-900 dark:text-white mt-1">142</p>
+</div>
+<!-- Metric 2 -->
+<div class="p-6 rounded-xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2 bg-purple-50 dark:bg-purple-900/20 rounded-lg text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<span class="text-xs font-medium text-slate-400">This week</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Information Retention</p>
+<div class="mt-2 flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<p class="text-3xl font-bold text-slate-900 dark:text-white">78%</p>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
+<div class="bg-purple-600 dark:bg-purple-500 h-1.5 rounded-full" style="width: 78%"></div>
+</div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="p-6 rounded-xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2 bg-orange-50 dark:bg-orange-900/20 rounded-lg text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined">timer</span>
+</div>
+<span class="text-xs font-medium text-orange-500 bg-orange-50 dark:bg-orange-900/20 px-2 py-1 rounded">
+                           Best Streak
+                        </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Active Reading Streak</p>
+<p class="text-3xl font-bold text-slate-900 dark:text-white mt-1">12 <span class="text-lg text-slate-400 font-normal">Days</span></p>
+</div>
+</div>
+<!-- Knowledge Map Section -->
+<div class="flex flex-col gap-4 flex-1">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">Knowledge Map</h3>
+<div class="flex gap-2">
+<button class="p-2 text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark overflow-hidden shadow-sm flex-1">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-border-dark">
+<th class="p-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-1/3">Topic</th>
+<th class="p-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Source Category</th>
+<th class="p-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Mastery Level</th>
+<th class="p-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">Last Reviewed</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-border-dark">
+<!-- Row 1 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined text-lg">public</span>
+</div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white text-sm">Geopolitical Strategy</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">42 Articles read</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-300">
+                                            International Relations
+                                        </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-24 bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+<div class="bg-green-500 h-1.5 rounded-full" style="width: 92%"></div>
+</div>
+<span class="text-xs font-medium text-slate-700 dark:text-slate-300">92%</span>
+</div>
+</td>
+<td class="p-4 text-right text-sm text-slate-500 dark:text-slate-400">
+                                        2 hours ago
+                                    </td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+<span class="material-symbols-outlined text-lg">science</span>
+</div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white text-sm">Quantum Computing</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">15 Papers analyzed</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-300">
+                                            Technology
+                                        </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-24 bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 65%"></div>
+</div>
+<span class="text-xs font-medium text-slate-700 dark:text-slate-300">65%</span>
+</div>
+</td>
+<td class="p-4 text-right text-sm text-slate-500 dark:text-slate-400">
+                                        Yesterday
+                                    </td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center text-teal-600 dark:text-teal-400">
+<span class="material-symbols-outlined text-lg">attach_money</span>
+</div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white text-sm">Global Markets 2024</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">28 Reports reviewed</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-300">
+                                            Economics
+                                        </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-24 bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+<div class="bg-yellow-500 h-1.5 rounded-full" style="width: 45%"></div>
+</div>
+<span class="text-xs font-medium text-slate-700 dark:text-slate-300">45%</span>
+</div>
+</td>
+<td class="p-4 text-right text-sm text-slate-500 dark:text-slate-400">
+                                        3 days ago
+                                    </td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-rose-100 dark:bg-rose-900/30 flex items-center justify-center text-rose-600 dark:text-rose-400">
+<span class="material-symbols-outlined text-lg">gavel</span>
+</div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white text-sm">Privacy Law Reform</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">8 Briefs read</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-300">
+                                            Legal
+                                        </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-24 bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 88%"></div>
+</div>
+<span class="text-xs font-medium text-slate-700 dark:text-slate-300">88%</span>
+</div>
+</td>
+<td class="p-4 text-right text-sm text-slate-500 dark:text-slate-400">
+                                        1 week ago
+                                    </td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="bg-slate-50 dark:bg-white/5 border-t border-slate-200 dark:border-border-dark px-4 py-3 flex items-center justify-center">
+<button class="text-sm text-primary font-medium hover:text-indigo-400 transition-colors">View All Topics</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Knowledge Gaps (1/4) -->
+<aside class="w-full lg:w-[360px] border-l border-slate-200 dark:border-border-dark bg-surface-light dark:bg-surface-dark overflow-y-auto flex flex-col z-10">
+<div class="p-6 flex flex-col gap-6">
+<!-- Section Header -->
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Knowledge Gaps</h3>
+<div class="bg-red-100 dark:bg-red-900/20 text-red-600 dark:text-red-400 p-1.5 rounded-lg" title="High Priority">
+<span class="material-symbols-outlined text-lg">priority_high</span>
+</div>
+</div>
+<!-- Explanation -->
+<p class="text-sm text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-background-dark p-3 rounded-lg border border-slate-200 dark:border-border-dark">
+                    We've identified key topics missing from your recent reading history to ensure a balanced perspective.
+                </p>
+<!-- Gap Items -->
+<div class="flex flex-col gap-4">
+<!-- Gap Item 1 -->
+<div class="group relative rounded-xl bg-background-light dark:bg-background-dark border border-slate-200 dark:border-border-dark p-4 hover:border-primary/50 transition-all cursor-pointer shadow-sm hover:shadow-md">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<span class="text-xs font-semibold text-primary uppercase tracking-wide">Environment</span>
+<h4 class="font-semibold text-slate-900 dark:text-white">Renewable Energy Policy</h4>
+</div>
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">bookmark_add</span>
+</button>
+</div>
+<div class="mt-3 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">auto_stories</span>
+<span>Highly relevant to "Global Markets"</span>
+</div>
+<div class="mt-3 w-full">
+<button class="w-full py-2 rounded-lg bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-primary hover:text-white transition-all">
+                               Find Articles
+                           </button>
+</div>
+</div>
+<!-- Gap Item 2 -->
+<div class="group relative rounded-xl bg-background-light dark:bg-background-dark border border-slate-200 dark:border-border-dark p-4 hover:border-primary/50 transition-all cursor-pointer shadow-sm hover:shadow-md">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<span class="text-xs font-semibold text-primary uppercase tracking-wide">History</span>
+<h4 class="font-semibold text-slate-900 dark:text-white">Post-War Economics</h4>
+</div>
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">bookmark_add</span>
+</button>
+</div>
+<div class="mt-3 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">link</span>
+<span>Foundational for "Geopolitics"</span>
+</div>
+<div class="mt-3 w-full">
+<button class="w-full py-2 rounded-lg bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-primary hover:text-white transition-all">
+                               Find Articles
+                           </button>
+</div>
+</div>
+<!-- Gap Item 3 -->
+<div class="group relative rounded-xl bg-background-light dark:bg-background-dark border border-slate-200 dark:border-border-dark p-4 hover:border-primary/50 transition-all cursor-pointer shadow-sm hover:shadow-md">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<span class="text-xs font-semibold text-primary uppercase tracking-wide">Culture</span>
+<h4 class="font-semibold text-slate-900 dark:text-white">Digital Anthropology</h4>
+</div>
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">bookmark_add</span>
+</button>
+</div>
+<div class="mt-3 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">trending_flat</span>
+<span>Emerging Topic</span>
+</div>
+<div class="mt-3 w-full">
+<button class="w-full py-2 rounded-lg bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-primary hover:text-white transition-all">
+                               Find Articles
+                           </button>
+</div>
+</div>
+</div>
+<!-- Suggested Reads Mini-Section -->
+<div class="mt-4 pt-6 border-t border-slate-200 dark:border-border-dark">
+<h4 class="text-sm font-bold text-slate-900 dark:text-white mb-4">Suggested Reads for You</h4>
+<div class="flex gap-3 mb-4">
+<div class="w-16 h-16 rounded-lg bg-cover bg-center shrink-0" data-alt="Abstract book cover with geometric patterns" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD30KMlbQOAJThMOKyPqvXJkclNhkJW5XaIjjAsjD_RWwli6P9z0JtG_Zo9Gb3yQXw2mt5j0iYTptExdfsAbkYgxQOIWzzR6nlpXdQb1Ot95JjKFu9-Fqq9hJcg3xL6PvovbZHOF2NHHXX8oU5-m82sAjmg1vIISgo5By077-bl_f51Qa3EqqYd_qaRmLqXUUzIW85DyuMPmEoXUKdW7_zmussqrvmW3lKCFq5wOUbZ2TeNs30Pd2s--81KFeR_2ivrfwzipkKOQA");'></div>
+<div>
+<p class="text-sm font-medium text-slate-900 dark:text-white line-clamp-2">The Age of AI: And Our Human Future</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Kissinger, Schmidt</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-16 h-16 rounded-lg bg-cover bg-center shrink-0" data-alt="Abstract blue gradient book cover" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCjSulDezP2KSwMXTu_ifBYBm1kh4ayLCr7Lf87G4_DoVrevvBLwgweD7vuDhQNffJJhimGs_fHp-n4oyzc-FFH5troVNh37aWGevf0FEBTI_vtAVmEabvHNF7xjE4qCurVsS9r-2HoUeG8QJ6NypsLch50ULOOb8jT5iEtUDfnzQYsm7xLQZwvHMJqG8D5lomxfH8OwSQPr3f-r3PoAgbvsuU6lwFUexvLUPiGjIrKmPAqfvutX8rnAIXb8bcf9h-Ajm52TMWd7w");'></div>
+<div>
+<p class="text-sm font-medium text-slate-900 dark:text-white line-clamp-2">Chip War: The Fight for the World's Most Critical Technology</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Chris Miller</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</main>
+</body></html>

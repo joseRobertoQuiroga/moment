@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Moment Central Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3211d4",
+                        "accent-gold": "#d4af37",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#131022",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Left Sidebar Navigation (1/4) -->
+<aside class="w-64 flex flex-col border-r border-primary/10 bg-background-light dark:bg-background-dark/50 p-6 shrink-0 h-full">
+<div class="flex items-center gap-3 mb-10">
+<div class="size-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-lg font-bold leading-none">Moment</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Intelligent News</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-white font-medium" href="#">
+<span class="material-symbols-outlined">house</span>
+<span class="text-sm">Home</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-sm">My Calendar</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-sm">Communities</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-sm">Market Analytics</span>
+</a>
+<div class="pt-4 pb-2">
+<p class="px-3 text-[10px] uppercase font-bold tracking-widest text-slate-500">System</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6">
+<div class="p-4 bg-primary/10 border border-primary/20 rounded-xl">
+<p class="text-xs font-semibold mb-2">PRO PLAN ACTIVE</p>
+<p class="text-[11px] text-slate-400 mb-3">Get real-time AI sentiment analysis on every article.</p>
+<button class="w-full py-2 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/90 transition-all">Manage Plan</button>
+</div>
+</div>
+</aside>
+<!-- Main Hub Content (Area for 75% focus) -->
+<main class="flex-1 flex flex-col overflow-y-auto bg-slate-50 dark:bg-background-dark">
+<!-- Header Nav -->
+<header class="h-16 border-b border-primary/5 px-8 flex items-center justify-between bg-background-light dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-10">
+<div class="flex items-center gap-6">
+<h2 class="text-base font-bold text-slate-800 dark:text-slate-100">Central Hub</h2>
+<div class="h-4 w-px bg-slate-300 dark:bg-slate-700"></div>
+<nav class="flex items-center gap-5">
+<a class="text-sm font-medium text-primary" href="#">Global</a>
+<a class="text-sm font-medium text-slate-500 hover:text-primary transition-colors" href="#">Verified</a>
+<a class="text-sm font-medium text-slate-500 hover:text-primary transition-colors" href="#">Analysis</a>
+<a class="text-sm font-medium text-slate-500 hover:text-primary transition-colors" href="#">Trends</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="bg-slate-100 dark:bg-slate-800/50 border-none rounded-full pl-9 pr-4 py-1.5 text-xs w-64 focus:ring-1 focus:ring-primary" placeholder="Search insights..." type="text"/>
+</div>
+<button class="relative p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-background-dark"></span>
+</button>
+<div class="size-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center overflow-hidden border border-primary/20">
+<img alt="User" class="w-full h-full object-cover" data-alt="Close up of a user profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb9wSp2Jzmv13t0XDK_AdIh4g26E2DsG--IoVj96n0RBAvJVgJOiNrauKPu2s_etrvE8dBb1xyisAl5s6_YoLOyQzP8q09RiW7k1YjPQf6cwj6PzdJWbEW1QFzlTuHamHmju1a3FZyNFMQ7Ei33dgQCLkV-GgzKoUKPohK8WQycJAyWEJqXLEMF_LPgCbmzxBhC2MENGL_W2wmBQ0jUnbKH0UqlMrfA5n6BhI4ZKDNObG1zaROe6ydRQSoYqMyG1AhZ_88kD8AYw"/>
+</div>
+</div>
+</header>
+<div class="p-8">
+<!-- Personalized Highlights Section -->
+<section class="mb-10">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-gold">verified</span>
+                            Personalized Highlights
+                        </h3>
+<button class="text-xs font-semibold text-primary hover:underline">View All Briefings</button>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<!-- Top Highlight (Large Card) -->
+<div class="group relative overflow-hidden rounded-2xl bg-slate-900 aspect-[21/9] flex items-end">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Satellite view of Earth with digital connection lines" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAEMNFVYBFYasRwPRLyqTgw-y_6hPOxSomEplQ-PHH4KQjOYztF6cdhZSATxk6Iiz3YyPB900Q7r-haIL8OqBtX3_A1_JP6YjfAAIGBSg7gj-Z_-EYd3zN0VCj7nDNiOmFh_o2lUaUNeUVrtDRxEyOamaZ-qhbuABztLTidpMnbcNyFt0r3U1ARfSjv1picpNywnmg__edjp5qsY8ha3YCCSOwBmiO1m0TzR1dWB5T9UU1qhWGN4iPUnwni8YyDB8YOgXN36y67dg')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/40 to-transparent"></div>
+<div class="relative p-8 w-full max-w-3xl">
+<div class="flex items-center gap-2 mb-3">
+<span class="px-2 py-0.5 rounded bg-primary text-[10px] font-bold tracking-wider text-white uppercase">Critical</span>
+<span class="text-xs text-slate-300">2 mins ago • Verified Source</span>
+</div>
+<h4 class="text-3xl font-extrabold text-white mb-4 leading-tight">Global Markets Shift: The Silicon Frontier &amp; Next-Gen Semiconductor Policy</h4>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2.5 bg-primary text-white rounded-lg font-bold text-sm hover:brightness-110 transition-all flex items-center gap-2">
+                                        Read Full Analysis <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="p-2.5 rounded-lg bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/20 transition-all">
+<span class="material-symbols-outlined">bookmark</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Secondary Highlights -->
+<div class="grid grid-cols-2 gap-6">
+<div class="flex gap-4 p-4 rounded-2xl bg-background-light dark:bg-slate-800/40 border border-primary/5 hover:border-primary/20 transition-all group">
+<div class="size-24 rounded-xl overflow-hidden shrink-0">
+<img alt="Climate" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A row of wind turbines against a sunset sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlu5KX0x2Ir9CKCJnZ8fk6FKktfZvRJ84EQ9iMXhiSEAzOxSnMk3-imdHxXVT2aF8a5STwUvQ63i4DH23Aqo7WjcS2jAD-M-hp0gsAkEwsGIuAlakiUfiH8fZs3MYgHPTqQfPeKh65vYTUWkLOhqnghbwFBC5-5oOgwDH04tCnRwZV_SYRzpzUw9Incq5bOgk5L46KWElhV0qC3IQBCwW_o2swGuS2ZFHiKdMJOdmn04FTutu4ra1Kcs-Qn9vPNwbtelz0nMf2tA"/>
+</div>
+<div class="flex flex-col justify-between py-1">
+<div>
+<p class="text-[10px] font-bold text-accent-gold uppercase tracking-tighter mb-1">Climate Policy</p>
+<h5 class="text-sm font-bold leading-snug">New Climate Policy Reaches Consensus: International leaders agree on carbon credit framework.</h5>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400">1 hour ago • 4 min read</p>
+</div>
+</div>
+<div class="flex gap-4 p-4 rounded-2xl bg-background-light dark:bg-slate-800/40 border border-primary/5 hover:border-primary/20 transition-all group">
+<div class="size-24 rounded-xl overflow-hidden shrink-0">
+<img alt="Cyber" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="High-tech computer motherboard with glowing blue circuits" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyzwR26FFvXDrt4Tl1_Qittf4ZAaZKYLDh47UUETva4YPM7wDHANe48pIg9cF_X9A62yR8uNxpgVlj8EmQkiJNZaGqw3jayHBGBUyjiuCgjQM1jvAoRYYRiqH9FuQGnRgoaIbhnqQlLkUBf7x9dsMml-MWwMfWtAiOCddSJlcSxcmZdaz-urePmhInl8atngQ_oSIBhlZYuz1diFw2Ot742XoW9XkCKYp-9RPF9f8jjQNwwzby-A4VlOx12tAYPB63WzK_ZtRfUw"/>
+</div>
+<div class="flex flex-col justify-between py-1">
+<div>
+<p class="text-[10px] font-bold text-accent-gold uppercase tracking-tighter mb-1">Cyber Security</p>
+<h5 class="text-sm font-bold leading-snug">Protocol Zero: Major AI Frameworks Implement Autonomous Security Patches.</h5>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400">3 hours ago • 6 min read</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Module Previews Grid -->
+<section>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">dashboard</span>
+<h3 class="text-xl font-bold">Module Previews</h3>
+</div>
+<div class="grid grid-cols-3 gap-6">
+<!-- My Calendar -->
+<div class="bg-background-light dark:bg-slate-900/40 border border-primary/10 rounded-2xl p-5 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-sm font-bold text-slate-500 dark:text-slate-400 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">calendar_month</span>
+                                    My Calendar
+                                </h4>
+<span class="size-5 flex items-center justify-center rounded-full bg-primary/20 text-primary text-[10px] font-bold">3</span>
+</div>
+<div class="space-y-3">
+<div class="pl-3 border-l-2 border-primary">
+<p class="text-xs font-bold">Product Strategy Sync</p>
+<p class="text-[10px] text-slate-400">10:00 AM • Room 4B</p>
+</div>
+<div class="pl-3 border-l-2 border-slate-300 dark:border-slate-700">
+<p class="text-xs font-bold">Market Analysis Review</p>
+<p class="text-[10px] text-slate-400">01:30 PM • Virtual</p>
+</div>
+<div class="pl-3 border-l-2 border-slate-300 dark:border-slate-700">
+<p class="text-xs font-bold">Global Briefing Q&amp;A</p>
+<p class="text-[10px] text-slate-400">04:00 PM • Main Stage</p>
+</div>
+</div>
+<button class="mt-auto pt-4 text-[11px] font-bold text-primary flex items-center justify-center gap-1">
+                                Full Schedule <span class="material-symbols-outlined text-xs">arrow_right_alt</span>
+</button>
+</div>
+<!-- Communities -->
+<div class="bg-background-light dark:bg-slate-900/40 border border-primary/10 rounded-2xl p-5 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-sm font-bold text-slate-500 dark:text-slate-400 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">forum</span>
+                                    Communities
+                                </h4>
+<span class="text-[10px] font-bold text-green-500 flex items-center gap-1">
+<span class="size-1.5 bg-green-500 rounded-full"></span> 1.2k Live
+                                </span>
+</div>
+<div class="bg-slate-800/30 dark:bg-slate-800/60 p-3 rounded-xl mb-3">
+<p class="text-[10px] font-bold text-primary mb-1">#SiliconRoundtable</p>
+<p class="text-xs font-medium leading-relaxed italic">"Are the new GPU regulations actually stifling innovation or just redistributing it?"</p>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-[10px] text-slate-400">84 Replies</span>
+<div class="flex -space-x-1.5">
+<div class="size-4 rounded-full border border-background-dark bg-slate-500"></div>
+<div class="size-4 rounded-full border border-background-dark bg-primary"></div>
+<div class="size-4 rounded-full border border-background-dark bg-accent-gold"></div>
+</div>
+</div>
+</div>
+<button class="mt-auto text-[11px] font-bold text-primary flex items-center justify-center gap-1">
+                                Join Discussion <span class="material-symbols-outlined text-xs">arrow_right_alt</span>
+</button>
+</div>
+<!-- Market Analytics -->
+<div class="bg-background-light dark:bg-slate-900/40 border border-primary/10 rounded-2xl p-5 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h4 class="text-sm font-bold text-slate-500 dark:text-slate-400 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">query_stats</span>
+                                    Market Analytics
+                                </h4>
+<span class="text-[10px] text-green-500 font-bold uppercase">+2.4%</span>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between text-xs py-1.5 border-b border-slate-200 dark:border-slate-800">
+<span class="font-medium">MOMENT-500</span>
+<span class="font-bold text-green-500">4,812.20</span>
+</div>
+<div class="flex items-center justify-between text-xs py-1.5 border-b border-slate-200 dark:border-slate-800">
+<span class="font-medium">AI-TECH ETF</span>
+<span class="font-bold text-red-500">214.05</span>
+</div>
+<div class="flex items-center justify-between text-xs py-1.5">
+<span class="font-medium">BTC/USD</span>
+<span class="font-bold text-green-500">94,102.10</span>
+</div>
+</div>
+<button class="mt-auto pt-4 text-[11px] font-bold text-primary flex items-center justify-center gap-1">
+                                Open Terminal <span class="material-symbols-outlined text-xs">arrow_right_alt</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Right Sidebar (Recommended) -->
+<aside class="w-80 flex flex-col border-l border-primary/10 bg-background-light dark:bg-background-dark/50 shrink-0 h-full overflow-y-auto">
+<div class="p-6 border-b border-primary/5">
+<h3 class="text-sm font-bold flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-base">psychology</span>
+                    AI Profile Insight
+                </h3>
+<p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">Based on your focus on <span class="text-primary font-bold">Semiconductors</span> and <span class="text-primary font-bold">Renewable Energy</span>.</p>
+</div>
+<div class="p-6">
+<h4 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-4">Recommended for You</h4>
+<div class="space-y-6">
+<!-- Recommended Item -->
+<div class="group cursor-pointer">
+<div class="relative rounded-xl overflow-hidden aspect-video mb-2">
+<img alt="Tech" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Microscopic view of computer processor architecture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVpoNx2wFw9qvfn5M0_nVctRIyz6y4LaWnu2BRZtG9gQxqDqSqkMbMpIVtCTAtPKPlhTUaf2iXS_mxwyTTq95bO0hMb_gudEVgM7v8knFHr9Dk0FL-Sfzh1i-A5zDJ4UOTIEcA1S9___097Hx2yFpuSX0-48yvq_B5WnTJ3aCxaaF_d5K9iWYJgzSAqZmB5ILQy0mMoNWrxx_O5WPk1zlqJHRhRu8V8L2JVjyU-gb_u8ZX17IuDcrqYUKZzAcL8J6h8YxBjW0nMg"/>
+<div class="absolute top-2 right-2 bg-background-dark/80 backdrop-blur px-2 py-1 rounded text-[10px] font-bold text-white">98% Match</div>
+</div>
+<h5 class="text-sm font-bold group-hover:text-primary transition-colors leading-snug">The Lithography Race: ASML's Next-Gen EUV Impact</h5>
+<p class="text-[11px] text-slate-500 mt-1">Deep dive into the supply chain dependencies of 2025.</p>
+</div>
+<div class="group cursor-pointer">
+<div class="relative rounded-xl overflow-hidden aspect-video mb-2">
+<img alt="Solar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Solar panels reflecting a clear blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtAZyiWcFEtNNYJKRlFY4FABDBShFWb7-yQTKwEt60zpmPH88xX9btKu7ZxU-XR5AwpsYNNyAXXjvgKjKVFvM5i1TOglQV6787HWsPdfmP9GrSdg5yx_Z2rVro4j_8MrLpjudhOBaddqa6i3wEyDtVtLGmt3Oyvx_ylEYXYuz5h_n7HsXg8R9hdxs6LiqdRWK3Tg7lrRpBNFUAP6D0Bue7Pm_8WgJQ54NZ7r_f_YEg98xi9-wz8Mb2AIOZ-2DwDw-CfmDb6xUsAg"/>
+<div class="absolute top-2 right-2 bg-background-dark/80 backdrop-blur px-2 py-1 rounded text-[10px] font-bold text-white">85% Match</div>
+</div>
+<h5 class="text-sm font-bold group-hover:text-primary transition-colors leading-snug">Solar Efficiency Breakpoint: The Perovskite Shift</h5>
+<p class="text-[11px] text-slate-500 mt-1">How new materials are shattering traditional PV limits.</p>
+</div>
+<div class="group cursor-pointer">
+<div class="relative rounded-xl overflow-hidden aspect-video mb-2">
+<img alt="Finance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Financial data charts on a digital screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFG28j2yU7TceZCkX4GvYCnSFzCKjZxiG6aiIjeuhmahyUEPO71gg36pbB9BOt-d1rVGMY-73N510ruXQK99eJDIGQIaZkUJFY2r4LKlKVFbI-SOYYFDJdxbpM3uQzgcBsEIT0aQa6VEGB8oreLpClfaho5W6kwwSo5oYvwamf59aVgEOWkGHXqSN52eXoDgLR1gkTvugvryNcXoVySm-zc4JDAVYRPC9mOt-SCXnuCLnDb-aXafo1y0NbXax5rvc8bDzwK9ZN3w"/>
+<div class="absolute top-2 right-2 bg-background-dark/80 backdrop-blur px-2 py-1 rounded text-[10px] font-bold text-white">72% Match</div>
+</div>
+<h5 class="text-sm font-bold group-hover:text-primary transition-colors leading-snug">Fed Rate Predictions: Analysis of the Q4 Pivot</h5>
+<p class="text-[11px] text-slate-500 mt-1">Quant-based projections for the next interest cycle.</p>
+</div>
+</div>
+</div>
+<div class="mt-auto p-6 bg-slate-100 dark:bg-slate-800/20">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-accent-gold/20 flex items-center justify-center text-accent-gold">
+<span class="material-symbols-outlined">auto_graph</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-slate-500 dark:text-slate-400">DAILY GOAL</p>
+<p class="text-xs font-bold">12/15 Insights Read</p>
+</div>
+</div>
+<div class="mt-3 h-1.5 w-full bg-slate-300 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-accent-gold w-4/5"></div>
+</div>
+</div>
+</aside>
+</div>
+</body></html>

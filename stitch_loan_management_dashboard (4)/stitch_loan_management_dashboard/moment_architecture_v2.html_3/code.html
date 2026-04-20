@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Moment — B2B Partner Control Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Poppins:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+:root {
+  --ink: #0b0c10;
+  --paper: #c5c6c7;
+  --warm: #1f2833;
+  --surface: #15181e;
+  --surface-highlight: #1e222b;
+  --edge: #2e3542;
+  --gold: #66fcf1;
+  --gold-dim: #45a29e;
+  --gold-bg: rgba(102, 252, 241, 0.05);
+  --teal: #1a7a6e;
+  --blue: #1e4d8c;
+  --indigo: #4f46e5;
+  --indigo-dark: #3730a3;
+  --muted: #6f7c8e;
+  --text: #e2e8f0;
+  --subtext: #94a3b8;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+}
+body {
+  background-color: var(--ink);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+.font-heading {
+  font-family: 'Poppins', sans-serif;
+}
+.font-mono {
+  font-family: 'IBM Plex Mono', monospace;
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--edge);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-dim);
+}
+.nav-item {
+  @apply flex items-center gap-3 px-3 py-2.5 rounded-sm text-sm text-[var(--subtext)] hover:text-[var(--text)] hover:bg-[var(--surface-highlight)] transition-colors cursor-pointer border-l-2 border-transparent;
+}
+.nav-item.active {
+  @apply text-[var(--gold)] bg-[var(--surface-highlight)] border-[var(--gold)];
+}
+.data-grid-header {
+  @apply text-[10px] font-mono uppercase tracking-wider text-[var(--muted)] pb-2 border-b border-[var(--edge)];
+}
+.data-row {
+  @apply grid gap-4 py-3 border-b border-[var(--edge)] hover:bg-[var(--surface-highlight)] transition-colors text-xs items-center;
+}
+.btn-primary {
+  @apply px-4 py-2 bg-[var(--gold-dim)] hover:bg-[var(--gold)] text-[var(--ink)] font-semibold rounded-sm transition-all text-xs uppercase tracking-wider flex items-center justify-center gap-2;
+}
+.btn-secondary {
+  @apply px-4 py-2 bg-transparent border border-[var(--edge)] hover:border-[var(--gold)] text-[var(--subtext)] hover:text-[var(--text)] rounded-sm transition-all text-xs font-medium uppercase tracking-wider flex items-center justify-center gap-2;
+}
+.metric-card {
+  @apply bg-[var(--surface-highlight)] border border-[var(--edge)] p-4 rounded-sm flex flex-col justify-between hover:border-[var(--gold-dim)] transition-colors;
+}
+.status-pill {
+  @apply px-2 py-0.5 rounded text-[10px] font-mono font-medium uppercase tracking-wider inline-flex items-center gap-1.5;
+}
+</style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden text-sm">
+<header class="h-14 flex-none bg-[var(--surface)] border-b border-[var(--edge)] flex items-center justify-between px-4 z-20">
+<div class="flex items-center gap-3 w-64">
+<div class="h-8 w-8 bg-gradient-to-br from-[var(--gold)] to-[var(--gold-dim)] rounded-sm flex items-center justify-center text-[var(--ink)] font-bold font-heading text-lg italic shadow-[0_0_15px_rgba(102,252,241,0.3)]">M</div>
+<div class="flex flex-col justify-center">
+<span class="font-heading font-bold text-lg tracking-tight text-[var(--text)] leading-none">Moment</span>
+<span class="text-[9px] text-[var(--gold)] uppercase tracking-widest font-mono">Partner Center</span>
+</div>
+</div>
+<div class="flex-1 max-w-xl mx-8 relative hidden md:block">
+<div class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]">
+<span class="material-symbols-outlined text-lg">search</span>
+</div>
+<input class="w-full bg-[var(--ink)] border border-[var(--edge)] rounded-sm py-1.5 pl-10 pr-12 text-sm text-[var(--text)] placeholder-[var(--muted)] focus:border-[var(--gold)] focus:ring-1 focus:ring-[var(--gold)] transition-all font-mono" placeholder="Search analytics, feeds, or assets..." type="text"/>
+<div class="absolute right-3 top-1/2 -translate-y-1/2 flex gap-2">
+<span class="text-[10px] border border-[var(--edge)] px-1.5 py-0.5 rounded text-[var(--muted)] font-mono bg-[var(--surface)]">CMD+K</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-end hidden md:flex">
+<div class="flex items-center gap-2">
+<span class="text-[9px] font-mono uppercase tracking-widest text-[var(--muted)]">API Status</span>
+<div class="h-1.5 w-1.5 rounded-full bg-[var(--success)] shadow-[0_0_8px_rgba(16,185,129,0.5)] animate-pulse"></div>
+</div>
+<div class="text-[10px] font-medium text-[var(--gold)] font-mono">v4.2.0 Stable</div>
+</div>
+<div class="h-6 w-[1px] bg-[var(--edge)] mx-2"></div>
+<button class="text-[var(--muted)] hover:text-[var(--text)] relative">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-[var(--danger)] rounded-full border border-[var(--surface)]"></span>
+</button>
+<div class="w-8 h-8 rounded bg-[var(--edge)] flex items-center justify-center text-[var(--gold)] border border-[var(--gold-dim)] cursor-pointer hover:bg-[var(--surface-highlight)]">
+<span class="font-heading font-bold text-xs">RT</span>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<aside class="w-64 bg-[var(--ink)] border-r border-[var(--edge)] flex flex-col overflow-y-auto z-10 flex-shrink-0 hidden lg:flex">
+<div class="p-4 space-y-6">
+<div>
+<div class="text-[10px] font-mono uppercase tracking-[2px] text-[var(--muted)] mb-3 opacity-80 pl-3">Organization</div>
+<nav class="space-y-0.5">
+<div class="nav-item active">
+<span class="material-symbols-outlined nav-icon text-lg">dashboard</span>
+            Dashboard
+          </div>
+<div class="nav-item">
+<span class="material-symbols-outlined nav-icon text-lg">analytics</span>
+            Performance
+          </div>
+<div class="nav-item">
+<span class="material-symbols-outlined nav-icon text-lg">feed</span>
+            Content Feeds
+          </div>
+<div class="nav-item">
+<span class="material-symbols-outlined nav-icon text-lg">monetization_on</span>
+            Revenue
+          </div>
+</nav>
+</div>
+<div class="h-[1px] bg-[var(--edge)] mx-3"></div>
+<div>
+<div class="text-[10px] font-mono uppercase tracking-[2px] text-[var(--muted)] mb-3 opacity-80 pl-3">Configuration</div>
+<nav class="space-y-0.5">
+<div class="nav-item">
+<span class="material-symbols-outlined nav-icon text-lg">settings_input_antenna</span>
+            Integrations
+          </div>
+<div class="nav-item">
+<span class="material-symbols-outlined nav-icon text-lg">admin_panel_settings</span>
+            Permissions
+          </div>
+<div class="nav-item">
+<span class="material-symbols-outlined nav-icon text-lg">api</span>
+            API Keys
+          </div>
+</nav>
+</div>
+</div>
+<div class="mt-auto p-4 border-t border-[var(--edge)]">
+<div class="bg-[var(--surface)] border border-[var(--edge)] p-3 rounded-sm">
+<div class="flex justify-between items-center mb-2">
+<span class="text-[10px] font-mono uppercase text-[var(--muted)]">Plan Usage</span>
+<span class="text-[10px] text-[var(--gold)]">Pro Enterprise</span>
+</div>
+<div class="w-full bg-[var(--edge)] h-1 rounded-full overflow-hidden mb-1">
+<div class="bg-[var(--gold)] h-full w-[72%]"></div>
+</div>
+<div class="flex justify-between text-[9px] text-[var(--subtext)] font-mono">
+<span>72% of 5M requests</span>
+<span>Resets in 4d</span>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex overflow-hidden">
+<div class="flex-1 flex flex-col overflow-hidden bg-[var(--surface)] min-w-0">
+<div class="flex-none bg-[var(--ink)] border-b border-[var(--edge)] flex items-center px-6 h-14 justify-between">
+<div class="flex items-center gap-4">
+<h1 class="text-sm font-semibold text-[var(--text)] uppercase tracking-wider">Performance Overview</h1>
+<div class="h-4 w-[1px] bg-[var(--edge)]"></div>
+<div class="flex gap-2 text-[11px] font-mono text-[var(--subtext)]">
+<span class="text-[var(--gold)] cursor-pointer hover:underline">Last 24h</span>
+<span class="cursor-pointer hover:text-[var(--text)]">Last 7d</span>
+<span class="cursor-pointer hover:text-[var(--text)]">Last 30d</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-[var(--gold)] hover:text-[var(--gold-dim)] text-[11px] font-mono uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-base">download</span> Export CSV
+          </button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-8">
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xs font-mono font-medium text-[var(--gold)] uppercase tracking-[1px] flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">table_chart</span> Content Performance
+            </h2>
+<div class="flex gap-2">
+<input class="bg-[var(--ink)] border border-[var(--edge)] text-[10px] px-2 py-1 rounded-sm w-48 text-[var(--text)] focus:border-[var(--gold)] focus:ring-0" placeholder="Filter content..." type="text"/>
+</div>
+</div>
+<div class="bg-[var(--ink)] border border-[var(--edge)] rounded-sm overflow-hidden">
+<div class="grid grid-cols-12 gap-4 px-4 py-3 bg-[var(--surface-highlight)] border-b border-[var(--edge)] text-[10px] font-mono uppercase tracking-wider text-[var(--muted)] font-semibold">
+<div class="col-span-5">Article / Content Asset</div>
+<div class="col-span-2 text-right">Reach (Imp)</div>
+<div class="col-span-2 text-right">CTR %</div>
+<div class="col-span-2 text-center">Reliability Score</div>
+<div class="col-span-1 text-center">Status</div>
+</div>
+<div class="grid grid-cols-12 gap-4 px-4 py-3 border-b border-[var(--edge)] hover:bg-[var(--surface-highlight)] items-center group transition-colors">
+<div class="col-span-5 flex flex-col justify-center">
+<span class="text-xs font-medium text-[var(--text)] group-hover:text-[var(--gold)] truncate transition-colors">Global Energy Transition: 2024 Report</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-[9px] text-[var(--subtext)] font-mono">ID: #8829-AZ</span>
+<span class="text-[9px] bg-[var(--edge)] px-1 rounded text-[var(--muted)]">Politics</span>
+</div>
+</div>
+<div class="col-span-2 text-right font-mono text-xs text-[var(--text)]">1.2M</div>
+<div class="col-span-2 text-right font-mono text-xs text-[var(--success)]">4.8%</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-emerald-950/40 text-emerald-400 border border-emerald-900/50 text-[10px] font-mono">98/100</span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="material-symbols-outlined text-[var(--success)] text-base" title="Active">check_circle</span>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-4 px-4 py-3 border-b border-[var(--edge)] hover:bg-[var(--surface-highlight)] items-center group transition-colors">
+<div class="col-span-5 flex flex-col justify-center">
+<span class="text-xs font-medium text-[var(--text)] group-hover:text-[var(--gold)] truncate transition-colors">Tech Giants Face New EU AI Regulations</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-[9px] text-[var(--subtext)] font-mono">ID: #9910-BB</span>
+<span class="text-[9px] bg-[var(--edge)] px-1 rounded text-[var(--muted)]">Technology</span>
+</div>
+</div>
+<div class="col-span-2 text-right font-mono text-xs text-[var(--text)]">854K</div>
+<div class="col-span-2 text-right font-mono text-xs text-[var(--text)]">2.1%</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-emerald-950/40 text-emerald-400 border border-emerald-900/50 text-[10px] font-mono">94/100</span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="material-symbols-outlined text-[var(--success)] text-base" title="Active">check_circle</span>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-4 px-4 py-3 border-b border-[var(--edge)] hover:bg-[var(--surface-highlight)] items-center group transition-colors">
+<div class="col-span-5 flex flex-col justify-center">
+<span class="text-xs font-medium text-[var(--text)] group-hover:text-[var(--gold)] truncate transition-colors">Market Analysis: Asian Equities Dip</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-[9px] text-[var(--subtext)] font-mono">ID: #7721-XC</span>
+<span class="text-[9px] bg-[var(--edge)] px-1 rounded text-[var(--muted)]">Finance</span>
+</div>
+</div>
+<div class="col-span-2 text-right font-mono text-xs text-[var(--text)]">320K</div>
+<div class="col-span-2 text-right font-mono text-xs text-[var(--warning)]">1.2%</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-yellow-950/40 text-yellow-500 border border-yellow-900/50 text-[10px] font-mono">82/100</span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="material-symbols-outlined text-[var(--muted)] text-base" title="Archived">archive</span>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-4 px-4 py-3 border-b border-[var(--edge)] hover:bg-[var(--surface-highlight)] items-center group transition-colors">
+<div class="col-span-5 flex flex-col justify-center">
+<span class="text-xs font-medium text-[var(--text)] group-hover:text-[var(--gold)] truncate transition-colors">Opinion: The Future of Remote Work</span>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-[9px] text-[var(--subtext)] font-mono">ID: #5512-OP</span>
+<span class="text-[9px] bg-[var(--edge)] px-1 rounded text-[var(--muted)]">Lifestyle</span>
+</div>
+</div>
+<div class="col-span-2 text-right font-mono text-xs text-[var(--text)]">12K</div>
+<div class="col-span-2 text-right font-mono text-xs text-[var(--text)]">0.5%</div>
+<div class="col-span-2 flex justify-center">
+<span class="px-2 py-0.5 rounded-full bg-red-950/40 text-red-400 border border-red-900/50 text-[10px] font-mono">Low Vol</span>
+</div>
+<div class="col-span-1 flex justify-center">
+<span class="material-symbols-outlined text-[var(--danger)] text-base" title="Issues Found">warning</span>
+</div>
+</div>
+<div class="px-4 py-2 bg-[var(--surface)] text-center">
+<button class="text-[10px] uppercase font-mono text-[var(--muted)] hover:text-[var(--gold)] tracking-widest transition-colors">View All 1,204 Entries</button>
+</div>
+</div>
+</section>
+<section>
+<h2 class="text-xs font-mono font-medium text-[var(--gold)] uppercase tracking-[1px] flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-sm">verified_user</span> Source Verification Settings
+            </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-[var(--surface-highlight)] border border-[var(--edge)] p-5 rounded-sm">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-sm font-semibold text-[var(--text)]">Organization Credentials</h3>
+<p class="text-[11px] text-[var(--muted)] mt-1">Manage your verified publisher status keys.</p>
+</div>
+<span class="status-pill bg-emerald-950/30 text-emerald-400 border border-emerald-900/50">Verified</span>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-[10px] font-mono uppercase text-[var(--subtext)] mb-1">Publisher ID</label>
+<div class="flex gap-2">
+<input class="flex-1 bg-[var(--ink)] border border-[var(--edge)] text-xs text-[var(--subtext)] font-mono p-2 rounded-sm opacity-70" disabled="" type="text" value="PUB-8821-X992-MOMENT-V4"/>
+<button class="p-2 border border-[var(--edge)] hover:border-[var(--text)] rounded-sm text-[var(--subtext)] transition-colors">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+</div>
+</div>
+<div>
+<label class="block text-[10px] font-mono uppercase text-[var(--subtext)] mb-1">Fact-Check Protocol Level</label>
+<select class="w-full bg-[var(--ink)] border border-[var(--edge)] text-xs text-[var(--text)] p-2 rounded-sm focus:border-[var(--gold)] focus:ring-0">
+<option>Strict (ISO 9001 Compliant)</option>
+<option>Standard (Community Guidelines)</option>
+<option>Relaxed (Blog/Opinion)</option>
+</select>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-[var(--edge)] flex justify-end">
+<button class="text-xs text-[var(--gold)] hover:underline font-mono">Update Certificates</button>
+</div>
+</div>
+<div class="bg-[var(--surface-highlight)] border border-[var(--edge)] p-5 rounded-sm">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-sm font-semibold text-[var(--text)]">Trust Score Configuration</h3>
+<p class="text-[11px] text-[var(--muted)] mt-1">Adjust how your content is weighted by the Moment algorithm.</p>
+</div>
+<div class="text-right">
+<div class="text-xl font-mono font-bold text-[var(--gold)]">92.4</div>
+<div class="text-[9px] text-[var(--subtext)] uppercase">Current Score</div>
+</div>
+</div>
+<div class="space-y-3">
+<div>
+<div class="flex justify-between text-[10px] text-[var(--subtext)] mb-1 font-mono">
+<span>Transparency Level</span>
+<span class="text-[var(--text)]">High</span>
+</div>
+<div class="h-1 bg-[var(--edge)] rounded-full overflow-hidden">
+<div class="h-full bg-[var(--success)] w-[85%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] text-[var(--subtext)] mb-1 font-mono">
+<span>Correction Speed</span>
+<span class="text-[var(--text)]">&lt; 2h Avg</span>
+</div>
+<div class="h-1 bg-[var(--edge)] rounded-full overflow-hidden">
+<div class="h-full bg-[var(--blue)] w-[92%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] text-[var(--subtext)] mb-1 font-mono">
+<span>Citation Density</span>
+<span class="text-[var(--text)]">Medium</span>
+</div>
+<div class="h-1 bg-[var(--edge)] rounded-full overflow-hidden">
+<div class="h-full bg-[var(--warning)] w-[60%]"></div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-[var(--edge)] flex justify-end">
+<button class="text-xs text-[var(--gold)] hover:underline font-mono">View Audit Logs</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<aside class="w-80 bg-[var(--ink)] border-l border-[var(--edge)] flex flex-col z-10 flex-shrink-0">
+<div class="p-5 border-b border-[var(--edge)]">
+<h3 class="text-[10px] font-mono uppercase tracking-[2px] text-[var(--gold)] mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">bolt</span> Operations
+        </h3>
+<div class="grid grid-cols-1 gap-3">
+<button class="btn-primary w-full">
+<span class="material-symbols-outlined text-lg">upload_file</span>
+            Upload New Feed
+          </button>
+<button class="btn-secondary w-full group">
+<span class="material-symbols-outlined text-lg group-hover:text-[var(--gold)]">picture_as_pdf</span>
+            Export PDF Report
+          </button>
+<button class="btn-secondary w-full group">
+<span class="material-symbols-outlined text-lg group-hover:text-[var(--gold)]">settings_ethernet</span>
+            Manage Webhooks
+          </button>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col min-h-0">
+<h3 class="text-[10px] font-mono uppercase tracking-[2px] text-[var(--gold)] mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">psychology</span> Sentiment AI
+        </h3>
+<div class="bg-[var(--surface-highlight)] rounded-sm p-4 border border-[var(--edge)] mb-4">
+<div class="flex justify-between items-end mb-2">
+<span class="text-xs font-semibold text-[var(--text)]">Audience Mood</span>
+<span class="text-[10px] font-mono text-[var(--success)]">Positive (+12%)</span>
+</div>
+<div class="flex h-3 rounded-sm overflow-hidden w-full">
+<div class="bg-[var(--success)] w-[65%]" title="Positive"></div>
+<div class="bg-[var(--edge)] w-[20%]" title="Neutral"></div>
+<div class="bg-[var(--danger)] w-[15%]" title="Negative"></div>
+</div>
+<div class="flex justify-between text-[9px] text-[var(--subtext)] mt-1 font-mono uppercase">
+<span>Pos 65%</span>
+<span>Neu 20%</span>
+<span>Neg 15%</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto pr-1 custom-scrollbar">
+<h4 class="text-[10px] font-mono uppercase text-[var(--muted)] mb-3">Recent Comment Analysis</h4>
+<div class="space-y-3">
+<div class="p-3 bg-[var(--surface)] border border-[var(--edge)] rounded-sm">
+<div class="flex justify-between mb-1">
+<span class="text-[10px] font-bold text-[var(--text)]">@TechInvest24</span>
+<span class="text-[9px] text-[var(--subtext)]">2m ago</span>
+</div>
+<p class="text-[11px] text-[var(--subtext)] italic">"Great breakdown of the regulatory framework. Very helpful for compliance."</p>
+<div class="mt-2 flex gap-2">
+<span class="text-[9px] px-1.5 py-0.5 bg-emerald-950/30 text-emerald-400 rounded border border-emerald-900/30">Constructive</span>
+<span class="text-[9px] px-1.5 py-0.5 bg-[var(--edge)] text-[var(--muted)] rounded border border-[var(--edge)]">Re: EU AI Regs</span>
+</div>
+</div>
+<div class="p-3 bg-[var(--surface)] border border-[var(--edge)] rounded-sm">
+<div class="flex justify-between mb-1">
+<span class="text-[10px] font-bold text-[var(--text)]">@MarketWatcher</span>
+<span class="text-[9px] text-[var(--subtext)]">15m ago</span>
+</div>
+<p class="text-[11px] text-[var(--subtext)] italic">"I think the data on Asian equities is outdated. Check Hang Seng index again."</p>
+<div class="mt-2 flex gap-2">
+<span class="text-[9px] px-1.5 py-0.5 bg-yellow-950/30 text-yellow-400 rounded border border-yellow-900/30">Correction Request</span>
+<span class="text-[9px] px-1.5 py-0.5 bg-[var(--edge)] text-[var(--muted)] rounded border border-[var(--edge)]">Re: Market Analysis</span>
+</div>
+</div>
+<div class="p-3 bg-[var(--surface)] border border-[var(--edge)] rounded-sm opacity-60">
+<div class="flex justify-between mb-1">
+<span class="text-[10px] font-bold text-[var(--text)]">@AnonUser99</span>
+<span class="text-[9px] text-[var(--subtext)]">42m ago</span>
+</div>
+<p class="text-[11px] text-[var(--subtext)] italic">"[Automated Flag: Toxic language detected]"</p>
+<div class="mt-2 flex gap-2">
+<span class="text-[9px] px-1.5 py-0.5 bg-red-950/30 text-red-400 rounded border border-red-900/30">Hidden</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-[var(--edge)] bg-[var(--surface-highlight)]">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-[var(--gold)] animate-pulse"></div>
+<span class="text-[10px] font-mono uppercase text-[var(--gold)] tracking-wider">System Operational</span>
+</div>
+<div class="text-[9px] text-[var(--muted)] mt-1">Last sync: 14:02:22 UTC</div>
+</div>
+</aside>
+</main>
+</div>
+
+</body></html>

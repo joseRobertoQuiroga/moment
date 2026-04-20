@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verification &amp; Fact-Check Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f46e5", // Indigo-600
+                        "primary-dark": "#3730a3", // Indigo-800
+                        "primary-light": "#818cf8", // Indigo-400
+                        "secondary": "#fbbf24", // Amber-400 for Gold accents
+                        "background-light": "#f8fafc", // Slate-50
+                        "background-dark": "#0f172a", // Slate-900
+                        "surface-dark": "#1e293b", // Slate-800
+                        "surface-darker": "#020617", // Slate-950
+                        "border-dark": "#334155", // Slate-700
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between border-b border-slate-200 dark:border-border-dark bg-white dark:bg-surface-darker px-6 py-3 h-16 shrink-0 z-20">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="size-8 text-primary flex items-center justify-center bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight dark:text-white">Moment <span class="text-slate-400 font-medium text-lg">Verification Lab</span></h1>
+</div>
+<div class="hidden md:flex relative group w-96">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2 border-none rounded-lg leading-5 bg-slate-100 dark:bg-surface-dark text-slate-900 dark:text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm" placeholder="Search claims, sources, or evidence IDs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-light transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium text-primary dark:text-primary-light border-b-2 border-primary pb-0.5" href="#">Claims</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-light transition-colors" href="#">Evidence</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-light transition-colors" href="#">Community</a>
+</nav>
+<div class="h-6 w-px bg-slate-200 dark:bg-border-dark hidden lg:block"></div>
+<div class="flex items-center gap-3">
+<button class="relative p-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 size-2 bg-red-500 rounded-full border-2 border-white dark:border-surface-darker"></span>
+</button>
+<div class="size-8 rounded-full bg-slate-200 dark:bg-surface-dark overflow-hidden ring-2 ring-transparent hover:ring-primary transition-all cursor-pointer bg-cover bg-center" data-alt="User profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4k0jgt0QSikHlHdKnFhYjKP7WBJu1hfoWm5TzxoJY_dvRI1CNsKnlQOnQDXAYHB9Ts0PEkewAJek6jeOtbI2JzovLRIuCAEQzycPV7NrvJOxB6lNWVySA3qHAKz-cvCN0lrMKMNc1EZvvS6w7Zz0Ov3J3ONSgWRc1stUedJcfRawRUZI2we8_3Fb4ytC5gmgsLUo6TxTM3_RCbsXtniLNldMCnr0QfpZG0fK37bA7p_ivSXMeWGYdSJPV1PBHH974BhbDi299SQ');"></div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Main Content Area: Rumor Investigation Board (3/4 width) -->
+<main class="flex-1 flex flex-col min-w-0 bg-slate-50 dark:bg-background-dark overflow-hidden">
+<!-- Filters & Header -->
+<div class="px-6 py-5 border-b border-slate-200 dark:border-border-dark flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-2xl font-bold dark:text-white flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">radar</span>
+                        Rumor Investigation Board
+                    </h2>
+<div class="flex gap-2 text-sm text-slate-500 dark:text-slate-400">
+<span>Updated: <span class="font-mono text-slate-700 dark:text-slate-300">Just now</span></span>
+</div>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+<button class="flex items-center gap-2 px-3 py-1.5 bg-primary text-white rounded-lg text-sm font-medium whitespace-nowrap shadow-sm shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        All Claims
+                    </button>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-surface-dark text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-border-dark rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap transition-colors">
+<span class="material-symbols-outlined text-[18px]">policy</span>
+                        Political
+                    </button>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-surface-dark text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-border-dark rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap transition-colors">
+<span class="material-symbols-outlined text-[18px]">science</span>
+                        Scientific
+                    </button>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-surface-dark text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-border-dark rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap transition-colors">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+                        Viral Trends
+                    </button>
+<div class="h-6 w-px bg-slate-300 dark:bg-border-dark mx-1"></div>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-surface-dark text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-border-dark rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap transition-colors">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                        Verified
+                    </button>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-surface-dark text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-border-dark rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap transition-colors">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+                        Debunked
+                    </button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="flex-1 overflow-auto p-6">
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-surface-darker/50 border-b border-slate-200 dark:border-border-dark text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+<th class="px-6 py-4 w-1/3">Claim Details</th>
+<th class="px-6 py-4 w-40">AI Verdict</th>
+<th class="px-6 py-4">Evidence</th>
+<th class="px-6 py-4 w-32">Credibility</th>
+<th class="px-6 py-4 w-24 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-border-dark">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-6 py-4 align-top">
+<div class="flex gap-3">
+<div class="mt-1 shrink-0">
+<div class="size-8 rounded-full bg-slate-100 dark:bg-surface-darker flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white leading-snug mb-1">"Politician X voted for bill Y secretly during recess"</p>
+<div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Politics</span>
+<span>•</span>
+<span>Reported 2h ago</span>
+<span>•</span>
+<span class="text-red-500 font-medium">High Velocity</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-top">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-red-100 dark:bg-red-900/30 px-2.5 py-1 text-xs font-medium text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+</span>
+                                        Unlikely
+                                    </span>
+<div class="mt-2 text-xs text-slate-500 dark:text-slate-400">Confidence: 89%</div>
+</td>
+<td class="px-6 py-4 align-top">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-2 text-xs text-primary dark:text-primary-light hover:underline" href="#">
+<span class="material-symbols-outlined text-[14px]">description</span>
+                                            Official Session Logs (PDF)
+                                        </a>
+<a class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-light" href="#">
+<span class="material-symbols-outlined text-[14px]">link</span>
+                                            3 News Articles
+                                        </a>
+</div>
+</td>
+<td class="px-6 py-4 align-top">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-sm font-bold text-slate-900 dark:text-white">25</span>
+<span class="text-xs text-slate-500">/ 100</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 dark:bg-surface-darker rounded-full overflow-hidden">
+<div class="h-full bg-red-500 w-[25%] rounded-full"></div>
+</div>
+</td>
+<td class="px-6 py-4 align-top text-right">
+<button class="text-primary hover:text-primary-dark dark:text-primary-light dark:hover:text-white font-medium text-sm">Verify</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-6 py-4 align-top">
+<div class="flex gap-3">
+<div class="mt-1 shrink-0">
+<div class="size-8 rounded-full bg-slate-100 dark:bg-surface-darker flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined text-[18px]">public</span>
+</div>
+</div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white leading-snug mb-1">"New virus variant spreads via municipal water supply"</p>
+<div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Health</span>
+<span>•</span>
+<span>Reported 4h ago</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-top">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-red-100 dark:bg-red-900/30 px-2.5 py-1 text-xs font-medium text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800">
+<span class="size-1.5 rounded-full bg-red-500"></span>
+                                        False
+                                    </span>
+<div class="mt-2 text-xs text-slate-500 dark:text-slate-400">Confidence: 98%</div>
+</td>
+<td class="px-6 py-4 align-top">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-2 text-xs text-primary dark:text-primary-light hover:underline" href="#">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+                                            WHO Official Statement
+                                        </a>
+<div class="flex -space-x-2 overflow-hidden py-1">
+<img alt="Expert User" class="inline-block size-6 rounded-full ring-2 ring-white dark:ring-surface-dark" data-alt="Expert Reviewer Face" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClH91Ix3_oLMg1prSgWFNJklDfp4bQ24IW0QRpQauDU3vDnSgpUwOkWkkUZcQD8B7mikpWykX3FzxCNWZBDRY0BR_rSNFNNaSmm19px3m4_l3f2J-kmW_9DsRvkI20X3N863c3sb-TKZrf1nJLmSenMgUQOTB4Xfj13zexi_-mWus_lfO-DIk1bw4EvRg_N4QJDVlRmOdXnHWk5NxdPQiG0mc6FxIvymVRHTZbXiWKTN4GEmBHX6E8FiYgEnEyGgyy5ZHSfBw0Hg"/>
+<img alt="Expert User" class="inline-block size-6 rounded-full ring-2 ring-white dark:ring-surface-dark" data-alt="Expert Reviewer Face" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQziVsNCHjzMlYNSZIl0sM_VGkGZXMaHnNFy4sXqXLlfnnUMaGjcU3ZPfqdGua7qy1JhOH4v6wFzvEPViGMmmw3XjF4fhjPyxkiaZt7TTxYwnBxe1fwJs1ri-Mn8-WGsWB6mf5PTgrvfxFbTtmVi2BAfIT-DAra_dkC76bfc6zIJ6F1HVwm2UyMOuxkGPr4gWiDKGukjTV_bEHT8zz5u1Iii01ybtxh_0KpoYGW6x8HrtEANHuvjVf9kD-qc8GolWVkfpryn-TDw"/>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-top">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-sm font-bold text-slate-900 dark:text-white">10</span>
+<span class="text-xs text-slate-500">/ 100</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 dark:bg-surface-darker rounded-full overflow-hidden">
+<div class="h-full bg-red-600 w-[10%] rounded-full"></div>
+</div>
+</td>
+<td class="px-6 py-4 align-top text-right">
+<button class="text-primary hover:text-primary-dark dark:text-primary-light dark:hover:text-white font-medium text-sm">Verify</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-6 py-4 align-top">
+<div class="flex gap-3">
+<div class="mt-1 shrink-0">
+<div class="size-8 rounded-full bg-slate-100 dark:bg-surface-darker flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined text-[18px]">memory</span>
+</div>
+</div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white leading-snug mb-1">"Tech Giant Z releasing VR headset next week"</p>
+<div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Tech</span>
+<span>•</span>
+<span>Reported 6h ago</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-top">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-green-100 dark:bg-green-900/30 px-2.5 py-1 text-xs font-medium text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                                        True
+                                    </span>
+<div class="mt-2 text-xs text-slate-500 dark:text-slate-400">Confidence: 92%</div>
+</td>
+<td class="px-6 py-4 align-top">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-2 text-xs text-primary dark:text-primary-light hover:underline" href="#">
+<span class="material-symbols-outlined text-[14px]">image</span>
+                                            Leaked Spec Sheet (Img)
+                                        </a>
+</div>
+</td>
+<td class="px-6 py-4 align-top">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-sm font-bold text-slate-900 dark:text-white">92</span>
+<span class="text-xs text-slate-500">/ 100</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 dark:bg-surface-darker rounded-full overflow-hidden">
+<div class="h-full bg-green-500 w-[92%] rounded-full"></div>
+</div>
+</td>
+<td class="px-6 py-4 align-top text-right">
+<button class="text-primary hover:text-primary-dark dark:text-primary-light dark:hover:text-white font-medium text-sm">Verify</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-6 py-4 align-top">
+<div class="flex gap-3">
+<div class="mt-1 shrink-0">
+<div class="size-8 rounded-full bg-slate-100 dark:bg-surface-darker flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+</div>
+<div>
+<p class="font-medium text-slate-900 dark:text-white leading-snug mb-1">"Celebrity A donating entire fortune to charity"</p>
+<div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Entertainment</span>
+<span>•</span>
+<span>Reported 8h ago</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-top">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-yellow-100 dark:bg-yellow-900/30 px-2.5 py-1 text-xs font-medium text-yellow-700 dark:text-yellow-300 border border-yellow-200 dark:border-yellow-800">
+<span class="size-1.5 rounded-full bg-yellow-500"></span>
+                                        Unverified
+                                    </span>
+<div class="mt-2 text-xs text-slate-500 dark:text-slate-400">Confidence: 45%</div>
+</td>
+<td class="px-6 py-4 align-top">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-light" href="#">
+<span class="material-symbols-outlined text-[14px]">chat</span>
+                                            Twitter Thread
+                                        </a>
+</div>
+</td>
+<td class="px-6 py-4 align-top">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-sm font-bold text-slate-900 dark:text-white">45</span>
+<span class="text-xs text-slate-500">/ 100</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 dark:bg-surface-darker rounded-full overflow-hidden">
+<div class="h-full bg-yellow-500 w-[45%] rounded-full"></div>
+</div>
+</td>
+<td class="px-6 py-4 align-top text-right">
+<button class="text-primary hover:text-primary-dark dark:text-primary-light dark:hover:text-white font-medium text-sm">Verify</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Right Sidebar (1/4 width) -->
+<aside class="w-96 bg-white dark:bg-surface-darker border-l border-slate-200 dark:border-border-dark flex flex-col shrink-0 overflow-y-auto z-10">
+<!-- Submit New Claim Section -->
+<div class="p-6 border-b border-slate-200 dark:border-border-dark bg-slate-50 dark:bg-surface-darker/50">
+<h3 class="text-sm font-bold uppercase text-slate-500 dark:text-slate-400 mb-4 tracking-wider">Submit Analysis</h3>
+<div class="bg-white dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-slate-200 dark:border-border-dark">
+<div class="mb-4">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Claim or URL</label>
+<textarea class="w-full rounded-lg border-slate-300 dark:border-border-dark bg-slate-50 dark:bg-background-dark text-sm dark:text-white focus:ring-primary focus:border-primary placeholder-slate-400" placeholder="Paste a link or describe the rumor..." rows="3"></textarea>
+</div>
+<div class="flex items-center justify-between">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<button class="bg-primary hover:bg-primary-dark text-white text-sm font-medium py-2 px-4 rounded-lg shadow-sm transition-colors flex items-center gap-2">
+<span>Submit Claim</span>
+<span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Top Fact Checkers -->
+<div class="p-6 flex-1">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-sm font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Fact-Checker Rankings</h3>
+<a class="text-xs font-medium text-primary dark:text-primary-light hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-4">
+<!-- User 1 -->
+<div class="flex items-center gap-3 group cursor-pointer p-2 -mx-2 rounded-lg hover:bg-slate-50 dark:hover:bg-surface-dark transition-colors">
+<div class="relative">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="Top Ranked User Portrait" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDX9DFD3Hv6aEjGVYDri2GGUnnojCGDuoLOJ_zNHsokMEhucaEwmRCjM75H2O8IvHYMfKx1q_8MHaKeosqLF_9rxd-VMptK7kbKhSBdBv2tVUoOlcOZIoD0qbQCXnkDNBcIbwRfecEtV1KJXx0Wo5hiZmtCTnMbHHDEUTDSRCY2N876EUmv_BertlusZSzM9gr9cMUl5mgMrJyAg1v4-36iDE9guRrLJcvGCOJHL9EF5EBgtdDMrgCSgZVHtBuZAbdQAnlHv0_3cQ');"></div>
+<div class="absolute -bottom-1 -right-1 bg-secondary text-surface-darker rounded-full size-5 flex items-center justify-center text-[10px] font-bold border-2 border-white dark:border-surface-darker">1</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1">
+<p class="text-sm font-bold text-slate-900 dark:text-white truncate">Sarah Jenkins</p>
+<span class="material-symbols-outlined text-secondary text-[14px]" title="Verified Expert">verified</span>
+</div>
+<p class="text-xs text-slate-500 truncate">Senior Political Analyst</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-primary dark:text-primary-light">98.5%</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-wide">Accuracy</p>
+</div>
+</div>
+<!-- User 2 -->
+<div class="flex items-center gap-3 group cursor-pointer p-2 -mx-2 rounded-lg hover:bg-slate-50 dark:hover:bg-surface-dark transition-colors">
+<div class="relative">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="Ranked User Portrait" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDITnwBykHTBp9hFmr7mbIqeW8zHCTIgAiHWLVqUXab0KD7Is2jT3FKbY0gCewntw3fluQ0URv-HmkQWg3kEDVDP8KFlpF7IO-iVJmHoLeWCwD-yZHRX2peS5JziXnyvQr3NBOn8POkw4l3Z00BUM0_z4-1_kp8eQQM--QtOYzXPoJoZ-VMJcElhototc8TA8zW7uau1Z5u0FAYlNU8yUuicEe9GjYflAsRgTrocIWZHont9nNKBR8OrhEpq_Y0zXfqcy5D3TDO0Q');"></div>
+<div class="absolute -bottom-1 -right-1 bg-slate-200 dark:bg-slate-600 text-slate-600 dark:text-slate-200 rounded-full size-5 flex items-center justify-center text-[10px] font-bold border-2 border-white dark:border-surface-darker">2</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1">
+<p class="text-sm font-bold text-slate-900 dark:text-white truncate">David Chen</p>
+<span class="material-symbols-outlined text-secondary text-[14px]" title="Verified Expert">verified</span>
+</div>
+<p class="text-xs text-slate-500 truncate">Virology Specialist</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-primary dark:text-primary-light">96.2%</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-wide">Accuracy</p>
+</div>
+</div>
+<!-- User 3 -->
+<div class="flex items-center gap-3 group cursor-pointer p-2 -mx-2 rounded-lg hover:bg-slate-50 dark:hover:bg-surface-dark transition-colors">
+<div class="relative">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="Ranked User Portrait" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCWD-f3W_1mmDreLRlo5cWlPQjBpGCfkLaMAXKQCX5msJ3BCbZqwkbBb7jONddU-FNpt0_rLkVM4TnPkGeZ6hrssl-mh2cc-OC45pW3o0OemLFBY35fartQAHGuir1u-HvTYqi6MBN-BGceewnUPlXuyKOvB8Op83CRwtnI2qgR564ROUaggAQwCBiaQhIauJ_CkwzLuVe7Hbj6Q8vKrP0xCtRMp-DP2fZ9nfHOgzuPBDO9FNPBCHmk-j3mCkeLPpjTJLcmDIz7SQ');"></div>
+<div class="absolute -bottom-1 -right-1 bg-slate-200 dark:bg-slate-600 text-slate-600 dark:text-slate-200 rounded-full size-5 flex items-center justify-center text-[10px] font-bold border-2 border-white dark:border-surface-darker">3</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1">
+<p class="text-sm font-bold text-slate-900 dark:text-white truncate">Elena Rodriguez</p>
+</div>
+<p class="text-xs text-slate-500 truncate">Investigative Journalist</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-primary dark:text-primary-light">94.8%</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-wide">Accuracy</p>
+</div>
+</div>
+<!-- User 4 -->
+<div class="flex items-center gap-3 group cursor-pointer p-2 -mx-2 rounded-lg hover:bg-slate-50 dark:hover:bg-surface-dark transition-colors">
+<div class="relative">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="Ranked User Portrait" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCWngf2nAmQE5b9HkqLgihun2GEDT5TcupbdN3mXlYLONIcni7yf4l-Q_fT7Mq_8ar-dpRcMQtdPYrg7QjDgoX8WZBVjh8ycG2frsH1gAjw9nW4-0in_N4aPQ4WEdhY-t3F0ayonTjNpSJphc3Iojq88dj07BJG-Y-oOjFxvztvCqbJWZFgzchdeOA61PI9lMh6gHUyWwNFdU6rT2-OUIYfh5b35ff379yq25TuTkTTD7fxdaaM5IwSMkwVUts4gAnOOClfKl-goA');"></div>
+<div class="absolute -bottom-1 -right-1 bg-slate-200 dark:bg-slate-600 text-slate-600 dark:text-slate-200 rounded-full size-5 flex items-center justify-center text-[10px] font-bold border-2 border-white dark:border-surface-darker">4</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1">
+<p class="text-sm font-bold text-slate-900 dark:text-white truncate">Marcus Johnson</p>
+</div>
+<p class="text-xs text-slate-500 truncate">Data Scientist</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-primary dark:text-primary-light">93.1%</p>
+<p class="text-[10px] text-slate-400 uppercase tracking-wide">Accuracy</p>
+</div>
+</div>
+</div>
+<!-- Live Feed Widget -->
+<div class="mt-8">
+<h3 class="text-sm font-bold uppercase text-slate-500 dark:text-slate-400 mb-4 tracking-wider flex items-center gap-2">
+<span class="size-2 rounded-full bg-green-500 animate-pulse"></span>
+                        Live Community Feed
+                    </h3>
+<div class="space-y-4">
+<div class="flex gap-3 text-sm">
+<div class="mt-0.5">
+<span class="material-symbols-outlined text-slate-400 text-[16px]">how_to_vote</span>
+</div>
+<div>
+<p class="text-slate-600 dark:text-slate-300"><span class="font-medium text-slate-900 dark:text-white">Alex M.</span> voted <span class="text-green-600 dark:text-green-400 font-medium">True</span> on Claim #4829</p>
+<p class="text-xs text-slate-400 mt-0.5">2 mins ago</p>
+</div>
+</div>
+<div class="flex gap-3 text-sm">
+<div class="mt-0.5">
+<span class="material-symbols-outlined text-slate-400 text-[16px]">upload_file</span>
+</div>
+<div>
+<p class="text-slate-600 dark:text-slate-300"><span class="font-medium text-slate-900 dark:text-white">Team Alpha</span> uploaded new evidence for Claim #4810</p>
+<p class="text-xs text-slate-400 mt-0.5">5 mins ago</p>
+</div>
+</div>
+<div class="flex gap-3 text-sm">
+<div class="mt-0.5">
+<span class="material-symbols-outlined text-slate-400 text-[16px]">comment</span>
+</div>
+<div>
+<p class="text-slate-600 dark:text-slate-300"><span class="font-medium text-slate-900 dark:text-white">Sarah J.</span> commented on "Water Virus" thread</p>
+<p class="text-xs text-slate-400 mt-0.5">12 mins ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</body></html>

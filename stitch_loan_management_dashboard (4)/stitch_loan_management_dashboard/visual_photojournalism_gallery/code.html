@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Moment - Visual Photojournalism Gallery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eebd2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221d10",
+                        "neutral-dark": "#393528",
+                        "neutral-text": "#b9b29d",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 1rem;
+        }
+        @media (max-width: 1024px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        @media (max-width: 640px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-slate-900 dark:text-slate-100 overflow-x-hidden">
+<!-- Header -->
+<header class="flex items-center justify-between border-b border-solid border-neutral-dark bg-[#181611] px-6 py-4 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-white">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined text-3xl">shutter_speed</span>
+</div>
+<h2 class="text-white text-xl font-bold tracking-tight">Moment</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-neutral-text hover:text-white text-sm font-medium transition-colors" href="#">Headlines</a>
+<a class="text-neutral-text hover:text-white text-sm font-medium transition-colors" href="#">For You</a>
+<a class="text-white text-sm font-medium border-b-2 border-primary pb-0.5" href="#">Gallery</a>
+<a class="text-neutral-text hover:text-white text-sm font-medium transition-colors" href="#">Saved</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<label class="hidden sm:flex relative w-64">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-neutral-text">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="block w-full rounded-lg border-none bg-neutral-dark py-2 pl-10 pr-4 text-sm text-white placeholder-neutral-text focus:ring-1 focus:ring-primary" placeholder="Search photos, topics..." type="text"/>
+</label>
+<button class="size-10 rounded-full bg-neutral-dark hover:bg-neutral-dark/80 flex items-center justify-center text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-neutral-dark" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBZeHqUsFZJkl9-yXaekF7_ptXeEy8lAHgcKpaj9smcPjtyyXosl0Uff_UrVn4fZ11jmMOZwJnwpWjtX-gzCxPkLfV8qwMpZGqp1AB31f4RydcsKFB2xOaPGcSO9Ntz3OiIrtvJ7765y73LKvUPx4jYbQM4WcXvEEqH43CcX077kyL-0qTPyPgzhoeS-ONVcIXuFpLjI1Ivv-b5bniFxtpgJoz96cabxKwSnfTLdcU4x7incrkqHOejOaucgczBIrWQmB_W_Oo8cA");'></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-col lg:flex-row flex-1 h-[calc(100vh-76px)] overflow-hidden">
+<!-- Left Panel: Filter & Masonry Gallery -->
+<div class="flex-1 flex flex-col h-full overflow-hidden border-r border-neutral-dark bg-[#181611]">
+<!-- Filter Bar -->
+<div class="flex items-center gap-3 px-6 py-4 overflow-x-auto no-scrollbar border-b border-neutral-dark bg-[#181611]/95 backdrop-blur z-10">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary text-[#181611] px-3 transition-transform hover:scale-105">
+<span class="material-symbols-outlined text-[18px]">public</span>
+<span class="text-sm font-bold">All</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-neutral-dark hover:bg-neutral-dark/80 px-3 transition-colors group">
+<span class="material-symbols-outlined text-[18px] text-neutral-text group-hover:text-white">policy</span>
+<span class="text-neutral-text group-hover:text-white text-sm font-medium">Politics</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-neutral-dark hover:bg-neutral-dark/80 px-3 transition-colors group">
+<span class="material-symbols-outlined text-[18px] text-neutral-text group-hover:text-white">eco</span>
+<span class="text-neutral-text group-hover:text-white text-sm font-medium">Environment</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-neutral-dark hover:bg-neutral-dark/80 px-3 transition-colors group">
+<span class="material-symbols-outlined text-[18px] text-neutral-text group-hover:text-white">theater_comedy</span>
+<span class="text-neutral-text group-hover:text-white text-sm font-medium">Culture</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-neutral-dark hover:bg-neutral-dark/80 px-3 transition-colors group">
+<span class="material-symbols-outlined text-[18px] text-neutral-text group-hover:text-white">security</span>
+<span class="text-neutral-text group-hover:text-white text-sm font-medium">Conflict</span>
+</button>
+<div class="flex-1"></div>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 text-neutral-text hover:text-white">
+<span class="text-sm font-medium">Sort by: Latest</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+<!-- Masonry Grid -->
+<div class="flex-1 overflow-y-auto p-6 scrollbar-thin scrollbar-thumb-neutral-dark scrollbar-track-transparent">
+<div class="masonry-grid w-full">
+<!-- Item 1 (Featured) -->
+<div class="masonry-item relative group cursor-pointer overflow-hidden rounded-xl transition-all hover:shadow-[0_0_20px_rgba(238,189,43,0.15)]">
+<img alt="Wildfires smoke over forest" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Forest fire smoke covering landscape" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI16ayFaTa2idF4fiRLj9StaizouLh_ija6kb7k4yNApdhMCcRkuymLyQyJgU4_oc83FMLWvIodhimnbGUA6oboyHiBrsM_EU5hTqn0WsvG8TS-IpNsGJ1Nr5m0lMn6bb3SryWgb7UOUfbXfKyrPjGkCeb-3xzTVEGcmpt-hLUNxqgD59t1uq3PFzTH8a1-c9CQ0B7Ry3LLJo_n8kS2fFkfaxzIT-cfgJjkJcll2RbYU6hHZ_mRUDqOdz55z7o4ctGNNXGV5hOCg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-90"></div>
+<div class="absolute bottom-0 left-0 w-full p-5">
+<span class="inline-block px-2 py-0.5 mb-2 text-xs font-bold text-black bg-primary rounded">Environment</span>
+<h3 class="text-white text-lg font-bold leading-tight mb-1">Wildfires Rage Across Southern Europe</h3>
+<div class="flex items-center gap-2 text-neutral-text text-xs">
+<span>AP News</span>
+<span class="size-1 bg-neutral-text rounded-full"></span>
+<span>2h ago</span>
+</div>
+</div>
+<!-- Quick Read Overlay -->
+<div class="absolute inset-0 bg-black/80 p-6 flex flex-col justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
+<h4 class="text-primary font-bold text-sm mb-2 uppercase tracking-wider">Quick Read</h4>
+<p class="text-white text-sm leading-relaxed">Firefighters are battling multiple blazes as a heatwave intensifies across the Mediterranean region. Authorities have ordered evacuations in several coastal towns.</p>
+<button class="mt-4 flex items-center gap-2 text-white text-sm font-medium hover:text-primary transition-colors">
+                                Read full story <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="masonry-item relative group cursor-pointer overflow-hidden rounded-xl">
+<img alt="People gathering in protest" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Crowd gathering for political demonstration" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe_9Rsym5k3oh1ZgWOrI-TQHtYejSxaj6ejz_5w5cLd7_fw4Nnt5UQ7egRxpBIpPBhjtKsrhaQIWHoF8XN9OpWXLkCgB49R4B4kKyVxOI9E7dcEEgL0iI3Z9WO7yaioDuXysYbc6nGwhIt9xStR_6dYMiEQ51DS-swDEKiTeJDL6PbKIUc2JO6YUhIxQ0Am0NO5HdWcCW9G7p07D-vXlH8nD9DfoFkQPOrDIXvczRjLy-u2fnx0weESevwIuOHhUjDohtS2zYe6Q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-4">
+<span class="inline-block px-2 py-0.5 mb-2 text-xs font-bold text-white bg-neutral-dark rounded border border-white/20">Politics</span>
+<h3 class="text-white text-base font-bold leading-tight mb-1">Historic Peace Treaty Signed</h3>
+<p class="text-neutral-text text-xs">Reuters • 4h ago</p>
+</div>
+<!-- Quick Read Overlay -->
+<div class="absolute inset-0 bg-black/80 p-6 flex flex-col justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
+<p class="text-white text-sm leading-relaxed">Leaders from both nations met today in a neutral territory to sign a comprehensive agreement ending decades of hostility.</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="masonry-item relative group cursor-pointer overflow-hidden rounded-xl">
+<img alt="Computer chip technology" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Microchip circuit board close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3pdG1hTCYGw9lKVlO7wsoEExm7x8PI8q8MtZj5FqxFCcjDb73bsOZBMlp82TMed2NQjKN5IFbCgMgO5dKY8KRHREgv0lVR4JbNAmzl-R-EOLv_Nu-dzq6KGIG2fpZeOtzGaKADOSFSwUoF-hpE6dgvMpDgP5BCp6Ozts4f0M6gZMbuntz6OkY84arXnsFwKIvJ1B3lZQ6iFRRRESsf6nMemL-9KGPTEhQfZAZsLly7GJ5jmE6NEb8OBYDf4lrDCBS3yikeopoeA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-4">
+<span class="inline-block px-2 py-0.5 mb-2 text-xs font-bold text-white bg-neutral-dark rounded border border-white/20">Tech</span>
+<h3 class="text-white text-base font-bold leading-tight mb-1">Tech Giant Unveils AI Breakthrough</h3>
+<p class="text-neutral-text text-xs">The Verge • 5h ago</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="masonry-item relative group cursor-pointer overflow-hidden rounded-xl">
+<img alt="City architecture view" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Modern city skyline architecture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4io01wILfiTEXyeRZcCT0cbR02h6HdwjxMkInbz8EC8xEtt8PICSdLjnbXXiqSC1M0FRmU5NsuTb6k-CrERCFpenq5z0lCj_T1UWuDR0sYMOsFaWA3_QMpqM8r-tyYPUq72Np9e1JAxrISim_ArRyztV41EP6FeFbdJNbdUR3NMe6HEH8ZSsb_uGvB3MqTD80woUe4s6hCSpk4Dgk4WrFrGXOLBXD5UDyUSwOp9IjpalYeXsey4mPCWH6Y5J4Wz-hnbj_VIl5JQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-4">
+<span class="inline-block px-2 py-0.5 mb-2 text-xs font-bold text-white bg-neutral-dark rounded border border-white/20">Urban</span>
+<h3 class="text-white text-base font-bold leading-tight mb-1">Urban Renewal Project Transforms City Center</h3>
+<p class="text-neutral-text text-xs">NYT • 6h ago</p>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="masonry-item relative group cursor-pointer overflow-hidden rounded-xl">
+<img alt="Storm clouds gathering" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Dark storm clouds over ocean" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-MekgB--w-X2b7RvmCX-uD4qCK1ewccZlVNMs_jObrZ77S4B_CAN4swk4Xz5ZKygEkqpRKfx78A9gXt67dNKFy6w9slW2nRyoQ4OTmmTn5LJNtyuM0He3Lsy16Xj0iHJW5S37Vc0giGlUhAfANu7AhRhAHQL367pL6Vq_pK2lqTQDD8zF-FxC6DNxCbeyE7FLbD6PiKRWODASv8rcNdM23DQK0c1NcF7YnMlG_1YtB09OOod_cI03tcwZoOaJboMPvgAnwQINPA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-4">
+<span class="inline-block px-2 py-0.5 mb-2 text-xs font-bold text-black bg-primary rounded">Environment</span>
+<h3 class="text-white text-base font-bold leading-tight mb-1">Hurricane Season Forecast Updated</h3>
+<p class="text-neutral-text text-xs">CNN • 8h ago</p>
+</div>
+</div>
+<!-- Item 6 -->
+<div class="masonry-item relative group cursor-pointer overflow-hidden rounded-xl">
+<img alt="Runner on track" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Athlete sprinting on track field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9AeyVAe5ajltt_G04fUNA506IRuheIu0qCyi2-iH7FjAfAp4kiWVgWJyEjPyWGF9S-RitMf8IH15LlPfp2fizQPm3fPBtS6xDafmWeX5_xBEOoN4z8HTCJGbgROxMLQ8LSzVoxTYbM9xTM43jRmnncymnrb_tN-4ZM65fmsIIYenHfx2AEX_vR3T5iA-eitzNtZNu22T9mpZst8HXCIxqbZ9hqis2O3h5EqPw2fhT-DFGa8QrnojpwAK1ahUzc0IjHHQnFMYjVg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-4">
+<span class="inline-block px-2 py-0.5 mb-2 text-xs font-bold text-white bg-neutral-dark rounded border border-white/20">Sports</span>
+<h3 class="text-white text-base font-bold leading-tight mb-1">New World Record at Championship</h3>
+<p class="text-neutral-text text-xs">ESPN • 12h ago</p>
+</div>
+</div>
+<!-- Item 7 -->
+<div class="masonry-item relative group cursor-pointer overflow-hidden rounded-xl">
+<img alt="Old man portrait" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Portrait of elderly man smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpxu_PPK_IHOUQ-hasnWakzDnTJHxuh3_yYtO-du2v8yvP_Mna0BWyap9il9K8fEwNjBy3W_bM8TxfD9pKgfpHZD0ivpAp5385McZSi-UmBlp85RKKsDxwEpm4T2qMJIsRykXD5-Kpo_6J3z_30mVnilz_ExZs8oqS_yC4K3HsFWTbvRW66wqMTktSx0mdSU14tkBUpPHxWjrfDSVjaFRhXKiZr8gtIdnCeGYphKMvbv4Xo66eXwSE5qmY-p8zCCwBZfmZkTFXlQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-4">
+<span class="inline-block px-2 py-0.5 mb-2 text-xs font-bold text-white bg-neutral-dark rounded border border-white/20">Culture</span>
+<h3 class="text-white text-base font-bold leading-tight mb-1">Voices of the Forgotten Generation</h3>
+<p class="text-neutral-text text-xs">National Geographic • 1d ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Context Sidebar -->
+<aside class="w-full lg:w-[360px] xl:w-[400px] shrink-0 h-full overflow-y-auto bg-background-dark border-l border-neutral-dark p-6 flex flex-col gap-6 scrollbar-thin scrollbar-thumb-neutral-dark">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-xl">info</span>
+<h3 class="text-white text-sm font-bold uppercase tracking-wider">Image Context</h3>
+</div>
+<!-- Main Context Info -->
+<div class="bg-neutral-dark/30 rounded-xl p-5 border border-neutral-dark">
+<h2 class="text-2xl font-bold text-white mb-3">Wildfires Rage Across Southern Europe</h2>
+<p class="text-neutral-text text-sm leading-relaxed mb-4">
+                    Thousands have been evacuated as firefighters struggle to contain massive wildfires fueled by strong winds and record-breaking temperatures across the Mediterranean.
+                </p>
+<div class="flex items-center gap-3 mb-5">
+<div class="size-8 rounded-full bg-cover bg-center" data-alt="Photographer avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCpUrQcwQqpR_dmO99E-9zYBnPUCPlcC63YvjmoNpKNUCB75g2SIw-bEVXQ7EqUWgbaTfcY3Zv6t-GJmba-CAYyT8uct1cib54XRBNKGZmUZ8rn_ZbfeSv_c_XN3_Sr46Ih3b-p0mL37Ao1xiFZxN4r0-sX3fwzHtHb3e84mC-9W4ktlZVBjbQ2H9Mwrqcea-9CJRoNxm1NRlcu-yJXIe19J3OnwfeE-fOFnjqBKtpV67fmpOQWIKiLhB9htoRjHtWg8FwgCdz1hg')"></div>
+<div>
+<p class="text-white text-sm font-medium">Sarah Jenkins</p>
+<p class="text-neutral-text text-xs">Associated Press</p>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-background-dark font-semibold py-2.5 px-4 rounded-lg transition-colors">
+<span>View Full Story</span>
+<span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+</button>
+</div>
+<!-- EXIF Data -->
+<div class="space-y-4">
+<h4 class="text-white text-sm font-bold border-b border-neutral-dark pb-2">Technical Details</h4>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-neutral-text text-xs mb-1">Camera</p>
+<p class="text-white text-sm">Canon EOS R5</p>
+</div>
+<div>
+<p class="text-neutral-text text-xs mb-1">Lens</p>
+<p class="text-white text-sm">24-70mm f/2.8</p>
+</div>
+<div>
+<p class="text-neutral-text text-xs mb-1">Exposure</p>
+<p class="text-white text-sm">1/2000s</p>
+</div>
+<div>
+<p class="text-neutral-text text-xs mb-1">ISO</p>
+<p class="text-white text-sm">400</p>
+</div>
+<div class="col-span-2">
+<p class="text-neutral-text text-xs mb-1">Location</p>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<p class="text-sm font-medium">Athens, Greece</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Map Preview -->
+<div class="w-full h-40 rounded-xl overflow-hidden relative border border-neutral-dark">
+<img alt="Map showing Athens location" class="w-full h-full object-cover opacity-60" data-alt="Map view of Athens Greece" data-location="Athens" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByPc2hu_QszBe42fdh8RJTdZjhYSh1wKS2BBNineKWmQ7nsYDazkKXmEBPsTxdItQ6LQjCxHzF0wf4_iKXJ9Ffm2w3J5979HxnKC6lbJbgWNalZUUm3Lp88pnc8Z45re1SfPGTnQDbgnf1CV7-9gvME8s0e4IoIYjFK1ANTIMMmmSVK0nyamPgshH3Ddy2x7f-dr2BQVlAOKPjI3iMR9TYDSAzFJmjeIl8KHeI0LawGwzAVxvGY5ujL5HYMKs8ugLr7alyM43ekQ"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="bg-black/50 hover:bg-black/70 text-white rounded-full p-2 backdrop-blur-sm transition-colors">
+<span class="material-symbols-outlined">expand_content</span>
+</button>
+</div>
+</div>
+<!-- Related Articles -->
+<div class="space-y-4">
+<h4 class="text-white text-sm font-bold border-b border-neutral-dark pb-2">Related Coverage</h4>
+<a class="flex gap-3 group" href="#">
+<div class="w-16 h-16 rounded-lg bg-cover bg-center shrink-0 opacity-80 group-hover:opacity-100 transition-opacity" data-alt="Firefighter holding hose" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQ4RXxlAwlvFBzeZ-MbtPLuKVEMu1AkAvhHggbLus-maW8YvCHKM86g6PwiE1Wb-TmkD-duovnYBoZfFtVFE_QSz1wMQyO2cu1-XJWT8QYeSaPt8RspTo4yeyQwggl8Rqe7rMUgxsQJG4nYGBH6Go2T8IHlcV5yaiBkjNIDjBkXvx90RyftAm7agEO3KK-k9YJs2gESc2rVKDrzNVd5dVdgfIlH4jdP4Uap-Dw7PBRJIFrF5VYSfp7pe_4natQhDqCSBpU_pbqfA')"></div>
+<div>
+<h5 class="text-white text-sm font-medium leading-snug group-hover:text-primary transition-colors line-clamp-2">Climate Change accelerating fire season</h5>
+<p class="text-neutral-text text-xs mt-1">Science Daily</p>
+</div>
+</a>
+<a class="flex gap-3 group" href="#">
+<div class="w-16 h-16 rounded-lg bg-cover bg-center shrink-0 opacity-80 group-hover:opacity-100 transition-opacity" data-alt="Helicopter dropping water" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAVRYhUvCh9DMkRb57KXhEmR8cjEiBK7HLigfFYmGrzZ4k5YWXYBKbWI2qKcGPxuMCacnLPL0j_PRbXm7T99AYmMxqQKp_IK-etK6ADjaoUeknv5ueZSHCp08M_OImC1A0_HTSNgkKLJFlF2sSbtVJI5upxXB56_-DihpdqFA1gsn04Jmqu_90CbDm7514EeZGb5hXbsDfcM8Es_9oyQwfCywqSG4hfijnS4zaQIY4bfOQ0czRSK5vazaJoXII3i6QWwF8kJTRCYg')"></div>
+<div>
+<h5 class="text-white text-sm font-medium leading-snug group-hover:text-primary transition-colors line-clamp-2">EU sends additional aid to Greece</h5>
+<p class="text-neutral-text text-xs mt-1">EuroNews</p>
+</div>
+</a>
+</div>
+</aside>
+</main>
+</body></html>

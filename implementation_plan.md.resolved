@@ -1,0 +1,97 @@
+# Plan de Desarrollo y Arquitectura: Proyecto Moment (MVP)
+
+Este documento estructura la ruta de desarrollo, la arquitectura técnica y el análisis de las mejores tecnologías para el Minimum Viable Product (MVP) de **Moment**, una plataforma Media-Tech para el mercado hispanohablante.
+
+Basándonos en la exhaustiva definición del documento [moment-architecture-v2.html](file:///c:/Users/Roberto/Desktop/PROYECTOS/moment/moment-architecture-v2.html) y las vistas en mockup, hemos refinado y consolidado una estrategia enfocada en lanzar un MVP funcional, escalable y con una excelente experiencia de usuario en ecosistemas Móvil, Escritorio y Web.
+
+---
+
+## 1. Arquitectura del Sistema (Visión MVP)
+
+Para el MVP (Etapa 1), sugerimos mantener la filosofía de **Arquitectura Hexagonal (Puertos y Adaptadores)** propuesta, pero aplicando pragmatismo para no sobre-ingenierizar en las etapas tempranas. Se empleará un enfoque de **Microservicios Híbrido Liviano**:
+
+*   **Capa de Presentación (Driving Adapters):**
+    *   **Mobile App:** Frontend nativo para iOS y Android.
+    *   **Web App (PWA) / Desktop:** Frontend web adaptable que funcionará como PWA instalable en escritorio.
+*   **Capa de Aplicación y Dominio (Core):**
+    *   **Main API Gateway (BFF):** Servicio principal para autenticación, gestión de usuarios, comunidades, pagos y orquestación de datos.
+    *   **AI & Recommendation Engine:** Microservicio especializado en Python dedicado en exclusiva a la ingesta de noticias (scraping/RSS), procesamiento NLP, scoring de confiabilidad, generación de embeddings y recomendaciones.
+*   **Capa de Infraestructura (Driven Adapters):**
+    *   Base de datos relacional y vectorial.
+    *   Colas de mensajes para el procesamiento asíncrono (Audio TTS, envíos de push notifications).
+    *   Almacenamiento de medios (Cloud Storage).
+
+---
+
+## 2. Stack Tecnológico (Análisis y Selección)
+
+A continuación, la validación y selección profunda de las tecnologías sugeridas para maximizar velocidad de desarrollo, coste y capacidad de escalabilidad.
+
+### 📱 Frontend (Mobile, Web & Desktop)
+*   **Mobile (iOS & Android): React Native con Expo**
+    *   *Justificación:* Es la decisión correcta. Un solo código base para ambas plataformas con acceso directo a APIs nativas. Expo facilita la compilación, despliegue en tiendas y actualizaciones *Over-the-Air* (OTA).
+*   **Web & Desktop: Next.js 14 (App Router) + PWA**
+    *   *Justificación:* Next.js brinda Server-Side Rendering (SSR), crucial para el SEO de las noticias (Google indexará los artículos). Al configurar Next.js como *Progressive Web App* (PWA), los usuarios podrán instalar "Moment" en su escritorio (Windows/Mac) comportándose como una aplicación nativa. Se sugiere **TailwindCSS** para el UI.
+
+### ⚙️ Backend (APIs y Microservicios)
+*   **API Principal (Core Bussiness): Node.js + Fastify**
+    *   *Justificación:* Fastify es extremadamente veloz y tiene soporte TypeScript nativo. Su integración en arquitectura hexagonal es muy limpia. *Nota de optimización para MVP:* Si el equipo prefiere centralizar, se podría hacer todo el backend en FastAPI (Python), pero separar la API transaccional (Node) de la API de IA (Python) permite escalar independientemente.
+*   **AI & News Engine: Python (FastAPI)**
+    *   *Justificación:* Python es el rey indiscutible de la IA. FastAPI permitirá exponer rápidamente algoritmos de `sentence-transformers`, scraping y conexión con las APIs de GPT-4o.
+
+### 💾 Base de Datos e Infraestructura
+*   **Database: PostgreSQL + pgvector (Sugerencia: Supabase)**
+    *   *Justificación:* PostgreSQL es robusto y maduro. La extensión `pgvector` permite guardar los embeddings de noticias y de usuarios en la misma DB, eliminando la necesidad de pagar una VectorDB costosa (como Pinecone) en el MVP. Supabase ofrece esto junto a Auth (Autenticación) de manera muy asequible.
+*   **Cache y Colas: Redis (BullMQ o Celery)**
+    *   *Justificación:* Vital para almacenar feeds personalizados pre-generados, caché de artículos y orquestar las tareas asíncronas (como la ingesta programada de noticias o el procesamiento de Text-to-Speech de Deepgram).
+*   **Cloud Storage & CDN: Cloudflare R2**
+    *   *Justificación:* Cloudflare R2 cuesta una fracción de AWS S3 y **no cobra tarifas por transferencia de salida (egress fees)**, lo cual es crítico si vamos a servir archivos de audio (Noticias en Audio) masivamente.
+
+### 🧠 Integraciones AI (Generación y NLP)
+*   **LLM:** OpenAI GPT-4o mini (Perfecto balance entre precio y velocidad para resúmenes).
+*   **Audio (TTS):** Deepgram Aura (Excelente latencia, clonación y acentos realistas a bajo costo).
+
+---
+
+## 3. Roadmap de Desarrollo (MVP: 12 Semanas)
+
+Este cronograma está estructurado estratégicamente para conseguir un producto funcional en manos de *early adopters* lo antes posible.
+
+### Fase 1: Fundaciones y Core Domain (Semanas 1-4)
+- **S1:** Configuración de Monorepo (Turborepo), CI/CD básico y entornos (Railway/Supabase). Creación de esquemas de Base de Datos relacional.
+- **S2:** Implementación de la Autenticación (Supabase Auth o Clerk). Creación de la capa Hexagonal base en Node/Fastify.
+- **S3:** Creación del servicio Python (News Engine). Integración con 2 fuentes de noticias vía RSS/NewsAPI.
+- **S4:** Implementación del *pipeline* asíncrono AI: Scraping -> GPT-4o NLP Scoring -> Generación de Embeddings -> Guardado en DB.
+
+### Fase 2: Aplicaciones e Interfaces (Semanas 5-8)
+- **S5:** Inicio de React Native (Expo) - Sistema de Diseño, Navegación y Pantalla "Onboarding / Quiz de intereses".
+- **S6:** Pantalla Home Mobile (Feed). Desarrollo del Motor de Recomendación Básico (Filtrado basado en *Content-based filtering*).
+- **S7:** Vista de lectura de artículo nativo. Implementación del reproductor de Audio (Mini Player).
+- **S8:** Inicio del Frontend Web en Next.js. Reflejo del Feed y la lectura de artículos para web (+ meta tags SEO dinámicos).
+
+### Fase 3: Features Clave y Monetización (Semanas 9-11)
+- **S9:** Integración de Deepgram Aura para Text-to-Speech asíncrono vía Redis/Colas. Envío de audios a Cloudflare R2.
+- **S10:** Feature Moment Calendar (Guardar, agendar lectura y Notas Personales Básicas).
+- **S11:** Integración de Stripe (Suscripciones Premium). Implementación de paywall y ocultamiento de Ads en capas *Free*.
+
+### Fase 4: Pulido y Lanzamiento MVP (Semana 12)
+- **S12:** Optimización de queries (pgvector), pruebas End-to-End, despliegue en App Store & Google Play Console, y Cloudflare configurations. Lanzamiento en comunidad cerrada.
+
+---
+
+## 4. Plan de Verificación
+
+Se requiere una estrategia constante de pruebas dado la naturaleza multi-servicio.
+### Verificaciones Automatizadas
+1. **Unit Tests:** En la API (Jest para Node, PyTest para Python) validando puntualmente las reglas de Domain y el scoring algorithm.
+2. **Integration Tests:** Verificación de la cola Redis (mocking la llamada al TTS pero verificando que el flow finaliza insertando un artículo modificado en PostgreSQL).
+
+### Verificación Manual y Pruebas Beta
+1. Revisión de las APPs en Expo Go (dispositivos físicos iOS y Android).
+2. Verificación cruzada del *Timeline de Ingesta*: Un humano publicará una entrada de RSS falsa controlada y medirá el tiempo en que aparece procesada con score + audio en el feed móvil.
+
+---
+
+## 5. User Review Required
+> [!IMPORTANT]
+> **Aprobación del Plan:** Por favor revisa este plan de desarrollo. Especialmente la simplificación propuesta donde usaremos PWA para cubrir Desktop (Mac/Windows) reduciendo costos dramáticamente frente a crear una app con Electron. Así mismo, la recomendación de usar Node.js + Python en paralelo está alineada a tu documento inicial. ¿Damos luz verde a este enfoque técnico para proceder?

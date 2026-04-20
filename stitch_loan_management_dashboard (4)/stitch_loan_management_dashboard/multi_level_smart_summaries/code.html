@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Moment - Multi-Level Smart Summaries</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1313ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101022",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for better aesthetic in dark mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333355; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444466; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-[#232348] bg-white dark:bg-[#111122] px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-slate-900 dark:text-white">
+<div class="size-8 rounded-lg bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Moment</h2>
+</div>
+<div class="hidden lg:flex items-center gap-9">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Home</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">World</a>
+<a class="text-slate-900 dark:text-white text-sm font-medium leading-normal" href="#">Tech</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Science</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Finance</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Opinion</a>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-slate-100 dark:bg-[#232348]">
+<div class="text-slate-500 dark:text-[#9292c9] flex border-none items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-transparent focus:border-none h-full placeholder:text-slate-400 dark:placeholder:text-[#9292c9] px-4 rounded-l-none border-l-0 pl-2 text-sm font-normal leading-normal" placeholder="Search topics..." value=""/>
+</div>
+</label>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-slate-100 dark:hover:bg-[#232348] text-slate-600 dark:text-slate-300 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-sm border-2 border-transparent hover:border-primary cursor-pointer transition-colors">
+                    JD
+                </div>
+</div>
+</div>
+</header>
+<!-- Main Layout -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto p-6 md:p-10 flex flex-col lg:flex-row gap-10">
+<!-- Left Content (3/4) -->
+<article class="flex-1 flex flex-col min-w-0">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 mb-6 text-sm">
+<a class="text-slate-500 dark:text-[#9292c9] hover:text-primary transition-colors" href="#">Home</a>
+<span class="text-slate-400 dark:text-[#555577]">/</span>
+<a class="text-slate-500 dark:text-[#9292c9] hover:text-primary transition-colors" href="#">Technology</a>
+<span class="text-slate-400 dark:text-[#555577]">/</span>
+<span class="text-slate-900 dark:text-white font-medium">Artificial Intelligence</span>
+</div>
+<!-- Headline Section -->
+<div class="mb-8">
+<h1 class="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-white mb-4 leading-[1.1]">
+                    Quantum Breakthrough: First Stable Qubit Logic Gate Demonstrated
+                </h1>
+<div class="flex items-center gap-4 text-sm text-slate-500 dark:text-[#9292c9]">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<img alt="Sarah Chen profile" class="w-full h-full object-cover" data-alt="Portrait of Sarah Chen, Tech Journalist" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjxpG1RElG8fBR0mgdA2lVXMLOY5GIG3UQtdUTUY0z-6M1bke6SxivRmCfhWVkd2qawJD608o5aAtWVwRdY3qisR_9PxSnCPjS8SkBQ6Eaztr7N6smBvqwnsiu3PrOSJ2ykD4n6sWiRKR6wvjJFP4qTxhex9VjMNDEBxdVo9ETdvGSFUxNI7mivowOo3gLnUesp8wcPj5fYerxohXHr-8t7SUR6bV0Zd20Ju2hRLGC078vOw6hjWX-_RHdWtPVAV2ViP0M0-Mgmw"/>
+</div>
+<span class="font-medium text-slate-700 dark:text-slate-300">By Sarah Chen</span>
+</div>
+<span>•</span>
+<time>Oct 24, 2023</time>
+<span>•</span>
+<span class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[16px] fill-1">verified</span>
+                        Verified Source
+                    </span>
+</div>
+</div>
+<!-- Hero Image -->
+<div class="w-full aspect-[21/9] rounded-xl overflow-hidden mb-8 relative group">
+<img alt="Quantum computing visualization abstract blue lines" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Abstract visualization of quantum computing circuits with glowing blue nodes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaSruitgTy3YalZxno2VI0b9-cLlNlVgNxnzHuiLixarjgYUz2FVk4Vw0zArDRtY4IN5esQJy7uj32ZX5HWiodacvsKO5ebQjqK-uSPCZYsWUbtf63pOiLOMepUOg_GtvChBmI-5dGQkJRPHuKKd__-hoWmW5DWFIfxaU-9ASmn4_yvZG1TSP3UAnPnG28SXs0eWnTwbEuRokoqjgPySiZ8K_LrXr-GqFiPPMmJQnBXepLrB-LwRMvdaXtGFFEjHChj8vNzgWAFQ"/>
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+<p class="text-white/80 text-xs">Image Credit: MIT Quantum Labs</p>
+</div>
+</div>
+<!-- Control Bar (Toggle) -->
+<div class="sticky top-[80px] z-40 bg-white/80 dark:bg-[#101022]/90 backdrop-blur-md py-4 border-b border-slate-200 dark:border-[#232348] mb-8">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+<!-- Toggle Switch -->
+<div class="bg-slate-100 dark:bg-[#232348] p-1 rounded-lg flex items-center w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 text-slate-500 dark:text-[#9292c9] hover:text-primary dark:hover:text-primary focus:outline-none">
+                            Short (Bullets)
+                        </button>
+<button class="flex-1 sm:flex-none px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 bg-white dark:bg-[#111122] text-primary shadow-sm ring-1 ring-black/5 dark:ring-white/10">
+                            Medium (Exec)
+                        </button>
+<button class="flex-1 sm:flex-none px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 text-slate-500 dark:text-[#9292c9] hover:text-primary dark:hover:text-primary focus:outline-none">
+                            Large (Deep Dive)
+                        </button>
+</div>
+<!-- Meta Info for Selection -->
+<div class="flex items-center gap-6 text-sm">
+<div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>~5 min read</span>
+</div>
+<div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-[18px]">gpp_good</span>
+<span>High Confidence (94%)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Content Area - Variant: Medium (Executive Summary) -->
+<div class="prose prose-slate dark:prose-invert max-w-none">
+<div class="bg-slate-50 dark:bg-[#15152a] border-l-4 border-primary p-6 rounded-r-lg mb-8">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+                        Executive Summary
+                    </h3>
+<p class="text-slate-700 dark:text-slate-300 leading-relaxed m-0">
+                        Researchers at MIT have successfully demonstrated the first stable qubit logic gate operating at room temperature, a milestone previously thought to be decades away. This breakthrough utilizes a novel diamond-vacancy structure that maintains quantum coherence for 12 milliseconds—orders of magnitude longer than current superconducting qubits.
+                    </p>
+</div>
+<p class="text-lg leading-relaxed text-slate-800 dark:text-slate-200 mb-6">
+                    The race for practical quantum computing has taken a dramatic leap forward. While tech giants like IBM and Google have focused on super-cooled systems operating near absolute zero, this new approach eliminates the need for massive refrigeration units, potentially reducing the cost of quantum processors by 95%.
+                </p>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white mt-8 mb-4">Why This Matters</h3>
+<p class="text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
+                    Current quantum computers are fragile. A slight temperature fluctuation causes "decoherence," where qubits lose their information. By stabilizing qubits at room temperature, we move from theoretical physics experiments to engineering scalable machines.
+                </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+<div class="bg-slate-100 dark:bg-[#1a1a2e] p-5 rounded-xl border border-slate-200 dark:border-[#232348]">
+<h4 class="font-bold text-slate-900 dark:text-white mb-2">Traditional Qubits</h4>
+<ul class="space-y-2">
+<li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-red-500 text-[18px]">close</span>
+                                Requires near absolute zero temps
+                            </li>
+<li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-red-500 text-[18px]">close</span>
+                                Massive cooling infrastructure
+                            </li>
+<li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-red-500 text-[18px]">close</span>
+                                Coherence time: ~100 microseconds
+                            </li>
+</ul>
+</div>
+<div class="bg-primary/5 dark:bg-primary/10 p-5 rounded-xl border border-primary/20">
+<h4 class="font-bold text-slate-900 dark:text-white mb-2">New Diamond Qubits</h4>
+<ul class="space-y-2">
+<li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-emerald-500 text-[18px]">check</span>
+                                Operates at Room Temperature (25°C)
+                            </li>
+<li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-emerald-500 text-[18px]">check</span>
+                                Chip-scale integration possible
+                            </li>
+<li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-emerald-500 text-[18px]">check</span>
+                                Coherence time: 12 milliseconds
+                            </li>
+</ul>
+</div>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white mt-8 mb-4">Immediate Implications</h3>
+<p class="text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
+                    The financial and pharmaceutical sectors are expected to be the first adopters. With stable logic gates, algorithms for molecular simulation could accelerate drug discovery timelines from years to months. Financial modeling for risk assessment could become nearly real-time.
+                </p>
+<!-- Quote Block -->
+<blockquote class="my-8 pl-6 border-l-4 border-primary italic text-xl text-slate-600 dark:text-slate-300">
+                    "We're no longer fighting physics; we're now just solving engineering problems. The barrier to entry has just been lowered significantly."
+                    <footer class="text-sm font-semibold text-slate-900 dark:text-white mt-2 not-italic">— Dr. Elena Rostova, Lead Researcher</footer>
+</blockquote>
+<p class="text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
+                    While a commercial product is still estimated to be 3-5 years away, this demonstration proves that the "quantum winter" many feared is unlikely to happen. The team is now working on scaling from a single logic gate to a 50-qubit processor.
+                </p>
+</div>
+<!-- Reliability Breakdown (Contextual to Medium) -->
+<div class="mt-12 pt-8 border-t border-slate-200 dark:border-[#232348]">
+<h4 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-[#9292c9] mb-4">Reliability Analysis</h4>
+<div class="bg-slate-50 dark:bg-[#1a1a2e] rounded-xl p-6 border border-slate-200 dark:border-[#232348]">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="radial-progress text-primary text-xs font-bold" style="--value:94; --size:3rem;">94%</div>
+<div>
+<div class="font-bold text-slate-900 dark:text-white">High Credibility</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Based on 12 cross-referenced sources</div>
+</div>
+</div>
+<button class="text-primary text-sm font-medium hover:underline">View Full Report</button>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-emerald-500 text-[18px]">check_circle</span>
+<span class="text-slate-700 dark:text-slate-300 flex-1">Primary source: MIT Press Release</span>
+<span class="text-emerald-500 font-medium">Verified</span>
+</div>
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-emerald-500 text-[18px]">check_circle</span>
+<span class="text-slate-700 dark:text-slate-300 flex-1">Peer reviewed in <em>Nature Physics</em></span>
+<span class="text-emerald-500 font-medium">Verified</span>
+</div>
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-amber-500 text-[18px]">warning</span>
+<span class="text-slate-700 dark:text-slate-300 flex-1">Cost reduction estimates (95%) are projection</span>
+<span class="text-amber-500 font-medium">Projected</span>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Right Sidebar (1/4) -->
+<aside class="w-full lg:w-80 shrink-0 flex flex-col gap-8">
+<!-- Key Entities Widget -->
+<div class="bg-white dark:bg-[#15152a] rounded-xl border border-slate-200 dark:border-[#232348] overflow-hidden shadow-sm">
+<div class="bg-slate-50 dark:bg-[#1a1a2e] px-5 py-3 border-b border-slate-200 dark:border-[#232348] flex justify-between items-center">
+<h3 class="font-bold text-slate-900 dark:text-white text-sm">Key Entities</h3>
+<span class="material-symbols-outlined text-slate-400 text-[18px]">account_tree</span>
+</div>
+<div class="p-2">
+<a class="flex items-center gap-3 p-3 hover:bg-slate-50 dark:hover:bg-[#1a1a2e] rounded-lg group transition-colors" href="#">
+<div class="size-10 rounded-full bg-slate-200 dark:bg-[#232348] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-500 dark:text-[#9292c9]">school</span>
+</div>
+<div>
+<div class="font-medium text-slate-900 dark:text-white text-sm group-hover:text-primary transition-colors">MIT</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Research Institution</div>
+</div>
+</a>
+<a class="flex items-center gap-3 p-3 hover:bg-slate-50 dark:hover:bg-[#1a1a2e] rounded-lg group transition-colors" href="#">
+<div class="size-10 rounded-full bg-slate-200 dark:bg-[#232348] flex items-center justify-center shrink-0 overflow-hidden">
+<img alt="Dr. Rostova" class="w-full h-full object-cover" data-alt="Portrait of Dr. Elena Rostova" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVx9NWJ5cC1ZOUYDA_u1PAt-fKSEIQzRWYSIOmcwDvVKgWA6sISHbj8ODCMyocvItdAIJ6d6MOxPoyeeIHI3uEn2AATLyxD88XlD-xMhWHrFhEw2DQt6M58EOCPE5aG9V1ua9s9zQs8SfaqsGAobAPcG8lFhilIbkpK5QHUiQdQLarTABE1BQu5i553fJTwQkeB_F-CuhtLHn-xN-VuRhVLNyJoCtnRv7_hDgNcYyc67HhZH6Kw_NvLt_hBYsJKA48HLWU_y_geA"/>
+</div>
+<div>
+<div class="font-medium text-slate-900 dark:text-white text-sm group-hover:text-primary transition-colors">Dr. Elena Rostova</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Lead Researcher</div>
+</div>
+</a>
+<a class="flex items-center gap-3 p-3 hover:bg-slate-50 dark:hover:bg-[#1a1a2e] rounded-lg group transition-colors" href="#">
+<div class="size-10 rounded-full bg-slate-200 dark:bg-[#232348] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-500 dark:text-[#9292c9]">memory</span>
+</div>
+<div>
+<div class="font-medium text-slate-900 dark:text-white text-sm group-hover:text-primary transition-colors">Diamond Vacancy</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Tech Concept</div>
+</div>
+</a>
+</div>
+<div class="px-4 py-2 border-t border-slate-200 dark:border-[#232348] bg-slate-50 dark:bg-[#1a1a2e]/50">
+<button class="text-xs font-medium text-primary w-full text-center hover:underline">View Graph Relationship</button>
+</div>
+</div>
+<!-- Further Reading -->
+<div class="flex flex-col gap-4">
+<h3 class="font-bold text-slate-900 dark:text-white text-sm pl-1 border-l-4 border-primary">Deepen Your Knowledge</h3>
+<a class="group block" href="#">
+<div class="bg-white dark:bg-[#15152a] rounded-xl p-4 border border-slate-200 dark:border-[#232348] hover:border-primary/50 transition-all shadow-sm hover:shadow-md">
+<div class="flex gap-2 mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400">Opinion</span>
+<span class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">8 min read</span>
+</div>
+<h4 class="font-semibold text-slate-900 dark:text-white text-sm mb-2 group-hover:text-primary transition-colors">Is the "Quantum Winter" Finally Thawing?</h4>
+<p class="text-xs text-slate-500 dark:text-[#9292c9] line-clamp-2">Analysis of investment trends in the quantum sector following recent hardware breakthroughs.</p>
+</div>
+</a>
+<a class="group block" href="#">
+<div class="bg-white dark:bg-[#15152a] rounded-xl p-4 border border-slate-200 dark:border-[#232348] hover:border-primary/50 transition-all shadow-sm hover:shadow-md">
+<div class="flex gap-2 mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">Technical</span>
+<span class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">15 min read</span>
+</div>
+<h4 class="font-semibold text-slate-900 dark:text-white text-sm mb-2 group-hover:text-primary transition-colors">Understanding Diamond-Vacancy Centers</h4>
+<p class="text-xs text-slate-500 dark:text-[#9292c9] line-clamp-2">A primer on the physics behind room-temperature qubit stability.</p>
+</div>
+</a>
+</div>
+<!-- Ad / Promo Placeholder -->
+<div class="rounded-xl bg-gradient-to-br from-[#1313ec] to-[#4f46e5] p-6 text-white relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[100px]">rocket_launch</span>
+</div>
+<div class="relative z-10">
+<h4 class="font-bold text-lg mb-2">Moment Pro</h4>
+<p class="text-sm text-white/90 mb-4">Get unlimited access to Deep Dive analysis and AI-synthesized daily briefs.</p>
+<button class="bg-white text-primary text-sm font-bold py-2 px-4 rounded-lg hover:bg-opacity-90 transition-opacity w-full">Start Free Trial</button>
+</div>
+</div>
+</aside>
+</main>
+<!-- Simple footer for completeness -->
+<footer class="mt-20 border-t border-slate-200 dark:border-[#232348] py-8 bg-white dark:bg-[#111122]">
+<div class="layout-container px-10 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-slate-500 dark:text-[#9292c9] text-sm">© 2023 Moment News Inc.</div>
+<div class="flex gap-6">
+<a class="text-slate-500 dark:text-[#9292c9] hover:text-primary text-sm" href="#">Privacy</a>
+<a class="text-slate-500 dark:text-[#9292c9] hover:text-primary text-sm" href="#">Terms</a>
+<a class="text-slate-500 dark:text-[#9292c9] hover:text-primary text-sm" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

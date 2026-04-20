@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global News Archive Explorer - Moment</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111a22", // Matching the provided component bg
+                        "surface-dark": "#1a2632", // Slightly lighter for cards/sections
+                        "surface-border": "#233648", // Border color from component
+                        "text-secondary": "#92adc9", // Secondary text from component
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dense lists */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111a22; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #233648; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #324d67; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-surface-border bg-background-dark px-6 py-3 shrink-0 z-20">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-white">
+<div class="size-8 text-primary">
+<svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6_330)">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</g>
+<defs>
+<clippath id="clip0_6_330"><rect fill="white" height="48" width="48"></rect></clippath>
+</defs>
+</svg>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight">Moment Archive</h2>
+</div>
+<!-- Quick Search in Header -->
+<label class="hidden lg:flex flex-col min-w-40 !h-9 w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-surface-dark border border-surface-border group focus-within:border-primary/50 transition-colors">
+<div class="text-text-secondary flex items-center justify-center pl-3 pr-2">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 bg-transparent border-none text-white focus:ring-0 placeholder:text-text-secondary text-sm" placeholder="Quick find ID..."/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-text-secondary hover:text-white text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-text-secondary hover:text-white text-sm font-medium transition-colors" href="#">Live Feed</a>
+<a class="text-white text-sm font-medium" href="#">Archive</a>
+<a class="text-text-secondary hover:text-white text-sm font-medium transition-colors" href="#">Verification</a>
+<a class="text-text-secondary hover:text-white text-sm font-medium transition-colors" href="#">Analysis</a>
+</nav>
+<div class="h-6 w-px bg-surface-border mx-2"></div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg size-9 bg-surface-dark hover:bg-surface-border text-white transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full border border-background-dark"></span>
+</button>
+<button class="flex items-center justify-center rounded-lg size-9 bg-surface-dark hover:bg-surface-border text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+<button class="flex items-center justify-center rounded-lg size-9 bg-surface-dark hover:bg-surface-border text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-9 border-2 border-surface-border cursor-pointer" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCEb5l0nYSSvD0WUuwmmp1nzKBRvcHtBLCWMxhxpCkb8DBAQI4Zkp8DYAyJ05hhWhj5smD0sLx5GuerkKLhjVFA-5VykoeiVCYWRoQURnvxhH2ghN-_xqFQ9Cu0ixtbKR6xZ-4zL3tC_aCgUUJM5p0iMnYVe0YVvWgXc_bCH8KmrSUAYy76bkFKzK-0_mpTb2fkGi31QZ8O1yijHMT7p-tyRRgK-HPJpGx4IRWyPLY0eMoGMmCLIxaE2EeWa117ETDsOP5iQMyMwg");'></div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex flex-1 overflow-hidden h-full">
+<!-- Left Panel: Search & Results (3/4 width) -->
+<section class="flex-1 flex flex-col min-w-0 border-r border-surface-border relative">
+<!-- Header Area -->
+<div class="p-6 pb-2">
+<div class="flex flex-col gap-2 mb-6">
+<h1 class="text-white text-3xl font-black tracking-tight">Global News Archive</h1>
+<p class="text-text-secondary text-sm">Access over 50 years of verified historical data, cross-referenced entities, and sentiment analysis.</p>
+</div>
+<!-- Main Search Input -->
+<div class="flex gap-2">
+<div class="flex-1 h-12 bg-surface-dark rounded-lg border border-surface-border flex items-center px-4 focus-within:ring-1 focus-within:ring-primary focus-within:border-primary transition-all shadow-lg shadow-black/20">
+<span class="material-symbols-outlined text-text-secondary mr-3">search</span>
+<input class="bg-transparent border-none text-white w-full focus:ring-0 placeholder:text-text-secondary text-base" placeholder="Search keywords, events, specific entities (e.g. 'Kyoto Protocol', 'SpaceX launch')..." type="text"/>
+<div class="flex gap-2 ml-2">
+<span class="text-xs text-text-secondary bg-[#233648] px-2 py-1 rounded border border-[#324d67]">Cmd+K</span>
+</div>
+</div>
+<button class="h-12 px-6 bg-primary hover:bg-primary/90 text-white font-medium rounded-lg flex items-center gap-2 transition-colors shadow-lg shadow-primary/20">
+<span>Search</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Quick Filter Tabs -->
+<div class="flex items-center gap-2 mt-4 overflow-x-auto pb-2 no-scrollbar">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 text-primary border border-primary/20 rounded-full text-xs font-medium hover:bg-primary/20 transition-colors whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                        Verified Sources
+                    </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-surface-dark text-text-secondary border border-surface-border rounded-full text-xs font-medium hover:text-white hover:border-text-secondary transition-colors whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px]">article</span>
+                        Reports Only
+                    </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-surface-dark text-text-secondary border border-surface-border rounded-full text-xs font-medium hover:text-white hover:border-text-secondary transition-colors whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px]">translate</span>
+                        English &amp; Spanish
+                    </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-surface-dark text-text-secondary border border-surface-border rounded-full text-xs font-medium hover:text-white hover:border-text-secondary transition-colors whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px]">image</span>
+                        Has Media
+                    </button>
+</div>
+</div>
+<!-- Results List -->
+<div class="flex-1 overflow-y-auto px-6 pb-20">
+<div class="flex items-center justify-between py-3 border-b border-surface-border">
+<span class="text-xs font-bold text-text-secondary uppercase tracking-wider">Results (1,248)</span>
+<div class="flex items-center gap-2">
+<span class="text-xs text-text-secondary">Sort by:</span>
+<select class="bg-transparent border-none text-xs text-white focus:ring-0 p-0 font-medium cursor-pointer">
+<option>Relevance</option>
+<option>Date (Newest)</option>
+<option>Date (Oldest)</option>
+<option>Reliability Score</option>
+</select>
+</div>
+</div>
+<!-- Result Item 1 -->
+<div class="group flex gap-4 py-4 border-b border-surface-border hover:bg-surface-dark/30 -mx-4 px-4 transition-colors cursor-pointer">
+<div class="w-16 h-16 shrink-0 rounded bg-surface-dark overflow-hidden border border-surface-border relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="Abstract finance chart" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAHXWhLow3D6-jPfw6J7Co7Sbep6nyNABJciQ6KnIiPs9SN425YUpBRyRg8MwyiXp0xuWJK-dHArR_XLArliQ2V3MUXw9rCnDVYPxe-lOTV6fkSthh8aLT6I4rHqMx-K2Ym9CkGAE6Y8yPiKoY3_5G1Im-g0D3JNsjYehOMDpoTRkDHPIWEQVjxurgrLZ3gePZvZQ7__9AfhWQlLezKpTRuxiDf7YODFApwIEsdmYDAFEsEBlsegeQ8Qgsg6aS82h-4LOf_1pmAHA');"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-4 mb-1">
+<h3 class="text-white font-semibold text-base truncate pr-2 group-hover:text-primary transition-colors">Global Economic Summit Reaches Consensus on Digital Trade</h3>
+<span class="text-primary font-mono text-xs bg-primary/10 px-1.5 py-0.5 rounded border border-primary/20 whitespace-nowrap">98% Verified</span>
+</div>
+<div class="flex items-center gap-3 text-xs text-text-secondary mb-2">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Oct 24, 2023</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">public</span> Reuters</span>
+<span class="flex items-center gap-1 text-emerald-400"><span class="material-symbols-outlined text-[14px]">trending_up</span> Positive Sentiment</span>
+</div>
+<p class="text-sm text-slate-400 line-clamp-2 leading-relaxed">
+                            Delegates from over 40 nations have agreed on a new framework for digital asset taxation and cross-border data flows. The agreement marks a significant turning point in international trade relations...
+                        </p>
+<div class="flex flex-wrap gap-2 mt-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-[#233648] text-slate-300 border border-[#324d67]">#Economy</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-[#233648] text-slate-300 border border-[#324d67]">#TradeAgreement</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-[#233648] text-slate-300 border border-[#324d67]">#DigitalAssets</span>
+</div>
+</div>
+</div>
+<!-- Result Item 2 -->
+<div class="group flex gap-4 py-4 border-b border-surface-border hover:bg-surface-dark/30 -mx-4 px-4 transition-colors cursor-pointer">
+<div class="w-16 h-16 shrink-0 rounded bg-surface-dark overflow-hidden border border-surface-border flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined text-3xl">article</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-4 mb-1">
+<h3 class="text-white font-semibold text-base truncate pr-2 group-hover:text-primary transition-colors">Semiconductor Supply Chain Analysis: Q3 Report</h3>
+<span class="text-yellow-500 font-mono text-xs bg-yellow-500/10 px-1.5 py-0.5 rounded border border-yellow-500/20 whitespace-nowrap">Pending Review</span>
+</div>
+<div class="flex items-center gap-3 text-xs text-text-secondary mb-2">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Sep 12, 2023</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">business</span> TechCrunch</span>
+<span class="flex items-center gap-1 text-yellow-400"><span class="material-symbols-outlined text-[14px]">remove</span> Neutral Sentiment</span>
+</div>
+<p class="text-sm text-slate-400 line-clamp-2 leading-relaxed">
+                            Supply chain bottlenecks continue to ease, but raw material costs remain volatile. Major manufacturers are looking to diversify sourcing strategies moving into 2024.
+                        </p>
+<div class="flex flex-wrap gap-2 mt-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-[#233648] text-slate-300 border border-[#324d67]">#Technology</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-[#233648] text-slate-300 border border-[#324d67]">#SupplyChain</span>
+</div>
+</div>
+</div>
+<!-- Result Item 3 -->
+<div class="group flex gap-4 py-4 border-b border-surface-border hover:bg-surface-dark/30 -mx-4 px-4 transition-colors cursor-pointer">
+<div class="w-16 h-16 shrink-0 rounded bg-surface-dark overflow-hidden border border-surface-border relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="Satellite view of earth" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAckcTWCUf-Y9e94YShPIPGNwaweF8DDn-TkaOBc5-xVyr2I3xCu3nWBDY5vYX3j9XkduE17UktzDMhxmyKTMVjqHEzaphIh-kQK9luGVHIW-Bw1dtTDH8tTVlmokwq4nqa7K_MVdCVjFvyUAOEAbS8z8fHuoAm9pZXesTDAnNsFEy8kqcg_89WrFp6iKesek59NQXzvbE7hp081sIsr63qSQnS3yTD8TlinSV1V1mkzmXHSzqG0ybenBhBlf0H3l6pbwbii3DE9w');"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-4 mb-1">
+<h3 class="text-white font-semibold text-base truncate pr-2 group-hover:text-primary transition-colors">Satellite Data Confirms Arctic Ice Reduction Rates</h3>
+<span class="text-primary font-mono text-xs bg-primary/10 px-1.5 py-0.5 rounded border border-primary/20 whitespace-nowrap">100% Verified</span>
+</div>
+<div class="flex items-center gap-3 text-xs text-text-secondary mb-2">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Aug 05, 2023</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">science</span> Science Daily</span>
+<span class="flex items-center gap-1 text-rose-400"><span class="material-symbols-outlined text-[14px]">trending_down</span> Negative Sentiment</span>
+</div>
+<p class="text-sm text-slate-400 line-clamp-2 leading-relaxed">
+                            New imaging from the Copernicus Sentinel-2 mission provides definitive proof of accelerated ice shelf disintegration in the northern hemisphere, prompting urgent calls for climate policy updates.
+                        </p>
+<div class="flex flex-wrap gap-2 mt-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-[#233648] text-slate-300 border border-[#324d67]">#ClimateChange</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-[#233648] text-slate-300 border border-[#324d67]">#Environment</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-[#233648] text-slate-300 border border-[#324d67]">#Science</span>
+</div>
+</div>
+</div>
+<!-- Result Item 4 -->
+<div class="group flex gap-4 py-4 border-b border-surface-border hover:bg-surface-dark/30 -mx-4 px-4 transition-colors cursor-pointer">
+<div class="w-16 h-16 shrink-0 rounded bg-surface-dark overflow-hidden border border-surface-border flex items-center justify-center text-text-secondary">
+<span class="material-symbols-outlined text-3xl">podcasts</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-4 mb-1">
+<h3 class="text-white font-semibold text-base truncate pr-2 group-hover:text-primary transition-colors">Podcast: The Future of Urban Mobility</h3>
+<span class="text-primary font-mono text-xs bg-primary/10 px-1.5 py-0.5 rounded border border-primary/20 whitespace-nowrap">Verified Source</span>
+</div>
+<div class="flex items-center gap-3 text-xs text-text-secondary mb-2">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Jul 22, 2023</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">mic</span> City Planning Weekly</span>
+<span class="flex items-center gap-1 text-emerald-400"><span class="material-symbols-outlined text-[14px]">trending_up</span> Positive Sentiment</span>
+</div>
+<p class="text-sm text-slate-400 line-clamp-2 leading-relaxed">
+                            An in-depth discussion with city planners from Tokyo and London about the integration of autonomous vehicles into public transit networks.
+                        </p>
+<div class="flex flex-wrap gap-2 mt-3">
+<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-[#233648] text-slate-300 border border-[#324d67]">#UrbanPlanning</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-[#233648] text-slate-300 border border-[#324d67]">#Transport</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Slider (Fixed at Bottom of Left Panel) -->
+<div class="absolute bottom-0 left-0 right-0 bg-surface-dark/95 backdrop-blur-md border-t border-surface-border p-4 z-10 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.3)]">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-text-secondary uppercase">Timeline Filter</span>
+<div class="flex gap-2 text-xs font-mono text-white">
+<span class="bg-background-dark px-2 py-0.5 rounded border border-surface-border">1990</span>
+<span class="text-text-secondary">-</span>
+<span class="bg-background-dark px-2 py-0.5 rounded border border-surface-border">2023</span>
+</div>
+</div>
+<!-- Timeline Visualization -->
+<div class="relative h-12 w-full flex items-center select-none cursor-crosshair group">
+<!-- Background Track -->
+<div class="absolute w-full h-10 flex gap-[1px] items-end opacity-30">
+<!-- Generating some fake bars for data density -->
+<div class="flex-1 bg-text-secondary h-[20%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[40%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[30%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[25%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[80%] rounded-t-sm"></div> <!-- Peak -->
+<div class="flex-1 bg-text-secondary h-[50%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[30%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[20%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[40%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[30%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[55%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[20%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[40%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[90%] rounded-t-sm"></div> <!-- Peak -->
+<div class="flex-1 bg-text-secondary h-[70%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[50%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[30%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[20%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[35%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-text-secondary h-[10%] rounded-t-sm"></div>
+</div>
+<!-- Selected Range Overlay -->
+<div class="absolute left-[20%] right-[10%] top-0 bottom-0 bg-primary/10 border-x-2 border-primary cursor-move group-hover:bg-primary/20 transition-colors z-10 flex items-center justify-center">
+<div class="w-8 h-1 rounded-full bg-primary/50"></div>
+</div>
+<!-- Scrubbing Handles -->
+<div class="absolute left-[20%] top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-6 bg-white rounded-sm shadow-md cursor-ew-resize flex items-center justify-center z-20">
+<span class="material-symbols-outlined text-slate-900 text-[12px]">drag_handle</span>
+</div>
+<div class="absolute right-[10%] top-1/2 -translate-y-1/2 translate-x-1/2 w-4 h-6 bg-white rounded-sm shadow-md cursor-ew-resize flex items-center justify-center z-20">
+<span class="material-symbols-outlined text-slate-900 text-[12px]">drag_handle</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Deep Filters (1/4 width) -->
+<aside class="w-80 lg:w-96 bg-background-dark border-l border-surface-border flex flex-col shrink-0 overflow-y-auto">
+<div class="p-5 border-b border-surface-border flex items-center justify-between sticky top-0 bg-background-dark z-10">
+<h2 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">tune</span>
+                    Deep Filters
+                </h2>
+<button class="text-xs text-text-secondary hover:text-white transition-colors">Reset All</button>
+</div>
+<div class="p-5 space-y-8">
+<!-- Filter Group: Location -->
+<div class="space-y-3">
+<h3 class="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">Geo-Location</h3>
+<div class="relative h-40 rounded-lg overflow-hidden border border-surface-border mb-3 group">
+<img alt="World map dark theme" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500" data-location="World Map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmD7xkswFakTwqxxiI2w58bVDWIeOXzjvr1_jXPGIqRdHgpuID1w3Zt4HJltZkgjYAys1Vz9LHSMU9rI0GV81jwF7iR8LsEXimr1FtP4AmMB17VxsWZZ176018sW38EnikS4mWW99qFEIRn4_yXqucB9WXv2oyzEUhgoFuXpIMopj-UZ5T4kclZksjHF8xfausCTg6JJebGI7feah0RAQmiOy-COKVXmF4rkK8AM7vIwI6hMqQirZJen9q6oEEeHMDzhQN9m9Vpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark/90 to-transparent p-3 flex flex-col justify-end">
+<div class="flex items-center justify-between">
+<span class="text-white text-sm font-medium">Selected Regions</span>
+<span class="text-xs text-primary bg-primary/10 px-1.5 rounded">3</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer bg-surface-dark px-3 py-1.5 rounded border border-surface-border hover:border-primary/50 transition-colors w-full">
+<input checked="" class="rounded border-slate-600 bg-transparent text-primary focus:ring-offset-background-dark focus:ring-primary" type="checkbox"/>
+<span>North America</span>
+<span class="ml-auto text-xs text-text-secondary">840</span>
+</label>
+<label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer bg-surface-dark px-3 py-1.5 rounded border-surface-border hover:border-primary/50 border transition-colors w-full">
+<input class="rounded border-slate-600 bg-transparent text-primary focus:ring-offset-background-dark focus:ring-primary" type="checkbox"/>
+<span>Europe</span>
+<span class="ml-auto text-xs text-text-secondary">422</span>
+</label>
+<label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer bg-surface-dark px-3 py-1.5 rounded border-surface-border hover:border-primary/50 border transition-colors w-full">
+<input class="rounded border-slate-600 bg-transparent text-primary focus:ring-offset-background-dark focus:ring-primary" type="checkbox"/>
+<span>APAC</span>
+<span class="ml-auto text-xs text-text-secondary">156</span>
+</label>
+</div>
+<button class="text-xs text-primary font-medium hover:underline flex items-center gap-1 mt-1">
+                        View Map Interface <span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</button>
+</div>
+<div class="h-px bg-surface-border"></div>
+<!-- Filter Group: Entity Analysis -->
+<div class="space-y-3">
+<h3 class="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">Entity Type</h3>
+<div class="grid grid-cols-2 gap-2">
+<button class="flex flex-col items-center justify-center gap-2 p-3 rounded-lg bg-surface-dark border border-surface-border hover:border-primary hover:bg-surface-dark/80 transition-all text-center">
+<span class="material-symbols-outlined text-purple-400">corporate_fare</span>
+<span class="text-xs text-slate-300 font-medium">Companies</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 rounded-lg bg-primary/20 border border-primary text-center">
+<span class="material-symbols-outlined text-primary">person</span>
+<span class="text-xs text-white font-medium">Persons</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 rounded-lg bg-surface-dark border border-surface-border hover:border-primary hover:bg-surface-dark/80 transition-all text-center">
+<span class="material-symbols-outlined text-emerald-400">account_balance</span>
+<span class="text-xs text-slate-300 font-medium">Govt.</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 rounded-lg bg-surface-dark border border-surface-border hover:border-primary hover:bg-surface-dark/80 transition-all text-center">
+<span class="material-symbols-outlined text-orange-400">groups</span>
+<span class="text-xs text-slate-300 font-medium">NGOs</span>
+</button>
+</div>
+</div>
+<div class="h-px bg-surface-border"></div>
+<!-- Filter Group: Reliability Tier -->
+<div class="space-y-4">
+<h3 class="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">Source Reliability Tier</h3>
+<div class="space-y-2">
+<div class="flex items-center justify-between text-sm text-slate-300">
+<span>Tier 1 (Verified)</span>
+<span class="text-xs text-text-secondary">85%</span>
+</div>
+<div class="h-2 w-full bg-[#233648] rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 w-[85%] rounded-full"></div>
+</div>
+<div class="flex items-center justify-between text-sm text-slate-300 mt-3">
+<span>Tier 2 (Associated)</span>
+<span class="text-xs text-text-secondary">12%</span>
+</div>
+<div class="h-2 w-full bg-[#233648] rounded-full overflow-hidden">
+<div class="h-full bg-blue-500 w-[12%] rounded-full"></div>
+</div>
+<div class="flex items-center justify-between text-sm text-slate-300 mt-3">
+<span>Tier 3 (Unverified)</span>
+<span class="text-xs text-text-secondary">3%</span>
+</div>
+<div class="h-2 w-full bg-[#233648] rounded-full overflow-hidden">
+<div class="h-full bg-slate-500 w-[3%] rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<input class="rounded border-slate-600 bg-transparent text-primary focus:ring-offset-background-dark focus:ring-primary" id="exclude-tier3" type="checkbox"/>
+<label class="text-xs text-text-secondary cursor-pointer" for="exclude-tier3">Exclude Unverified Sources</label>
+</div>
+</div>
+<div class="h-px bg-surface-border"></div>
+<!-- Filter Group: Topics -->
+<div class="space-y-3 pb-10">
+<h3 class="text-xs font-semibold text-text-secondary uppercase tracking-wider mb-2">Context Tags</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 rounded-md text-xs font-medium bg-[#233648] text-slate-300 border border-surface-border hover:border-primary/50 cursor-pointer">Politics</span>
+<span class="px-2 py-1 rounded-md text-xs font-medium bg-primary/20 text-white border border-primary cursor-pointer">Finance</span>
+<span class="px-2 py-1 rounded-md text-xs font-medium bg-[#233648] text-slate-300 border border-surface-border hover:border-primary/50 cursor-pointer">Cybersecurity</span>
+<span class="px-2 py-1 rounded-md text-xs font-medium bg-[#233648] text-slate-300 border border-surface-border hover:border-primary/50 cursor-pointer">Healthcare</span>
+<span class="px-2 py-1 rounded-md text-xs font-medium bg-[#233648] text-slate-300 border border-surface-border hover:border-primary/50 cursor-pointer">Energy</span>
+<span class="px-2 py-1 rounded-md text-xs font-medium bg-[#233648] text-slate-300 border border-surface-border hover:border-primary/50 cursor-pointer">Environment</span>
+</div>
+</div>
+</div>
+</aside>
+</main>
+</body></html>

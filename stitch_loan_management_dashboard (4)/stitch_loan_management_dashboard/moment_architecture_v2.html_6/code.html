@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Moment — Partner Analytics &amp; B2B Control</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+:root {
+  --ink: #0d0f12;
+  --paper: #f8f5f0;
+  --warm: #1a1614;
+  --surface: #12100e;
+  --surface-hover: #1c1917;
+  --edge: #2a2520;
+  --gold: #c9a84c;
+  --gold-dim: rgba(201,168,76,0.15);
+  --gold2: #e8c97a;
+  --red: #c0392b;
+  --teal: #1a7a6e;
+  --blue: #1e4d8c;
+  --indigo: #4338ca;
+  --indigo-dim: rgba(67, 56, 202, 0.15);
+  --muted: #8a8278;
+  --text: #e8e2d8;
+  --subtext: #b5afa6;
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'Playfair Display', serif;
+  --sans: 'Space Grotesk', sans-serif;
+}
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+  border-left: 1px solid var(--edge);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--edge);
+  border: 1px solid var(--ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+.table-cell-gold { color: var(--gold); }
+.table-cell-muted { color: var(--muted); }
+.table-cell-highlight { background: rgba(201,168,76,0.03); }.font-mono { font-family: var(--mono); }
+.font-serif { font-family: var(--serif); }
+.text-gold { color: var(--gold); }
+.text-subtext { color: var(--subtext); }
+.border-edge { border-color: var(--edge); }
+.bg-surface { background-color: var(--surface); }
+</style>
+</head>
+<body class="antialiased selection:bg-[#c9a84c] selection:text-[#0d0f12]">
+<div class="flex flex-col min-h-screen">
+<header class="border-b border-edge bg-[#0d0f12]/95 backdrop-blur-md sticky top-0 z-50">
+<div class="max-w-[1600px] mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-gradient-to-br from-[#c9a84c] to-[#a08230] rounded-sm flex items-center justify-center text-[#0d0f12] font-serif font-black text-lg">M</div>
+<h1 class="font-serif font-bold text-xl tracking-tight text-[#f8f5f0]">Moment <span class="text-[#c9a84c] font-normal italic">Partners</span></h1>
+</div>
+<nav class="hidden md:flex gap-1 ml-4">
+<a class="px-3 py-2 text-xs font-mono uppercase tracking-widest text-gold border-b border-gold" href="#">Dashboard</a>
+<a class="px-3 py-2 text-xs font-mono uppercase tracking-widest text-[#8a8278] hover:text-[#e8e2d8] transition-colors" href="#">Campaigns</a>
+<a class="px-3 py-2 text-xs font-mono uppercase tracking-widest text-[#8a8278] hover:text-[#e8e2d8] transition-colors" href="#">Audience</a>
+<a class="px-3 py-2 text-xs font-mono uppercase tracking-widest text-[#8a8278] hover:text-[#e8e2d8] transition-colors" href="#">Billing</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex flex-col items-end">
+<span class="font-mono text-[10px] tracking-wider uppercase text-[#c9a84c]">El País Global</span>
+<span class="text-xs text-[#8a8278]">Partner ID: EP-9921</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-[#1a1614] border border-[#2a2520] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#8a8278] text-sm">person</span>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 p-6 max-w-[1600px] mx-auto w-full">
+<div class="flex flex-col gap-6 h-full">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-2">
+<div class="bg-[#12100e] border border-[#2a2520] p-5 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-4xl text-gold">visibility</span>
+</div>
+<p class="font-mono text-[10px] uppercase tracking-widest text-[#8a8278] mb-1">Total Reach (30d)</p>
+<div class="font-serif text-3xl font-bold text-[#f8f5f0] mb-1">2.4M</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-emerald-400 bg-emerald-400/10 px-1 rounded flex items-center">
+<span class="material-symbols-outlined text-[10px] mr-1">trending_up</span> +12%
+            </span>
+<span class="text-[10px] text-[#8a8278]">vs prev. period</span>
+</div>
+</div>
+<div class="bg-[#12100e] border border-[#2a2520] p-5 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-4xl text-indigo-400">verified</span>
+</div>
+<p class="font-mono text-[10px] uppercase tracking-widest text-[#8a8278] mb-1">Avg. Reliability Score</p>
+<div class="font-serif text-3xl font-bold text-[#f8f5f0] mb-1">0.89</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-gold bg-[#c9a84c]/10 px-1 rounded border border-[#c9a84c]/20">Tier 1 Partner</span>
+</div>
+</div>
+<div class="bg-[#12100e] border border-[#2a2520] p-5 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-4xl text-blue-400">ads_click</span>
+</div>
+<p class="font-mono text-[10px] uppercase tracking-widest text-[#8a8278] mb-1">Avg. CTR</p>
+<div class="font-serif text-3xl font-bold text-[#f8f5f0] mb-1">4.2%</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-emerald-400 bg-emerald-400/10 px-1 rounded flex items-center">
+<span class="material-symbols-outlined text-[10px] mr-1">trending_up</span> +0.8%
+            </span>
+<span class="text-[10px] text-[#8a8278]">Industry avg: 2.1%</span>
+</div>
+</div>
+<div class="bg-[#12100e] border border-[#2a2520] p-5 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-4xl text-red-400">account_balance_wallet</span>
+</div>
+<p class="font-mono text-[10px] uppercase tracking-widest text-[#8a8278] mb-1">Ad Revenue share</p>
+<div class="font-serif text-3xl font-bold text-[#f8f5f0] mb-1">$12,450</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-[#8a8278]">Pending payout: </span>
+<span class="text-[10px] text-[#f8f5f0] font-bold">$3,200</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-6 flex-1 min-h-0">
+<div class="lg:w-3/4 flex flex-col bg-[#12100e] border border-[#2a2520] rounded-sm overflow-hidden h-full">
+<div class="px-6 py-4 border-b border-[#2a2520] flex justify-between items-center bg-[#1a1614]/50">
+<div class="flex items-center gap-4">
+<h2 class="font-serif text-lg font-bold text-[#f8f5f0]">Performance &amp; Reliability Index</h2>
+<div class="h-4 w-[1px] bg-[#2a2520]"></div>
+<span class="font-mono text-[10px] text-[#8a8278] uppercase tracking-wider">Live Data · 24h Window</span>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest text-[#8a8278] border border-[#2a2520] hover:text-[#c9a84c] hover:border-[#c9a84c]/50 transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filter
+              </button>
+<button class="flex items-center gap-2 px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest text-[#8a8278] border border-[#2a2520] hover:text-[#c9a84c] hover:border-[#c9a84c]/50 transition-colors">
+<span class="material-symbols-outlined text-sm">download</span> CSV
+              </button>
+</div>
+</div>
+<div class="flex-1 overflow-auto bg-[#12100e]">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#1a1614] sticky top-0 z-10">
+<tr>
+<th class="p-4 font-mono text-[9px] uppercase tracking-widest text-[#8a8278] border-b border-[#2a2520] w-12 text-center">#</th>
+<th class="p-4 font-mono text-[9px] uppercase tracking-widest text-[#8a8278] border-b border-[#2a2520]">Content / Headline</th>
+<th class="p-4 font-mono text-[9px] uppercase tracking-widest text-[#8a8278] border-b border-[#2a2520]">Category</th>
+<th class="p-4 font-mono text-[9px] uppercase tracking-widest text-[#8a8278] border-b border-[#2a2520] text-right">Reach</th>
+<th class="p-4 font-mono text-[9px] uppercase tracking-widest text-[#8a8278] border-b border-[#2a2520] text-center">Score</th>
+<th class="p-4 font-mono text-[9px] uppercase tracking-widest text-[#8a8278] border-b border-[#2a2520] text-right">CTR</th>
+<th class="p-4 font-mono text-[9px] uppercase tracking-widest text-[#8a8278] border-b border-[#2a2520] text-right">Revenue</th>
+<th class="p-4 font-mono text-[9px] uppercase tracking-widest text-[#8a8278] border-b border-[#2a2520] text-center">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#2a2520] font-mono text-xs text-[#b5afa6]">
+<tr class="hover:bg-[#c9a84c]/5 transition-colors group">
+<td class="p-4 text-center text-[#8a8278]">01</td>
+<td class="p-4">
+<div class="flex flex-col gap-1">
+<span class="text-[#e8e2d8] font-medium group-hover:text-[#c9a84c] transition-colors truncate max-w-[280px]">Impacto de la IA en mercados emergentes LATAM</span>
+<span class="text-[10px] text-[#8a8278] flex items-center gap-2">
+<span>ID: 88291</span> • <span>Published: 2h ago</span>
+</span>
+</div>
+</td>
+<td class="p-4"><span class="px-2 py-0.5 border border-[#4338ca]/30 bg-[#4338ca]/10 text-indigo-400 text-[10px] rounded-[1px]">Tech / Biz</span></td>
+<td class="p-4 text-right font-medium text-[#e8e2d8]">124,500</td>
+<td class="p-4 text-center">
+<div class="inline-flex flex-col items-center">
+<span class="text-[#c9a84c] font-bold">0.96</span>
+<span class="text-[9px] text-[#8a8278] uppercase">High</span>
+</div>
+</td>
+<td class="p-4 text-right text-emerald-400">5.8%</td>
+<td class="p-4 text-right text-[#e8e2d8]">$840.00</td>
+<td class="p-4 text-center"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span></td>
+</tr>
+<tr class="hover:bg-[#c9a84c]/5 transition-colors group">
+<td class="p-4 text-center text-[#8a8278]">02</td>
+<td class="p-4">
+<div class="flex flex-col gap-1">
+<span class="text-[#e8e2d8] font-medium group-hover:text-[#c9a84c] transition-colors truncate max-w-[280px]">Crisis energética: Análisis de infraestructura 2025</span>
+<span class="text-[10px] text-[#8a8278] flex items-center gap-2">
+<span>ID: 88244</span> • <span>Published: 5h ago</span>
+</span>
+</div>
+</td>
+<td class="p-4"><span class="px-2 py-0.5 border border-[#1a7a6e]/30 bg-[#1a7a6e]/10 text-[#4ecdc4] text-[10px] rounded-[1px]">Economy</span></td>
+<td class="p-4 text-right font-medium text-[#e8e2d8]">98,200</td>
+<td class="p-4 text-center">
+<div class="inline-flex flex-col items-center">
+<span class="text-[#c9a84c] font-bold">0.92</span>
+<span class="text-[9px] text-[#8a8278] uppercase">High</span>
+</div>
+</td>
+<td class="p-4 text-right">3.2%</td>
+<td class="p-4 text-right text-[#e8e2d8]">$412.50</td>
+<td class="p-4 text-center"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span></td>
+</tr>
+<tr class="hover:bg-[#c9a84c]/5 transition-colors group bg-[#1a1614]/30">
+<td class="p-4 text-center text-[#8a8278]">03</td>
+<td class="p-4">
+<div class="flex flex-col gap-1">
+<span class="text-[#e8e2d8] font-medium group-hover:text-[#c9a84c] transition-colors truncate max-w-[280px]">Sponsored: Nueva plataforma SaaS logística</span>
+<span class="text-[10px] text-[#8a8278] flex items-center gap-2">
+<span class="text-[#c9a84c]">PROMOTED</span> • <span>Published: 12h ago</span>
+</span>
+</div>
+</td>
+<td class="p-4"><span class="px-2 py-0.5 border border-[#c9a84c]/30 bg-[#c9a84c]/10 text-[#c9a84c] text-[10px] rounded-[1px]">Partner Ads</span></td>
+<td class="p-4 text-right font-medium text-[#e8e2d8]">45,000</td>
+<td class="p-4 text-center">
+<div class="inline-flex flex-col items-center">
+<span class="text-[#8a8278]">N/A</span>
+</div>
+</td>
+<td class="p-4 text-right text-emerald-400">1.9%</td>
+<td class="p-4 text-right text-[#e8e2d8] font-bold">$1,200.00</td>
+<td class="p-4 text-center"><span class="w-2 h-2 rounded-full bg-blue-500 inline-block animate-pulse"></span></td>
+</tr>
+<tr class="hover:bg-[#c9a84c]/5 transition-colors group">
+<td class="p-4 text-center text-[#8a8278]">04</td>
+<td class="p-4">
+<div class="flex flex-col gap-1">
+<span class="text-[#e8e2d8] font-medium group-hover:text-[#c9a84c] transition-colors truncate max-w-[280px]">Elecciones regionales: Fact-check preliminar</span>
+<span class="text-[10px] text-[#8a8278] flex items-center gap-2">
+<span>ID: 88102</span> • <span>Published: 1d ago</span>
+</span>
+</div>
+</td>
+<td class="p-4"><span class="px-2 py-0.5 border border-[#c0392b]/30 bg-[#c0392b]/10 text-[#e07060] text-[10px] rounded-[1px]">Politics</span></td>
+<td class="p-4 text-right font-medium text-[#e8e2d8]">210,400</td>
+<td class="p-4 text-center">
+<div class="inline-flex flex-col items-center">
+<span class="text-[#e8c97a]">0.88</span>
+<span class="text-[9px] text-[#8a8278] uppercase">Good</span>
+</div>
+</td>
+<td class="p-4 text-right">4.5%</td>
+<td class="p-4 text-right text-[#e8e2d8]">$950.20</td>
+<td class="p-4 text-center"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span></td>
+</tr>
+<tr class="hover:bg-[#c9a84c]/5 transition-colors group">
+<td class="p-4 text-center text-[#8a8278]">05</td>
+<td class="p-4">
+<div class="flex flex-col gap-1">
+<span class="text-[#e8e2d8] font-medium group-hover:text-[#c9a84c] transition-colors truncate max-w-[280px]">Reporte cultural: Festivales de verano</span>
+<span class="text-[10px] text-[#8a8278] flex items-center gap-2">
+<span>ID: 88099</span> • <span>Published: 1d ago</span>
+</span>
+</div>
+</td>
+<td class="p-4"><span class="px-2 py-0.5 border border-[#1e4d8c]/30 bg-[#1e4d8c]/10 text-[#6faee8] text-[10px] rounded-[1px]">Culture</span></td>
+<td class="p-4 text-right font-medium text-[#e8e2d8]">32,100</td>
+<td class="p-4 text-center">
+<div class="inline-flex flex-col items-center">
+<span class="text-[#b5afa6]">0.75</span>
+<span class="text-[9px] text-[#8a8278] uppercase">Avg</span>
+</div>
+</td>
+<td class="p-4 text-right text-red-400">0.8%</td>
+<td class="p-4 text-right text-[#e8e2d8]">$45.00</td>
+<td class="p-4 text-center"><span class="w-2 h-2 rounded-full bg-gray-500 inline-block"></span></td>
+</tr>
+<tr class="hover:bg-[#c9a84c]/5 transition-colors group">
+<td class="p-4 text-center text-[#8a8278]">06</td>
+<td class="p-4">
+<div class="flex flex-col gap-1">
+<span class="text-[#e8e2d8] font-medium group-hover:text-[#c9a84c] transition-colors truncate max-w-[280px]">Startups Fintech en CDMX: Ranking Q2</span>
+<span class="text-[10px] text-[#8a8278] flex items-center gap-2">
+<span>ID: 87900</span> • <span>Published: 2d ago</span>
+</span>
+</div>
+</td>
+<td class="p-4"><span class="px-2 py-0.5 border border-[#4338ca]/30 bg-[#4338ca]/10 text-indigo-400 text-[10px] rounded-[1px]">Tech / Biz</span></td>
+<td class="p-4 text-right font-medium text-[#e8e2d8]">56,800</td>
+<td class="p-4 text-center">
+<div class="inline-flex flex-col items-center">
+<span class="text-[#c9a84c] font-bold">0.94</span>
+<span class="text-[9px] text-[#8a8278] uppercase">High</span>
+</div>
+</td>
+<td class="p-4 text-right">2.9%</td>
+<td class="p-4 text-right text-[#e8e2d8]">$180.00</td>
+<td class="p-4 text-center"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span></td>
+</tr>
+<tr class="hover:bg-[#c9a84c]/5 transition-colors group">
+<td class="p-4 text-center text-[#8a8278]">07</td>
+<td class="p-4">
+<div class="flex flex-col gap-1">
+<span class="text-[#e8e2d8] font-medium group-hover:text-[#c9a84c] transition-colors truncate max-w-[280px]">Entrevista Exclusiva: CEO de Nubank</span>
+<span class="text-[10px] text-[#8a8278] flex items-center gap-2">
+<span>ID: 87850</span> • <span>Published: 2d ago</span>
+</span>
+</div>
+</td>
+<td class="p-4"><span class="px-2 py-0.5 border border-[#4338ca]/30 bg-[#4338ca]/10 text-indigo-400 text-[10px] rounded-[1px]">Tech / Biz</span></td>
+<td class="p-4 text-right font-medium text-[#e8e2d8]">112,000</td>
+<td class="p-4 text-center">
+<div class="inline-flex flex-col items-center">
+<span class="text-[#c9a84c] font-bold">0.98</span>
+<span class="text-[9px] text-[#8a8278] uppercase">High</span>
+</div>
+</td>
+<td class="p-4 text-right text-emerald-400">6.1%</td>
+<td class="p-4 text-right text-[#e8e2d8]">$540.00</td>
+<td class="p-4 text-center"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span></td>
+</tr>
+<tr class="hover:bg-[#c9a84c]/5 transition-colors group bg-[#1a1614]/30">
+<td class="p-4 text-center text-[#8a8278]">08</td>
+<td class="p-4">
+<div class="flex flex-col gap-1">
+<span class="text-[#e8e2d8] font-medium group-hover:text-[#c9a84c] transition-colors truncate max-w-[280px]">Sponsored: Cursos de IA Generativa</span>
+<span class="text-[10px] text-[#8a8278] flex items-center gap-2">
+<span class="text-[#c9a84c]">PROMOTED</span> • <span>Published: 3d ago</span>
+</span>
+</div>
+</td>
+<td class="p-4"><span class="px-2 py-0.5 border border-[#c9a84c]/30 bg-[#c9a84c]/10 text-[#c9a84c] text-[10px] rounded-[1px]">Partner Ads</span></td>
+<td class="p-4 text-right font-medium text-[#e8e2d8]">22,000</td>
+<td class="p-4 text-center">
+<div class="inline-flex flex-col items-center">
+<span class="text-[#8a8278]">N/A</span>
+</div>
+</td>
+<td class="p-4 text-right">0.5%</td>
+<td class="p-4 text-right text-[#e8e2d8]">$80.00</td>
+<td class="p-4 text-center"><span class="w-2 h-2 rounded-full bg-yellow-600 inline-block" title="Reviewing"></span></td>
+</tr>
+<tr class="hover:bg-[#c9a84c]/5 transition-colors group">
+<td class="p-4 text-center text-[#8a8278]">09</td>
+<td class="p-4">
+<div class="flex flex-col gap-1">
+<span class="text-[#e8e2d8] font-medium group-hover:text-[#c9a84c] transition-colors truncate max-w-[280px]">Sostenibilidad en agricultura: Nuevas normativas</span>
+<span class="text-[10px] text-[#8a8278] flex items-center gap-2">
+<span>ID: 87801</span> • <span>Published: 3d ago</span>
+</span>
+</div>
+</td>
+<td class="p-4"><span class="px-2 py-0.5 border border-[#1a7a6e]/30 bg-[#1a7a6e]/10 text-[#4ecdc4] text-[10px] rounded-[1px]">Environment</span></td>
+<td class="p-4 text-right font-medium text-[#e8e2d8]">88,450</td>
+<td class="p-4 text-center">
+<div class="inline-flex flex-col items-center">
+<span class="text-[#c9a84c] font-bold">0.91</span>
+<span class="text-[9px] text-[#8a8278] uppercase">High</span>
+</div>
+</td>
+<td class="p-4 text-right">2.8%</td>
+<td class="p-4 text-right text-[#e8e2d8]">$210.00</td>
+<td class="p-4 text-center"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-3 border-t border-[#2a2520] bg-[#1a1614] flex justify-between items-center text-xs font-mono text-[#8a8278]">
+<span>Showing 1-9 of 482 active contents</span>
+<div class="flex gap-2">
+<button class="hover:text-gold disabled:opacity-50" disabled="">← Prev</button>
+<span class="text-gold">1</span>
+<button class="hover:text-gold">2</button>
+<button class="hover:text-gold">3</button>
+<span>...</span>
+<button class="hover:text-gold">54</button>
+<button class="hover:text-gold">Next →</button>
+</div>
+</div>
+</div>
+<div class="lg:w-1/4 flex flex-col gap-6">
+<div class="bg-[#12100e] border border-[#c9a84c]/30 rounded-sm p-6 relative overflow-hidden group hover:border-[#c9a84c] transition-colors shadow-lg shadow-[#c9a84c]/5">
+<div class="absolute inset-0 bg-gradient-to-br from-[#c9a84c]/5 to-transparent pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-4">
+<div class="w-10 h-10 rounded-sm bg-[#c9a84c]/10 border border-[#c9a84c]/20 flex items-center justify-center text-gold">
+<span class="material-symbols-outlined">add_link</span>
+</div>
+<div>
+<h3 class="font-serif text-xl font-bold text-[#f8f5f0] mb-1">Upload New Source</h3>
+<p class="text-xs text-[#b5afa6] leading-relaxed">Ingest content via RSS, API, or direct manual entry. Requires Reliability validation.</p>
+</div>
+<button class="mt-2 w-full py-3 bg-[#c9a84c] text-[#0d0f12] font-mono font-bold text-xs uppercase tracking-widest hover:bg-[#e8c97a] transition-colors flex items-center justify-center gap-2">
+<span>Initiate Ingest</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="bg-[#12100e] border border-[#2a2520] rounded-sm p-0 overflow-hidden flex-1 flex flex-col">
+<div class="p-4 bg-[#1a1614] border-b border-[#2a2520]">
+<h4 class="font-mono text-[10px] uppercase tracking-widest text-[#8a8278]">Operational Actions</h4>
+</div>
+<div class="flex-1 overflow-y-auto">
+<button class="w-full text-left p-5 border-b border-[#2a2520] hover:bg-[#1a1614] group transition-colors flex items-start gap-4">
+<span class="material-symbols-outlined text-[#8a8278] group-hover:text-indigo-400 mt-1">tune</span>
+<div>
+<h5 class="font-sans font-bold text-[#e8e2d8] group-hover:text-[#f8f5f0] mb-1">Campaign Settings</h5>
+<p class="text-[11px] text-[#8a8278] leading-tight">Manage targeting, bid adjustments, and creative rotation for ads.</p>
+</div>
+</button>
+<button class="w-full text-left p-5 border-b border-[#2a2520] hover:bg-[#1a1614] group transition-colors flex items-start gap-4">
+<span class="material-symbols-outlined text-[#8a8278] group-hover:text-emerald-400 mt-1">table_view</span>
+<div>
+<h5 class="font-sans font-bold text-[#e8e2d8] group-hover:text-[#f8f5f0] mb-1">Export Data Report</h5>
+<p class="text-[11px] text-[#8a8278] leading-tight">Download comprehensive analytics in CSV/XLS or PDF formats.</p>
+</div>
+</button>
+<button class="w-full text-left p-5 border-b border-[#2a2520] hover:bg-[#1a1614] group transition-colors flex items-start gap-4">
+<span class="material-symbols-outlined text-[#8a8278] group-hover:text-gold mt-1">fact_check</span>
+<div>
+<h5 class="font-sans font-bold text-[#e8e2d8] group-hover:text-[#f8f5f0] mb-1">Verification Queue</h5>
+<p class="text-[11px] text-[#8a8278] leading-tight">3 items pending manual review for reliability scoring.</p>
+<span class="inline-block mt-2 px-2 py-0.5 bg-[#c9a84c]/10 text-[#c9a84c] text-[9px] font-mono border border-[#c9a84c]/20 uppercase tracking-wider rounded-sm">Action Required</span>
+</div>
+</button>
+<button class="w-full text-left p-5 hover:bg-[#1a1614] group transition-colors flex items-start gap-4">
+<span class="material-symbols-outlined text-[#8a8278] group-hover:text-blue-400 mt-1">api</span>
+<div>
+<h5 class="font-sans font-bold text-[#e8e2d8] group-hover:text-[#f8f5f0] mb-1">API Access Tokens</h5>
+<p class="text-[11px] text-[#8a8278] leading-tight">Manage your API keys and webhook endpoints.</p>
+</div>
+</button>
+</div>
+</div>
+<div class="bg-[#12100e] border border-[#2a2520] rounded-sm p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+<span class="font-mono text-[10px] text-[#8a8278] uppercase">System Operational</span>
+</div>
+<span class="font-mono text-[10px] text-[#8a8278]">v2.4.0</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

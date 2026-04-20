@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Moment — Arquitectura &amp; Plan de Desarrollo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+@layer utilities {
+  .font-serif { font-family: 'Playfair Display', serif; }
+  .font-sans { font-family: 'Space Grotesk', sans-serif; }
+  .font-mono { font-family: 'IBM Plex Mono', monospace; }
+  .text-gold { color: #c9a84c; }
+  .bg-gold { background-color: #c9a84c; }
+  .border-gold { border-color: #c9a84c; }
+  .text-ink { color: #0d0f12; }
+  .bg-ink { background-color: #0d0f12; }
+  .bg-surface { background-color: #12100e; }
+  .border-edge { border-color: #2a2520; }
+  .text-muted { color: #8a8278; }
+  .text-subtext { color: #b5afa6; }
+}
+:root {
+  --ink: #0d0f12;
+  --paper: #f8f5f0;
+  --warm: #1a1614;
+  --surface: #12100e;
+  --edge: #2a2520;
+  --gold: #c9a84c;
+  --gold2: #e8c97a;
+  --red: #c0392b;
+  --teal: #1a7a6e;
+  --blue: #1e4d8c;
+  --muted: #8a8278;
+  --text: #e8e2d8;
+  --subtext: #b5afa6;
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'Playfair Display', serif;
+  --sans: 'Space Grotesk', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}.rule { width: 100%; height: 1px; background: var(--edge); margin: 0; }
+.rule-gold { background: linear-gradient(90deg, transparent, var(--gold), transparent); height: 1px; }
+.container { max-width: 1380px; margin: 0 auto; padding: 0 40px; }header {
+  padding: 80px 0 60px;
+  position: relative;
+  border-bottom: 1px solid var(--edge);
+}
+.header-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.header-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+header h1 {
+  font-family: var(--serif);
+  font-size: clamp(52px, 8vw, 96px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -3px;
+  color: var(--paper);
+  margin-bottom: 8px;
+}
+header h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.header-sub {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 20px;
+  text-transform: uppercase;
+}
+.header-meta {
+  display: flex;
+  gap: 32px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.meta-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.meta-value {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+}.tabs-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,15,18,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--edge);
+}
+.tabs {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  padding: 18px 28px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+  position: relative;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--gold); border-bottom-color: var(--gold); }.section { display: none; padding: 64px 0; }
+.section.active { display: block; animation: fadeUp 0.3s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.section-heading {
+  font-family: var(--serif);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--paper);
+  margin-bottom: 8px;
+}
+.section-desc {
+  font-size: 14px;
+  color: var(--subtext);
+  font-family: var(--mono);
+  margin-bottom: 48px;
+  letter-spacing: 0.5px;
+}.card {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  padding: 28px;
+  position: relative;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: rgba(201,168,76,0.3); }
+.card-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--edge);
+}
+.card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--paper);
+}
+.card p {
+  font-size: 13px;
+  color: var(--subtext);
+  line-height: 1.7;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }.tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border-radius: 1px;
+  margin: 2px;
+}
+.tag-gold { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid rgba(201,168,76,0.25); }
+.tag-teal { background: rgba(26,122,110,0.12); color: #4ecdc4; border: 1px solid rgba(78,205,196,0.25); }
+.tag-red { background: rgba(192,57,43,0.12); color: #e07060; border: 1px solid rgba(192,57,43,0.25); }
+.tag-blue { background: rgba(30,77,140,0.12); color: #6faee8; border: 1px solid rgba(111,174,232,0.25); }
+.tag-muted { background: rgba(138,130,120,0.1); color: var(--muted); border: 1px solid var(--edge); }.metric {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  text-align: center;
+}
+.metric-num {
+  font-family: var(--serif);
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.metric-unit {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+.metric-sub {
+  font-size: 12px;
+  color: var(--subtext);
+  margin-top: 4px;
+}.data-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+.data-table th { text-align: left; padding: 12px 16px; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--edge); background: rgba(26,22,20,0.6); }
+.data-table td { padding: 13px 16px; border-bottom: 1px solid rgba(42,37,32,0.5); vertical-align: top; line-height: 1.6; color: var(--subtext); }
+.data-table td:first-child { color: var(--text); font-weight: 500; }
+.data-table tr:hover td { background: rgba(201,168,76,0.03); }.flow-node {
+  padding: 12px 18px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-align: center;
+  transition: border-color 0.2s;
+  cursor: default;
+}
+.flow-node:hover { border-color: var(--gold); color: var(--gold); }
+.flow-node.start { border-color: var(--teal); color: #4ecdc4; background: rgba(26,122,110,0.08); }
+.flow-node.end { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+.flow-node.decision { border-radius: 2px; border-color: #6faee8; color: #6faee8; background: rgba(30,77,140,0.08); transform: rotate(0deg); }
+.flow-node.process { border-color: var(--edge); color: var(--subtext); }
+.flow-node.warn { border-color: #e07060; color: #e07060; background: rgba(192,57,43,0.08); }
+.flow-arrow {
+  text-align: center;
+  font-size: 18px;
+  color: var(--muted);
+  margin: 4px 0;
+  line-height: 1;
+}
+.flow-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin: 2px 0;
+}.uml-wrap { background: var(--surface); border: 1px solid var(--edge); border-radius: 2px; padding: 24px; overflow-x: auto; }
+.uml-wrap svg { min-width: 900px; width: 100%; height: auto; }.timeline { padding-left: 32px; border-left: 1px solid var(--edge); }
+.phase-block { margin-bottom: 48px; position: relative; }
+.phase-block::before {
+  content: '';
+  position: absolute;
+  left: -38px;
+  top: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+}
+.phase-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--paper);
+  margin-bottom: 4px;
+}
+.phase-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.phase-badge {
+  padding: 2px 10px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--gold);
+  border-radius: 1px;
+}
+.task-list { display: flex; flex-direction: column; gap: 8px; }
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--subtext);
+  padding: 10px 14px;
+  background: rgba(26,22,20,0.5);
+  border-left: 2px solid var(--edge);
+}
+.task-item.key { border-left-color: var(--gold); }
+.task-item.new { border-left-color: #4ecdc4; }
+.task-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  flex-shrink: 0;
+  min-width: 20px;
+}.canvas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 12px;
+}
+.canvas-cell {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  padding: 20px;
+}
+.canvas-cell h4 {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--edge);
+}
+.canvas-cell ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.canvas-cell li {
+  font-size: 12px;
+  color: var(--subtext);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+}
+.canvas-cell li::before { content: '—'; color: var(--edge); flex-shrink: 0; font-size: 10px; margin-top: 1px; }.scroll-hint {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-align: right;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}.tree { font-family: var(--mono); font-size: 12px; line-height: 2; }
+.tree .d { color: var(--gold); }
+.tree .f { color: var(--subtext); }
+.tree .c { color: rgba(138,130,120,0.5); font-style: italic; }
+.i1 { padding-left: 20px; }
+.i2 { padding-left: 40px; }
+.i3 { padding-left: 60px; }
+.i4 { padding-left: 80px; }.stack-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.stack-cat {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 140px;
+}
+.stack-items { display: flex; flex-wrap: wrap; gap: 6px; }.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 40px 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--edge); }blockquote {
+  border-left: 3px solid var(--gold);
+  padding: 16px 24px;
+  margin: 24px 0;
+  background: rgba(201,168,76,0.04);
+  font-style: italic;
+  color: var(--subtext);
+  font-size: 14px;
+  line-height: 1.7;
+}@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .canvas-grid { grid-template-columns: 1fr 1fr; }
+  .tab { padding: 14px 16px; font-size: 10px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="header-eyebrow">Documento de arquitectura · v1.0 · 2025</div>
+<h1><em>Moment</em><br/>Architecture</h1>
+<p class="header-sub">Plataforma de inteligencia informativa · Mercado hispanohablante</p>
+<div class="header-meta">
+<div class="meta-item"><span class="meta-label">Modelo</span><span class="meta-value">Media-Tech SaaS</span></div>
+<div class="meta-item"><span class="meta-label">Etapa</span><span class="meta-value">Pre-seed · MVP</span></div>
+<div class="meta-item"><span class="meta-label">Mercado primario</span><span class="meta-value">LATAM Hispano</span></div>
+<div class="meta-item"><span class="meta-label">Horizonte</span><span class="meta-value">4 etapas · 36 meses</span></div>
+<div class="meta-item"><span class="meta-label">Target</span><span class="meta-value">18–55 años</span></div>
+</div>
+</header>
+</div>
+<div class="tabs-wrapper">
+<div class="container">
+<div class="tabs">
+<button class="tab" onclick="show('biz')">Modelo de Negocio</button>
+<button class="tab active" onclick="show('subscription')">Suscripción &amp; Facturación</button>
+<button class="tab" onclick="show('uml')">UML Arquitectura</button>
+<button class="tab" onclick="show('flows')">Diagramas de Flujo</button>
+<button class="tab" onclick="show('tech')">Stack Tecnológico</button>
+<button class="tab" onclick="show('folders')">Estructura</button>
+<button class="tab" onclick="show('phases')">Fases &amp; Roadmap</button>
+<button class="tab" onclick="show('kpis')">KPIs &amp; Finanzas</button>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="section active" id="tab-subscription">
+<div class="section-heading">Gestión de Suscripciones</div>
+<p class="section-desc">Facturación · Niveles de servicio · Gestión de cuenta</p>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+<div class="group relative flex flex-col p-8 bg-surface border border-edge rounded-sm transition-all hover:border-[rgba(138,130,120,0.5)]">
+<div class="mb-6 flex items-center justify-between">
+<h3 class="font-serif text-2xl text-paper">Free</h3>
+<span class="material-symbols-outlined text-muted text-3xl">public</span>
+</div>
+<div class="mb-8">
+<span class="text-4xl font-serif font-bold text-white">$0</span>
+<span class="font-mono text-[10px] uppercase tracking-wider text-muted ml-2">/ PARA SIEMPRE</span>
+</div>
+<p class="text-sm text-subtext leading-relaxed mb-8 flex-grow">
+            Acceso esencial a noticias curadas con publicidad no intrusiva. Ideal para explorar el ecosistema Moment.
+        </p>
+<ul class="space-y-4 mb-8 font-mono text-[11px] text-muted tracking-wide">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-teal-500 text-sm">check</span>
+                Feed curado básico
+            </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-teal-500 text-sm">check</span>
+                Acceso a comunidades
+            </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-teal-500 text-sm">check</span>
+                5 noticias guardadas/mes
+            </li>
+<li class="flex items-center gap-3 opacity-40">
+<span class="material-symbols-outlined text-sm">close</span>
+                Sin publicidad
+            </li>
+</ul>
+<button class="w-full py-3 border border-edge font-mono text-[11px] uppercase tracking-widest text-subtext hover:bg-white/5 transition-colors">
+            Plan Actual
+        </button>
+</div>
+<div class="group relative flex flex-col p-8 bg-[#161b22] border border-blue-900/40 rounded-sm shadow-2xl relative overflow-hidden">
+<div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+<div class="absolute top-4 right-4 bg-gold/10 border border-gold/30 px-3 py-1 rounded-full">
+<span class="font-mono text-[9px] uppercase tracking-widest text-gold font-bold">Popular</span>
+</div>
+<div class="mb-6 flex items-center justify-between mt-2">
+<h3 class="font-serif text-2xl text-white">Premium</h3>
+<span class="material-symbols-outlined text-gold text-3xl">workspace_premium</span>
+</div>
+<div class="mb-8">
+<span class="text-4xl font-serif font-bold text-gold">$4.99</span>
+<span class="font-mono text-[10px] uppercase tracking-wider text-muted ml-2">/ MES</span>
+</div>
+<p class="text-sm text-gray-300 leading-relaxed mb-8 flex-grow">
+            Experiencia sin interrupciones. Acceso a formatos de audio, lectura offline y personalización profunda.
+        </p>
+<ul class="space-y-4 mb-8 font-mono text-[11px] text-gray-400 tracking-wide">
+<li class="flex items-center gap-3 text-gray-200">
+<span class="material-symbols-outlined text-gold text-sm">check</span>
+                Todo en Free +
+            </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gold text-sm">check</span>
+                Sin publicidad
+            </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gold text-sm">check</span>
+                Audio News (TTS Neural)
+            </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gold text-sm">check</span>
+                Unlimited Calendar &amp; Notes
+            </li>
+</ul>
+<button class="w-full py-3 bg-gold text-ink font-mono text-[11px] uppercase tracking-widest font-bold hover:bg-white hover:text-ink transition-all shadow-[0_0_20px_rgba(201,168,76,0.2)]">
+            Mejorar Plan
+        </button>
+</div>
+<div class="group relative flex flex-col p-8 bg-surface border border-edge rounded-sm transition-all hover:border-[rgba(201,168,76,0.3)]">
+<div class="mb-6 flex items-center justify-between">
+<h3 class="font-serif text-2xl text-paper">Premium+</h3>
+<span class="material-symbols-outlined text-teal-500 text-3xl">diamond</span>
+</div>
+<div class="mb-8">
+<span class="text-4xl font-serif font-bold text-white">$12.99</span>
+<span class="font-mono text-[10px] uppercase tracking-wider text-muted ml-2">/ MES</span>
+</div>
+<p class="text-sm text-subtext leading-relaxed mb-8 flex-grow">
+            Para power users y analistas. Informes semanales con IA, Short Videos y acceso anticipado a features.
+        </p>
+<ul class="space-y-4 mb-8 font-mono text-[11px] text-muted tracking-wide">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-teal-500 text-sm">check</span>
+                Todo en Premium +
+            </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-teal-500 text-sm">check</span>
+                Weekly AI Reports (PDF)
+            </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-teal-500 text-sm">check</span>
+                Short Video News
+            </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-teal-500 text-sm">check</span>
+                Soporte Prioritario
+            </li>
+</ul>
+<button class="w-full py-3 border border-edge text-white font-mono text-[11px] uppercase tracking-widest hover:border-teal-500 hover:text-teal-400 transition-colors">
+            Contactar Ventas
+        </button>
+</div>
+</div>
+<div class="border-t border-edge pt-12">
+<div class="flex items-center justify-between mb-8">
+<h4 class="font-serif text-xl text-paper">Billing &amp; Usage</h4>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 px-4 py-2 border border-edge rounded-sm text-muted hover:text-white hover:border-gold transition-colors font-mono text-[10px] uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">download</span> Descargar CSV
+                 </button>
+</div>
+</div>
+<div class="bg-surface border border-edge rounded-sm overflow-hidden">
+<div class="grid grid-cols-12 gap-4 p-4 border-b border-edge bg-[#161412] font-mono text-[10px] uppercase tracking-wider text-muted">
+<div class="col-span-2">Fecha</div>
+<div class="col-span-4">Descripción</div>
+<div class="col-span-2">Estado</div>
+<div class="col-span-2 text-right">Monto</div>
+<div class="col-span-2 text-right">Factura</div>
+</div>
+<div class="grid grid-cols-12 gap-4 p-5 border-b border-edge/50 items-center hover:bg-white/5 transition-colors group">
+<div class="col-span-2 font-mono text-xs text-subtext">Oct 01, 2024</div>
+<div class="col-span-4">
+<div class="text-sm font-medium text-paper">Suscripción Mensual Premium</div>
+<div class="text-xs text-muted mt-1">Periodo: Oct 1 - Oct 31</div>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 bg-teal-900/20 border border-teal-800/50 rounded text-[9px] font-mono uppercase text-teal-400 tracking-wider">
+<span class="w-1 h-1 rounded-full bg-teal-400"></span> Pagado
+                    </span>
+</div>
+<div class="col-span-2 text-right font-mono text-sm text-paper">$4.99</div>
+<div class="col-span-2 text-right">
+<a class="text-xs text-gold underline underline-offset-4 decoration-gold/30 hover:decoration-gold font-mono" href="#">PDF</a>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-4 p-5 border-b border-edge/50 items-center hover:bg-white/5 transition-colors group">
+<div class="col-span-2 font-mono text-xs text-subtext">Sep 01, 2024</div>
+<div class="col-span-4">
+<div class="text-sm font-medium text-paper">Suscripción Mensual Premium</div>
+<div class="text-xs text-muted mt-1">Periodo: Sep 1 - Sep 30</div>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 bg-teal-900/20 border border-teal-800/50 rounded text-[9px] font-mono uppercase text-teal-400 tracking-wider">
+<span class="w-1 h-1 rounded-full bg-teal-400"></span> Pagado
+                    </span>
+</div>
+<div class="col-span-2 text-right font-mono text-sm text-paper">$4.99</div>
+<div class="col-span-2 text-right">
+<a class="text-xs text-gold underline underline-offset-4 decoration-gold/30 hover:decoration-gold font-mono" href="#">PDF</a>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-4 p-5 items-center hover:bg-white/5 transition-colors group">
+<div class="col-span-2 font-mono text-xs text-subtext">Ago 15, 2024</div>
+<div class="col-span-4">
+<div class="text-sm font-medium text-paper">Crédito Promocional (Referido)</div>
+<div class="text-xs text-muted mt-1">Usuario: @alice_dev</div>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 bg-blue-900/20 border border-blue-800/50 rounded text-[9px] font-mono uppercase text-blue-400 tracking-wider">
+<span class="w-1 h-1 rounded-full bg-blue-400"></span> Crédito
+                    </span>
+</div>
+<div class="col-span-2 text-right font-mono text-sm text-green-400">+$4.99</div>
+<div class="col-span-2 text-right">
+<span class="text-xs text-muted font-mono">—</span>
+</div>
+</div>
+</div>
+<div class="mt-8 flex gap-8 items-start">
+<div class="flex-1 p-6 bg-[#161412] border border-edge rounded-sm">
+<h5 class="font-mono text-[10px] uppercase tracking-widest text-muted mb-4">Uso de API (Quota)</h5>
+<div class="flex items-end justify-between mb-2">
+<span class="text-2xl font-serif text-paper">8,450</span>
+<span class="text-xs font-mono text-subtext">de 10,000 reqs</span>
+</div>
+<div class="w-full h-1 bg-edge rounded-full overflow-hidden">
+<div class="h-full bg-gold w-[84%]"></div>
+</div>
+</div>
+<div class="flex-1 p-6 bg-[#161412] border border-edge rounded-sm">
+<h5 class="font-mono text-[10px] uppercase tracking-widest text-muted mb-4">Próximo Cobro</h5>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-muted">calendar_month</span>
+<div>
+<div class="text-lg font-serif text-paper">Nov 01, 2024</div>
+<div class="text-xs font-mono text-subtext">Visa terminada en •••• 4242</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="tab-biz">
+<div class="section-heading">Modelo de Negocio</div>
+<p class="section-desc">Análisis completo · Canvas · Segmentos · Propuesta de valor</p>
+<blockquote>
+    Moment es el filtro inteligente de la era de la sobreinformación: una plataforma que selecciona, valida, personaliza y entrega contenido informativo de alta calidad en múltiples formatos — construyendo el hábito de informarse bien en los hispanohablantes.
+  </blockquote>
+<div class="grid-4" style="margin-bottom:48px;">
+<div class="metric"><div class="metric-num">500M+</div><div class="metric-unit">Mercado potencial</div><div class="metric-sub">Hispanohablantes globales</div></div>
+<div class="metric"><div class="metric-num">4</div><div class="metric-unit">Etapas de expansión</div><div class="metric-sub">LATAM → Europa → NA</div></div>
+<div class="metric"><div class="metric-num">6+</div><div class="metric-unit">Fuentes de ingreso</div><div class="metric-sub">Mixto: ads + suscripción + B2B</div></div>
+<div class="metric"><div class="metric-num">18-55</div><div class="metric-unit">Rango etario</div><div class="metric-sub">3 segmentos diferenciados</div></div>
+</div>
+<div class="divider">Segmentos de usuario</div>
+<div class="grid-3" style="margin-bottom:40px;">
+<div class="card">
+<div class="card-label">Segmento A</div>
+<h3>Exploradores 18–25</h3>
+<p>Jóvenes estudiantes y aficionados. Buscan tendencias, noticias rápidas y contenido que respalde sus intereses culturales y digitales. Alta adopción móvil, sensibles al precio, motivados por la comunidad.</p>
+<div style="margin-top:14px;">
+<span class="tag tag-teal">Freemium</span>
+<span class="tag tag-muted">Mobile-first</span>
+<span class="tag tag-muted">Comunidades</span>
+</div>
+</div>
+<div class="card">
+<div class="card-label">Segmento B — Core</div>
+<h3>Profesionales 25–35</h3>
+<p>Adultos con intención de nutrir su área laboral o personal. Valoran la precisión, el ahorro de tiempo y la curaduría temática. Dispuestos a pagar por calidad. Motor principal de conversión a Premium.</p>
+<div style="margin-top:14px;">
+<span class="tag tag-gold">Premium</span>
+<span class="tag tag-blue">API Access</span>
+<span class="tag tag-muted">Newsletters</span>
+</div>
+</div>
+<div class="card">
+<div class="card-label">Segmento C</div>
+<h3>Desarrolladores 35–55</h3>
+<p>Personas con hábito consolidado de lectura e informarse. Buscan profundidad, fuentes fiables y contexto histórico. Alta retención, prescriptores naturales dentro de su comunidad profesional.</p>
+<div style="margin-top:14px;">
+<span class="tag tag-gold">Premium+</span>
+<span class="tag tag-muted">Referidos</span>
+<span class="tag tag-muted">Deep Reads</span>
+</div>
+</div>
+</div>
+<div class="divider">Business Model Canvas</div>
+<div class="scroll-hint">← scroll horizontal en móvil</div>
+<div style="overflow-x:auto; margin-bottom:40px;">
+<div class="canvas-grid" style="min-width:900px;">
+<div class="canvas-cell" style="grid-column:1; grid-row:1/3;">
+<h4>Socios Clave</h4>
+<ul>
+<li>Medios de comunicación regionales y globales (Reuters, BBC, El País, etc.)</li>
+<li>Universidades y centros de investigación (validación)</li>
+<li>Google News API / NewsAPI / Bing News</li>
+<li>Redes de CDN (Cloudflare)</li>
+<li>Plataformas de IA (OpenAI / Anthropic / HuggingFace)</li>
+<li>Inversores ángel y fondos seed LATAM</li>
+<li>Influencers y creadores de contenido</li>
+<li>Agencias de publicidad programática</li>
+</ul>
+</div>
+<div class="canvas-cell" style="grid-column:2; grid-row:1;">
+<h4>Actividades Clave</h4>
+<ul>
+<li>Curación y validación algorítmica de noticias</li>
+<li>Desarrollo del motor de recomendación personalizado</li>
+<li>Conversión de contenido (texto→audio→video)</li>
+<li>Gestión de comunidades temáticas</li>
+<li>Moderación y fact-checking automático</li>
+<li>Expansión de partnerships con medios</li>
+<li>Análisis de datos de usuario</li>
+</ul>
+</div>
+<div class="canvas-cell" style="grid-column:3; grid-row:1/3; border-color: rgba(201,168,76,0.3);">
+<h4>Propuesta de Valor</h4>
+<ul>
+<li><strong style="color:var(--text)">Filtro inteligente</strong> contra desinformación</li>
+<li>Personalización profunda por interés, no solo por engagement</li>
+<li>Múltiples formatos: texto, audio, video short</li>
+<li>Fuentes verificadas y rankeadas por fiabilidad</li>
+<li>Comunidades de nicho alrededor de temas</li>
+<li>Recorrido informativo: de noticia a contexto</li>
+<li>Experiencia libre de clickbait y contenido psicológico manipulador</li>
+<li>Modo estudio/hobbie: lecturas profundas</li>
+<li><strong style="color:var(--gold)">📅 Calendario:</strong> guardar noticias destacadas por fecha</li>
+<li><strong style="color:var(--gold)">📝 Notas:</strong> anotaciones personales ligadas a artículos</li>
+<li><strong style="color:var(--gold)">📋 Informes:</strong> digest semanal generado por AI</li>
+<li><strong style="color:var(--gold)">📂 Scrapbook:</strong> colecciones temáticas propias</li>
+</ul>
+</div>
+<div class="canvas-cell" style="grid-column:4; grid-row:1;">
+<h4>Relación con Clientes</h4>
+<ul>
+<li>Onboarding de intereses (quiz inicial)</li>
+<li>Personalización continua via ML</li>
+<li>Notificaciones inteligentes (no spam)</li>
+<li>Comunidades de usuarios</li>
+<li>Soporte en-app y FAQ</li>
+<li>Newsletter curado por segmento</li>
+<li>Programa de referidos gamificado</li>
+</ul>
+</div>
+<div class="canvas-cell" style="grid-column:5; grid-row:1/3;">
+<h4>Segmentos de Clientes</h4>
+<ul>
+<li><strong style="color:var(--text)">B2C:</strong> Usuarios 18–55</li>
+<li>Estudiantes universitarios</li>
+<li>Profesionales independientes</li>
+<li>Entusiastas de hobbies específicos</li>
+<li><strong style="color:var(--text)">B2B:</strong></li>
+<li>Medios de comunicación (partners)</li>
+<li>Empresas que quieren llegar a lectores informados</li>
+<li>Instituciones educativas</li>
+<li>Desarrolladores (API)</li>
+</ul>
+</div>
+<div class="canvas-cell" style="grid-column:2; grid-row:2;">
+<h4>Recursos Clave</h4>
+<ul>
+<li>Motor de IA / algoritmo de recomendación</li>
+<li>Base de datos de fuentes verificadas</li>
+<li>Infraestructura cloud escalable</li>
+<li>Equipo editorial + data science</li>
+<li>Contratos con medios partners</li>
+<li>Marca y comunidad</li>
+</ul>
+</div>
+<div class="canvas-cell" style="grid-column:4; grid-row:2;">
+<h4>Canales</h4>
+<ul>
+<li>App móvil (iOS / Android)</li>
+<li>Web Progressive App</li>
+<li>Newsletter semanal</li>
+<li>Medios partners (tráfico cruzado)</li>
+<li>Redes sociales propias</li>
+<li>Programa de afiliados</li>
+<li>ASO + SEO</li>
+</ul>
+</div>
+<div class="canvas-cell" style="grid-column:1/3;">
+<h4>Estructura de Costos</h4>
+<ul>
+<li>Infraestructura cloud (AWS/GCP): ~$800–2,000/mes (escalable)</li>
+<li>APIs IA (OpenAI/Deepgram/ElevenLabs TTS): ~$300–600/mes</li>
+<li>APIs de noticias (NewsAPI, GNews): ~$100–400/mes</li>
+<li>Equipo técnico (2–3 devs): principal costo variable</li>
+<li>Marketing de adquisición: 30% del presupuesto operativo</li>
+<li>Legal / compliance de medios: ~$200/mes</li>
+</ul>
+</div>
+<div class="canvas-cell" style="grid-column:3/6;">
+<h4>Fuentes de Ingresos</h4>
+<ul style="display:grid; grid-template-columns:1fr 1fr; gap:4px;">
+<li><strong style="color:var(--gold)">Free + Ads</strong> — publicidad programática contextual</li>
+<li><strong style="color:var(--gold)">Premium ($4–8/mes)</strong> — sin ads, formatos extra</li>
+<li><strong style="color:var(--gold)">Premium+ ($12–18/mes)</strong> — acceso profundo + AI chat</li>
+<li><strong style="color:var(--gold)">B2B Medios</strong> — distribución patrocinada y visibilidad</li>
+<li><strong style="color:var(--gold)">API de filtrado</strong> — licencias a terceros ($99–499/mes)</li>
+<li><strong style="color:var(--gold)">Afiliados</strong> — comisión por referidos convertidos</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="divider">Análisis competitivo</div>
+<div style="overflow-x:auto; margin-bottom:40px;">
+<table class="data-table">
+<thead>
+<tr>
+<th>Plataforma</th>
+<th>Personalización</th>
+<th>Verificación</th>
+<th>Formatos</th>
+<th>Comunidad</th>
+<th>Sin Clickbait</th>
+<th>Moment vs.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google News</td>
+<td><span class="tag tag-muted">Media</span></td>
+<td><span class="tag tag-muted">Media</span></td>
+<td><span class="tag tag-muted">Solo texto</span></td>
+<td><span class="tag tag-red">No</span></td>
+<td><span class="tag tag-red">No</span></td>
+<td>Moment agrega comunidad, audio y verificación</td>
+</tr>
+<tr>
+<td>Flipboard</td>
+<td><span class="tag tag-teal">Alta</span></td>
+<td><span class="tag tag-red">Baja</span></td>
+<td><span class="tag tag-muted">Texto/Visual</span></td>
+<td><span class="tag tag-muted">Limitada</span></td>
+<td><span class="tag tag-red">No</span></td>
+<td>Moment verifica y añade audio/video</td>
+</tr>
+<tr>
+<td>Twitter/X</td>
+<td><span class="tag tag-muted">Media</span></td>
+<td><span class="tag tag-red">Muy baja</span></td>
+<td><span class="tag tag-teal">Múltiple</span></td>
+<td><span class="tag tag-teal">Alta</span></td>
+<td><span class="tag tag-red">No</span></td>
+<td>Moment es estructurado y libre de ruido</td>
+</tr>
+<tr>
+<td>Pocket / Readwise</td>
+<td><span class="tag tag-muted">Manual</span></td>
+<td><span class="tag tag-red">No</span></td>
+<td><span class="tag tag-muted">Texto</span></td>
+<td><span class="tag tag-red">No</span></td>
+<td><span class="tag tag-teal">Sí</span></td>
+<td>Moment automatiza + comunidad + audio</td>
+</tr>
+<tr>
+<td style="color:var(--gold); font-weight:700;">Moment ★</td>
+<td><span class="tag tag-gold">Muy alta (AI)</span></td>
+<td><span class="tag tag-gold">Alta</span></td>
+<td><span class="tag tag-gold">Texto+Audio+Video</span></td>
+<td><span class="tag tag-gold">Nativa</span></td>
+<td><span class="tag tag-gold">Core feature</span></td>
+<td style="color:var(--gold);">Propuesta única en mercado hispano</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="section" id="tab-uml">
+<div class="section-heading">Arquitectura Hexagonal</div>
+<p class="section-desc">Domain-Driven · Ports &amp; Adapters · Microservicios escalables</p>
+<div class="uml-wrap">
+<svg viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="gGold" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#c9a84c"></stop>
+<stop offset="100%" style="stop-color:#e8c97a"></stop>
+</linearGradient>
+<linearGradient id="gTeal" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#1a7a6e"></stop>
+<stop offset="100%" style="stop-color:#4ecdc4"></stop>
+</linearGradient>
+<marker id="arr" markerHeight="8" markerWidth="8" orient="auto" refX="6" refY="3">
+<path d="M0,0 L8,3 L0,6 Z" fill="#c9a84c" opacity="0.7"></path>
+</marker>
+<marker id="arrT" markerHeight="8" markerWidth="8" orient="auto" refX="6" refY="3">
+<path d="M0,0 L8,3 L0,6 Z" fill="#4ecdc4" opacity="0.7"></path>
+</marker>
+<marker id="arrB" markerHeight="8" markerWidth="8" orient="auto" refX="6" refY="3">
+<path d="M0,0 L8,3 L0,6 Z" fill="#6faee8" opacity="0.7"></path>
+</marker>
+<filter id="glow">
+<feGaussianBlur result="b" stdDeviation="3"></feGaussianBlur>
+<feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+</filter>
+</defs>
+<polygon fill="none" points="600,30 1070,290 1070,610 600,870 130,610 130,290" stroke="#2a2520" stroke-width="1.5"></polygon>
+<polygon fill="none" points="600,110 980,320 980,580 600,790 220,580 220,320" stroke="#2a2520" stroke-width="1"></polygon>
+<polygon fill="rgba(18,16,14,0.95)" filter="url(#glow)" points="600,200 900,370 900,530 600,700 300,530 300,370" stroke="url(#gGold)" stroke-width="2"></polygon>
+<polygon fill="rgba(201,168,76,0.04)" points="600,230 870,385 870,515 600,670 330,515 330,385" stroke="rgba(201,168,76,0.15)" stroke-dasharray="5 3" stroke-width="1"></polygon>
+<text fill="#c9a84c" font-family="IBM Plex Mono" font-size="10" letter-spacing="3" text-anchor="middle" x="600" y="270">DOMAIN CORE</text>
+<rect fill="#12100e" height="100" rx="2" stroke="#c9a84c" stroke-width="1.5" width="180" x="470" y="285"></rect>
+<rect fill="rgba(201,168,76,0.15)" height="22" rx="2" width="180" x="470" y="285"></rect>
+<text fill="#e8c97a" font-family="IBM Plex Mono" font-size="10" font-weight="700" text-anchor="middle" x="560" y="301">«Entity» Article</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="480" y="320">id, title, content</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="480" y="333">source: Source</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="480" y="346">reliability_score: float</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="480" y="359">formats: Format[]</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="480" y="372">categories: Topic[]</text>
+<rect fill="#12100e" height="95" rx="2" stroke="#c9a84c" stroke-width="1.5" width="180" x="470" y="400"></rect>
+<rect fill="rgba(201,168,76,0.15)" height="22" rx="2" width="180" x="470" y="400"></rect>
+<text fill="#e8c97a" font-family="IBM Plex Mono" font-size="10" font-weight="700" text-anchor="middle" x="560" y="416">«Entity» UserProfile</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="480" y="436">id, preferences: Topic[]</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="480" y="449">subscription: Tier</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="480" y="462">calendar: CalendarEntry[]</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="480" y="475">notes: UserNote[]</text>
+<rect fill="#12100e" height="90" rx="2" stroke="#c9a84c" stroke-width="1.5" width="165" x="340" y="520"></rect>
+<rect fill="rgba(201,168,76,0.15)" height="22" rx="2" width="165" x="340" y="520"></rect>
+<text fill="#e8c97a" font-family="IBM Plex Mono" font-size="10" font-weight="700" text-anchor="middle" x="423" y="536">«Entity» CalEntry</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="350" y="557">article_id, user_id</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="350" y="570">saved_date: Date</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="350" y="583">label: Tag</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="350" y="596">note: string?</text>
+<rect fill="#12100e" height="90" rx="2" stroke="#c9a84c" stroke-width="1.5" width="160" x="520" y="520"></rect>
+<rect fill="rgba(201,168,76,0.15)" height="22" rx="2" width="160" x="520" y="520"></rect>
+<text fill="#e8c97a" font-family="IBM Plex Mono" font-size="10" font-weight="700" text-anchor="middle" x="600" y="536">«Entity» UserNote</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="530" y="557">id, user_id</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="530" y="570">article_id?: UUID</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="530" y="583">content: Markdown</text>
+<text fill="#b5afa6" font-family="IBM Plex Mono" font-size="8.5" x="530" y="596">tags: string[]</text>
+<rect fill="#0d0f12" height="32" rx="2" stroke="#c9a84c" stroke-dasharray="4 2" stroke-width="1" width="155" x="340" y="242"></rect>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" text-anchor="middle" x="418" y="254">«port»</text>
+<text fill="#c9a84c" font-family="IBM Plex Mono" font-size="8.5" text-anchor="middle" x="418" y="268">IContentRepository</text>
+<rect fill="#0d0f12" height="32" rx="2" stroke="#c9a84c" stroke-dasharray="4 2" stroke-width="1" width="180" x="510" y="242"></rect>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" text-anchor="middle" x="600" y="254">«port»</text>
+<text fill="#c9a84c" font-family="IBM Plex Mono" font-size="8.5" text-anchor="middle" x="600" y="268">IRecommendationEngine</text>
+<rect fill="#0d0f12" height="32" rx="2" stroke="#c9a84c" stroke-dasharray="4 2" stroke-width="1" width="145" x="705" y="242"></rect>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" text-anchor="middle" x="778" y="254">«port»</text>
+<text fill="#c9a84c" font-family="IBM Plex Mono" font-size="8.5" text-anchor="middle" x="778" y="268">IMediaConverter</text>
+<rect fill="#0d0f12" height="32" rx="2" stroke="#c9a84c" stroke-dasharray="4 2" stroke-width="1" width="155" x="648" y="558"></rect>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" text-anchor="middle" x="726" y="570">«port»</text>
+<text fill="#c9a84c" font-family="IBM Plex Mono" font-size="8.5" text-anchor="middle" x="726" y="584">INotificationSender</text>
+<rect fill="#0d0f12" height="32" rx="2" stroke="#c9a84c" stroke-dasharray="4 2" stroke-width="1" width="145" x="393" y="558"></rect>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" text-anchor="middle" x="466" y="570">«port»</text>
+<text fill="#c9a84c" font-family="IBM Plex Mono" font-size="8.5" text-anchor="middle" x="466" y="584">IFactChecker</text>
+<rect fill="#12100e" height="68" rx="2" stroke="#4ecdc4" stroke-width="1.5" width="168" x="238" y="330"></rect>
+<rect fill="rgba(78,205,196,0.1)" height="20" rx="2" width="168" x="238" y="330"></rect>
+<text fill="#4ecdc4" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" text-anchor="middle" x="322" y="344">«UseCase»</text>
+<text fill="#e8e2d8" font-family="IBM Plex Mono" font-size="9.5" text-anchor="middle" x="322" y="358">IngestNews</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8" x="248" y="375">fetchFromSources()</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8" x="248" y="388">validateAndScore()</text>
+<rect fill="#12100e" height="68" rx="2" stroke="#4ecdc4" stroke-width="1.5" width="168" x="238" y="415"></rect>
+<rect fill="rgba(78,205,196,0.1)" height="20" rx="2" width="168" x="238" y="415"></rect>
+<text fill="#4ecdc4" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" text-anchor="middle" x="322" y="429">«UseCase»</text>
+<text fill="#e8e2d8" font-family="IBM Plex Mono" font-size="9.5" text-anchor="middle" x="322" y="443">PersonalizeFeed</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8" x="248" y="460">buildFeed(userId)</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8" x="248" y="473">updatePreferences()</text>
+<rect fill="#12100e" height="68" rx="2" stroke="#4ecdc4" stroke-width="1.5" width="168" x="793" y="330"></rect>
+<rect fill="rgba(78,205,196,0.1)" height="20" rx="2" width="168" x="793" y="330"></rect>
+<text fill="#4ecdc4" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" text-anchor="middle" x="877" y="344">«UseCase»</text>
+<text fill="#e8e2d8" font-family="IBM Plex Mono" font-size="9.5" text-anchor="middle" x="877" y="358">GenerateMedia</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8" x="803" y="375">toAudio(articleId)</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8" x="803" y="388">toShortVideo()</text>
+<rect fill="#12100e" height="68" rx="2" stroke="#4ecdc4" stroke-width="1.5" width="168" x="793" y="415"></rect>
+<rect fill="rgba(78,205,196,0.1)" height="20" rx="2" width="168" x="793" y="415"></rect>
+<text fill="#4ecdc4" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" text-anchor="middle" x="877" y="429">«UseCase»</text>
+<text fill="#e8e2d8" font-family="IBM Plex Mono" font-size="9.5" text-anchor="middle" x="877" y="443">ManageCommunity</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8" x="803" y="460">createRoom(topicId)</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8" x="803" y="473">moderateContent()</text>
+<rect fill="#12100e" height="55" rx="2" stroke="#4ecdc4" stroke-width="1.5" width="168" x="793" y="500"></rect>
+<rect fill="rgba(78,205,196,0.1)" height="20" rx="2" width="168" x="793" y="500"></rect>
+<text fill="#4ecdc4" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" text-anchor="middle" x="877" y="514">«UseCase»</text>
+<text fill="#e8e2d8" font-family="IBM Plex Mono" font-size="9.5" text-anchor="middle" x="877" y="528">Monetization</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8" x="803" y="545">serveAd(userId) / billing()</text>
+<rect fill="#12100e" height="70" rx="2" stroke="#6faee8" stroke-width="1.5" width="148" x="32" y="258"></rect>
+<rect fill="rgba(111,174,232,0.12)" height="20" rx="2" width="148" x="32" y="258"></rect>
+<text fill="#6faee8" font-family="IBM Plex Mono" font-size="10" font-weight="700" text-anchor="middle" x="106" y="273">Mobile App</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="42" y="292">React Native / Expo</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="42" y="306">iOS + Android</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="42" y="320">Offline-first</text>
+<rect fill="#12100e" height="70" rx="2" stroke="#6faee8" stroke-width="1.5" width="148" x="32" y="345"></rect>
+<rect fill="rgba(111,174,232,0.12)" height="20" rx="2" width="148" x="32" y="345"></rect>
+<text fill="#6faee8" font-family="IBM Plex Mono" font-size="10" font-weight="700" text-anchor="middle" x="106" y="360">Web PWA</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="42" y="379">Next.js 14</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="42" y="393">SSR + Edge</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="42" y="407">SEO optimized</text>
+<rect fill="#12100e" height="70" rx="2" stroke="#6faee8" stroke-width="1.5" width="148" x="32" y="432"></rect>
+<rect fill="rgba(111,174,232,0.12)" height="20" rx="2" width="148" x="32" y="432"></rect>
+<text fill="#6faee8" font-family="IBM Plex Mono" font-size="10" font-weight="700" text-anchor="middle" x="106" y="447">API Gateway</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="42" y="466">REST + GraphQL</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="42" y="480">Rate limiting</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="42" y="494">Auth / JWT</text>
+<rect fill="#12100e" height="55" rx="2" stroke="#6faee8" stroke-dasharray="4 2" stroke-width="1" width="148" x="32" y="519"></rect>
+<text fill="#6faee8" font-family="IBM Plex Mono" font-size="10" font-weight="700" text-anchor="middle" x="106" y="538">Cron / Workers</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="42" y="555">Scheduled ingest</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="42" y="568">Feed refresh</text>
+<rect fill="#12100e" height="85" rx="2" stroke="#4ecdc4" stroke-width="1.5" width="148" x="1020" y="258"></rect>
+<rect fill="rgba(78,205,196,0.12)" height="20" rx="2" width="148" x="1020" y="258"></rect>
+<text fill="#4ecdc4" font-family="IBM Plex Mono" font-size="10" font-weight="700" text-anchor="middle" x="1094" y="273">PostgreSQL</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="1030" y="292">articles, users, topics</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="1030" y="305">communities</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="1030" y="318">calendar_entries</text>
+<text fill="#c9a84c" font-family="IBM Plex Mono" font-size="8.5" x="1030" y="331">user_notes, scrapbooks</text>
+<rect fill="#12100e" height="70" rx="2" stroke="#4ecdc4" stroke-width="1.5" width="148" x="1020" y="345"></rect>
+<rect fill="rgba(78,205,196,0.12)" height="20" rx="2" width="148" x="1020" y="345"></rect>
+<text fill="#4ecdc4" font-family="IBM Plex Mono" font-size="10" font-weight="700" text-anchor="middle" x="1094" y="360">AI Services</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="1030" y="379">OpenAI GPT-4o</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="1030" y="393">Deepgram TTS</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="1030" y="407">HuggingFace NLP</text>
+<rect fill="#12100e" height="70" rx="2" stroke="#4ecdc4" stroke-width="1.5" width="148" x="1020" y="432"></rect>
+<rect fill="rgba(78,205,196,0.12)" height="20" rx="2" width="148" x="1020" y="432"></rect>
+<text fill="#4ecdc4" font-family="IBM Plex Mono" font-size="10" font-weight="700" text-anchor="middle" x="1094" y="447">News Sources</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="1030" y="466">NewsAPI / GNews</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="1030" y="480">RSS feeds</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="1030" y="494">Partner APIs</text>
+<rect fill="#12100e" height="55" rx="2" stroke="#4ecdc4" stroke-dasharray="4 2" stroke-width="1" width="148" x="1020" y="519"></rect>
+<text fill="#4ecdc4" font-family="IBM Plex Mono" font-size="10" font-weight="700" text-anchor="middle" x="1094" y="538">Redis + CDN</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="1030" y="555">Cache + Queue</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="8.5" x="1030" y="568">Media delivery</text>
+<line marker-end="url(#arrB)" stroke="#6faee8" stroke-opacity="0.5" stroke-width="1" x1="180" x2="238" y1="295" y2="360"></line>
+<line marker-end="url(#arrB)" stroke="#6faee8" stroke-opacity="0.5" stroke-width="1" x1="180" x2="238" y1="385" y2="385"></line>
+<line marker-end="url(#arrB)" stroke="#6faee8" stroke-opacity="0.5" stroke-width="1" x1="180" x2="238" y1="467" y2="450"></line>
+<line marker-end="url(#arr)" stroke="#c9a84c" stroke-dasharray="5 3" stroke-opacity="0.5" stroke-width="0.8" x1="406" x2="470" y1="362" y2="340"></line>
+<line marker-end="url(#arr)" stroke="#c9a84c" stroke-dasharray="5 3" stroke-opacity="0.5" stroke-width="0.8" x1="406" x2="470" y1="450" y2="450"></line>
+<line marker-end="url(#arr)" stroke="#c9a84c" stroke-dasharray="5 3" stroke-opacity="0.5" stroke-width="0.8" x1="793" x2="650" y1="365" y2="340"></line>
+<line marker-end="url(#arr)" stroke="#c9a84c" stroke-dasharray="5 3" stroke-opacity="0.5" stroke-width="0.8" x1="793" x2="650" y1="450" y2="450"></line>
+<line marker-end="url(#arrT)" stroke="#4ecdc4" stroke-opacity="0.5" stroke-width="1" x1="961" x2="1020" y1="295" y2="295"></line>
+<line marker-end="url(#arrT)" stroke="#4ecdc4" stroke-opacity="0.5" stroke-width="1" x1="961" x2="1020" y1="385" y2="385"></line>
+<line marker-end="url(#arrT)" stroke="#4ecdc4" stroke-opacity="0.5" stroke-width="1" x1="961" x2="1020" y1="467" y2="467"></line>
+<line marker-end="url(#arrT)" stroke="#4ecdc4" stroke-opacity="0.5" stroke-width="1" x1="961" x2="1020" y1="547" y2="547"></line>
+<rect fill="rgba(111,174,232,0.07)" height="22" rx="1" stroke="rgba(111,174,232,0.2)" stroke-width="1" width="174" x="18" y="220"></rect>
+<text fill="#6faee8" font-family="IBM Plex Mono" font-size="9" letter-spacing="2" text-anchor="middle" x="105" y="235">DRIVING ADAPTERS</text>
+<rect fill="rgba(78,205,196,0.07)" height="22" rx="1" stroke="rgba(78,205,196,0.2)" stroke-width="1" width="174" x="1008" y="220"></rect>
+<text fill="#4ecdc4" font-family="IBM Plex Mono" font-size="9" letter-spacing="2" text-anchor="middle" x="1095" y="235">DRIVEN ADAPTERS</text>
+<text fill="#4ecdc4" font-family="IBM Plex Mono" font-size="9" letter-spacing="1" opacity="0.6" x="287" y="600">APPLICATION LAYER</text>
+<rect fill="rgba(26,122,110,0.06)" height="44" rx="2" stroke="rgba(78,205,196,0.2)" stroke-width="1" width="340" x="430" y="730"></rect>
+<text fill="#4ecdc4" font-family="IBM Plex Mono" font-size="10" font-weight="600" text-anchor="middle" x="600" y="749">Recommendation Engine (Python · FastAPI)</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="9" text-anchor="middle" x="600" y="766">Collaborative Filtering · Content-based · Hybrid ML model</text>
+<rect fill="rgba(201,168,76,0.04)" height="38" rx="2" stroke="rgba(201,168,76,0.15)" stroke-width="1" width="340" x="430" y="790"></rect>
+<text fill="#c9a84c" font-family="IBM Plex Mono" font-size="10" font-weight="600" text-anchor="middle" x="600" y="808">Message Queue (Redis / BullMQ)</text>
+<text fill="#8a8278" font-family="IBM Plex Mono" font-size="9" text-anchor="middle" x="600" y="822">News ingest · Media conversion · Push notifications</text>
+</svg>
+</div>
+<div class="divider">Descripción de Capas</div>
+<div class="grid-2" style="margin-top:0;">
+<div class="card">
+<div class="card-label">Domain Core</div>
+<h3>Núcleo de Dominio</h3>
+<p>Lógica de negocio pura. Sin dependencias. Entidades: Article, UserProfile, Source, Community, Topic, ReliabilityScore. Servicios de dominio: ScoringPolicy, ContentCurationPolicy. Puertos: interfaces abstractas.</p>
+</div>
+<div class="card">
+<div class="card-label">Application Layer</div>
+<h3>Casos de Uso</h3>
+<p>IngestNews, PersonalizeFeed, GenerateMedia (audio/video), ManageCommunity, HandleRecommendation, ProcessSubscription, ServeAds, FactCheck. Cada caso de uso es independiente y testeable.</p>
+</div>
+<div class="card">
+<div class="card-label">Driving Adapters</div>
+<h3>Interfaces de Entrada</h3>
+<p>React Native App, Next.js Web PWA, REST/GraphQL API Gateway (autenticación JWT), Cron jobs de ingesta programada, Webhooks de partners.</p>
+</div>
+<div class="card">
+<div class="card-label">Driven Adapters</div>
+<h3>Infraestructura</h3>
+<p>PostgreSQL (datos), Redis (cache/queue), AI Services (OpenAI GPT-4o + Deepgram TTS + HuggingFace), News APIs (NewsAPI/GNews/RSS), CDN Cloudflare, Firebase Push Notifications.</p>
+</div>
+</div>
+</div>
+<div class="section" id="tab-flows">
+<div class="section-heading">Diagramas de Flujo del Sistema</div>
+<p class="section-desc">15 flujos completos · Modelo de negocio · Arquitectura · Nuevas features</p>
+<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:40px;">
+<button class="fgroup-btn active" onclick="showGroup('g-core')">⚙ Core Sistema</button>
+<button class="fgroup-btn" onclick="showGroup('g-user')">👤 Experiencia Usuario</button>
+<button class="fgroup-btn" onclick="showGroup('g-content')">📰 Contenido &amp; Media</button>
+<button class="fgroup-btn" onclick="showGroup('g-calendar')">📅 Calendario &amp; Notas</button>
+<button class="fgroup-btn" onclick="showGroup('g-biz')">💰 Negocio &amp; Partners</button>
+</div>
+<style>
+  .fgroup-btn {
+    padding:8px 18px; font-family:var(--mono); font-size:11px; letter-spacing:1px;
+    border:1px solid var(--edge); background:transparent; color:var(--muted);
+    cursor:pointer; border-radius:2px; transition:all .2s;
+  }
+  .fgroup-btn:hover { border-color:var(--gold); color:var(--gold); }
+  .fgroup-btn.active { background:var(--gold); color:var(--ink); border-color:var(--gold); font-weight:700; }
+  .flow-group { display:none; }
+  .flow-group.active { display:block; }
+  .flow-section-title {
+    font-family:var(--serif); font-size:20px; font-weight:700;
+    color:var(--paper); margin:0 0 6px; letter-spacing:-0.5px;
+  }
+  .flow-section-sub {
+    font-family:var(--mono); font-size:10px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--muted); margin-bottom:24px;
+  }
+  .flow-col { display:flex; flex-direction:column; gap:6px; }
+  .flow-branch { display:flex; gap:8px; justify-content:center; align-items:flex-start; }
+  .flow-branch-item { flex:1; display:flex; flex-direction:column; gap:4px; align-items:center; }.fn { padding:10px 14px; background:var(--surface); border:1px solid var(--edge);
+        border-radius:2px; font-family:var(--mono); font-size:11px; text-align:center;
+        color:var(--subtext); transition:border-color .2s; }
+  .fn:hover { border-color:rgba(201,168,76,0.4); }
+  .fn.start { border-color:#4ecdc4; color:#4ecdc4; background:rgba(78,205,196,0.06); }
+  .fn.end   { border-color:var(--gold); color:var(--gold); background:rgba(201,168,76,0.06); }
+  .fn.dec   { border-color:#6faee8; color:#6faee8; background:rgba(111,174,232,0.06); }
+  .fn.warn  { border-color:#e07060; color:#e07060; background:rgba(224,112,96,0.06); }
+  .fn.ai    { border-color:#a78bfa; color:#a78bfa; background:rgba(167,139,250,0.06); }
+  .fn.db    { border-color:#34d399; color:#34d399; background:rgba(52,211,153,0.06); }
+  .fn.notif { border-color:#fbbf24; color:#fbbf24; background:rgba(251,191,36,0.06); }
+  .fn.sm    { font-size:10px; padding:8px 10px; }
+  .farr { text-align:center; font-size:16px; color:var(--muted); margin:2px 0; }
+  .flbl { font-family:var(--mono); font-size:9px; letter-spacing:1.5px; text-transform:uppercase;
+          color:var(--muted); text-align:center; }
+  .flow-card { background:var(--surface); border:1px solid var(--edge); border-radius:2px; padding:24px; }
+  .flow-card-title { font-family:var(--mono); font-size:9px; letter-spacing:3px; text-transform:uppercase;
+                     color:var(--gold); margin-bottom:10px; }
+  .flow-card h3 { font-family:var(--serif); font-size:17px; font-weight:700; color:var(--paper); margin-bottom:16px; }
+  </style>
+<div class="flow-group active" id="g-core">
+<div class="flow-section-title">Core del Sistema</div>
+<div class="flow-section-sub">Flujos de infraestructura · Ingesta · Procesamiento · Scoring</div>
+<div class="grid-3" style="gap:24px; align-items:start;">
+<div class="flow-card">
+<div class="flow-card-title">Flujo 01</div>
+<h3>Ingesta de Noticias</h3>
+<div class="flow-col">
+<div class="fn start">⚙ Cron Job (c/15 min)</div>
+<div class="farr">↓</div>
+<div class="fn">Fetch → NewsAPI / GNews / RSS / Partners</div>
+<div class="farr">↓</div>
+<div class="fn">Normalización de campos (título, fecha, fuente)</div>
+<div class="farr">↓</div>
+<div class="fn">Hash fingerprint (deduplicación)</div>
+<div class="farr">↓</div>
+<div class="fn dec">¿Artículo ya existe en DB?</div>
+<div class="flow-branch">
+<div class="flow-branch-item"><div class="flbl">SÍ</div><div class="fn warn sm">Descartar silencioso</div></div>
+<div class="flow-branch-item"><div class="flbl">NO</div><div class="fn sm">Continuar pipeline</div></div>
+</div>
+<div class="farr">↓</div>
+<div class="fn dec">¿Fuente en whitelist verificada?</div>
+<div class="flow-branch">
+<div class="flow-branch-item"><div class="flbl">SÍ</div><div class="fn sm">Score base +0.5</div></div>
+<div class="flow-branch-item"><div class="flbl">NO</div><div class="fn warn sm">Cola revisión manual</div></div>
+</div>
+<div class="farr">↓</div>
+<div class="fn ai">🤖 NLP: Extracción topics + entidades</div>
+<div class="farr">↓</div>
+<div class="fn ai">🤖 GPT-4o mini: Reliability Score (0–1.0)</div>
+<div class="farr">↓</div>
+<div class="fn dec">¿Score ≥ 0.6?</div>
+<div class="flow-branch">
+<div class="flow-branch-item"><div class="flbl">SÍ</div><div class="fn end sm">✓ Publicar feeds</div></div>
+<div class="flow-branch-item"><div class="flbl">NO</div><div class="fn warn sm">Marcar low-quality</div></div>
+</div>
+<div class="farr">↓</div>
+<div class="fn db">💾 INSERT articles (PostgreSQL)</div>
+<div class="farr">↓</div>
+<div class="fn ai">🤖 Generar embedding (pgvector)</div>
+<div class="farr">↓</div>
+<div class="fn notif">📬 Enqueue → media conversion job</div>
+<div class="farr">↓</div>
+<div class="fn end">✅ Artículo listo en sistema</div>
+</div>
+</div>
+<div class="flow-card">
+<div class="flow-card-title">Flujo 02</div>
+<h3>Reliability Scoring</h3>
+<div class="flow-col">
+<div class="fn start">📄 Artículo recibido</div>
+<div class="farr">↓</div>
+<div class="fn">Verificar dominio fuente (whitelist tier 1-3)</div>
+<div class="farr">↓</div>
+<div class="fn ai">🤖 Análisis de sesgo lingüístico (NLP)</div>
+<div class="farr">↓</div>
+<div class="fn ai">🤖 Detección de clickbait (modelo clasificador)</div>
+<div class="farr">↓</div>
+<div class="fn ai">🤖 Cross-reference: misma noticia en otras fuentes</div>
+<div class="farr">↓</div>
+<div class="fn">Calcular score compuesto:</div>
+<div class="fn sm" style="text-align:left; padding-left:16px;">• Fuente: 40%<br/>• Corroboración: 30%<br/>• Sesgo: 20%<br/>• Clickbait: 10%</div>
+<div class="farr">↓</div>
+<div class="fn dec">Tier de confianza</div>
+<div class="flow-branch">
+<div class="flow-branch-item"><div class="flbl">≥0.8</div><div class="fn end sm">🏅 Premium verified</div></div>
+<div class="flow-branch-item"><div class="flbl">0.6–0.8</div><div class="fn sm">✓ Standard</div></div>
+<div class="flow-branch-item"><div class="flbl">&lt;0.6</div><div class="fn warn sm">⚠ Low quality</div></div>
+</div>
+<div class="farr">↓</div>
+<div class="fn db">💾 Guardar score + tier en article</div>
+<div class="farr">↓</div>
+<div class="fn notif">Badge de confiabilidad visible en UI</div>
+<div class="farr">↓</div>
+<div class="fn end">✅ Score aplicado</div>
+</div>
+</div>
+<div class="flow-card">
+<div class="flow-card-title">Flujo 03</div>
+<h3>Motor de Recomendación</h3>
+<div class="flow-col">
+<div class="fn start">👤 Request feed (userId)</div>
+<div class="farr">↓</div>
+<div class="fn dec">¿Cache Redis válido (&lt;10 min)?</div>
+<div class="flow-branch">
+<div class="flow-branch-item"><div class="flbl">SÍ</div><div class="fn end sm">⚡ Serve cache</div></div>
+<div class="flow-branch-item"><div class="flbl">NO</div><div class="fn sm">Recalcular feed</div></div>
+</div>
+<div class="farr">↓</div>
+<div class="fn">Cargar user_vector (intereses + historial)</div>
+<div class="farr">↓</div>
+<div class="fn ai">🤖 Content-based: cosine similarity (pgvector)</div>
+<div class="farr">↓</div>
+<div class="fn ai">🤖 Collaborative: usuarios con perfil similar</div>
+<div class="farr">↓</div>
+<div class="fn ai">🤖 Hybrid ranker: combinar scores</div>
+<div class="farr">↓</div>
+<div class="fn">Filtros de diversidad (no repetir topics)</div>
+<div class="farr">↓</div>
+<div class="fn">Aplicar freshness boost (noticias &lt;4h)</div>
+<div class="farr">↓</div>
+<div class="fn dec">¿Tier del usuario?</div>
+<div class="flow-branch">
+<div class="flow-branch-item"><div class="flbl">FREE</div><div class="fn warn sm">Insertar ad slot</div></div>
+<div class="flow-branch-item"><div class="flbl">PREMIUM</div><div class="fn sm">Feed puro</div></div>
+</div>
+<div class="farr">↓</div>
+<div class="fn db">💾 Guardar en Redis (TTL: 10 min)</div>
+<div class="farr">↓</div>
+<div class="fn end">✅ Feed personalizado entregado</div>
+<div class="farr">↓</div>
+<div class="fn">Track: impresiones, clicks, tiempo lectura</div>
+<div class="farr">↓</div>
+<div class="fn ai">🔄 Actualizar user_vector (async)</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flow-group" id="g-user">
+<div class="flow-section-title">Experiencia de Usuario</div>
+<div class="flow-section-sub">Onboarding · Feed · Búsqueda · Perfil · Suscripción</div>
+<div class="grid-3" style="gap:24px; align-items:start;">
+<div class="flow-card">
+<div class="flow-card-title">Flujo 07</div>
+<h3>Onboarding Completo</h3>
+<div class="flow-col">
+<div class="fn start">📲 App abierta por primera vez</div>
+<div class="farr">↓</div>
+<div class="fn">Splash screen + elevator pitch</div>
+<div class="farr">↓</div>
+<div class="fn dec">¿Registro o Social Login?</div>
+<div class="flow-branch">
+<div class="flow-branch-item"><div class="flbl">Email</div><div class="fn sm">Email + password</div></div>
+<div class="flow-branch-item"><div class="flbl">Google</div><div class="fn sm">OAuth Google</div></div>
+<div class="flow-branch-item"><div class="flbl">Apple</div><div class="fn sm">Sign in Apple</div></div>
+</div>
+<div class="farr">↓</div>
+<div class="fn">Verificación email (si aplica)</div>
+<div class="farr">↓</div>
+<div class="fn">Quiz: edad + profesión + intereses</div>
+<div class="farr">↓</div>
+<div class="fn">Selección de ≥5 topics (72 disponibles)</div>
+<div class="farr">↓</div>
+<div class="fn">Preferencia de formato: texto / audio / video</div>
+<div class="farr">↓</div>
+<div class="fn">Horario de notificaciones</div>
+<div class="farr">↓</div>
+<div class="fn ai">🤖 Generar UserProfile vector inicial</div>
+<div class="farr">↓</div>
+<div class="fn">Primer feed personalizado (pre-cargado)</div>
+<div class="farr">↓</div>
+<div class="fn dec">¿Mostrar trial Premium?</div>
+<div class="flow-branch">
+<div class="flow-branch-item"><div class="flbl">Acepta</div><div class="fn end sm">14 días gratis</div></div>
+<div class="flow-branch-item"><div class="flbl">Rechaza</div><div class="fn end sm">Free tier activo</div></div>
+</div>
+<div class="farr">↓</div>
+<div class="fn end">🎉 App lista — Home Screen</div>
+</div>
+</div>
+<div class="flow-card">
+<div class="flow-card-title">Flujo 10</div>
+<h3>Upgrade a Premium</h3>
+<div class="flow-col">
+<div class="fn start">🔒 Usuario toca contenido Premium</div>
+<div class="farr">↓</div>
+<div class="fn">Paywall modal: comparación Free vs Premium</div>
+<div class="farr">↓</div>
+<div class="fn dec">¿Elige plan?</div>
+<div class="flow-branch">
+<div class="flow-branch-item"><div class="flbl">Premium $4.99</div><div class="fn sm">Mensual</div></div>
+<div class="flow-branch-item"><div class="flbl">Premium+ $9.99</div><div class="fn sm">Mensual</div></div>
+<div class="flow-branch-item"><div class="flbl">Anual</div><div class="fn end sm">-30% descuento</div></div>
+</div>
+<div class="farr">↓</div>
+<div class="fn">Stripe Checkout (nativo en app)</div>
+<div class="farr">↓</div>
+<div class="fn dec">¿Pago exitoso?</div>
+<div class="flow-branch">
+<div class="flow-branch-item"><div class="flbl">SÍ</div><div class="fn end sm">Unlock Premium</div></div>
+<div class="flow-branch-item"><div class="flbl">NO</div><div class="fn warn sm">Retry / error msg</div></div>
+</div>
+<div class="farr">↓</div>
+<div class="fn">Webhook Stripe → actualizar tier en DB</div>
+<div class="farr">↓</div>
+<div class="fn notif">📧 Email bienvenida Premium</div>
+<div class="farr">↓</div>
+<div class="fn">Feed Premium activo (sin ads)</div>
+<div class="farr">↓</div>
+<div class="fn end">✅ MRR actualizado</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function showGroup(id) {
+    document.querySelectorAll('.flow-group').forEach(g => g.classList.remove('active'));
+    document.querySelectorAll('.fgroup-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+  </script>
+</div>
+</div>
+<div class="section" id="tab-tech">
+<div class="section-heading">Stack Tecnológico</div>
+<p class="section-desc">Tecnologías estables, económicas y escalables · Selección justificada</p>
+<div class="grid-2" style="margin-bottom:40px;">
+<div class="card">
+<div class="card-label">Criterios de selección</div>
+<h3>Por qué este stack</h3>
+<p>Se priorizaron tecnologías con amplia comunidad open-source, bajo costo de entrada, capacidad de escalar horizontalmente y alta compatibilidad entre sí. Ninguna pieza requiere licencias enterprise para el MVP.</p>
+</div>
+<div class="card">
+<div class="card-label">Modelo de despliegue</div>
+<h3>Cloud-native desde el inicio</h3>
+<p>Contenedores Docker en Railway/Render para MVP (bajo costo), migración a AWS/GCP en Etapa 2 cuando el MRR justifique la inversión. CDN Cloudflare desde el día 1 (plan free es suficiente para comenzar).</p>
+</div>
+</div>
+<div class="card" style="padding:0; overflow:hidden; margin-bottom:32px;">
+<div style="overflow-x:auto;">
+<table class="data-table">
+<thead>
+<tr>
+<th>Capa</th><th>Tecnología</th><th>Justificación</th><th>Costo estimado</th><th>Alternativa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend Mobile</td>
+<td><span class="tag tag-blue">React Native + Expo</span></td>
+<td>Un codebase iOS + Android. Expo simplifica distribución. Comunidad masiva.</td>
+<td>Gratis</td>
+<td>Flutter</td>
+</tr>
+<tr>
+<td>Frontend Web</td>
+<td><span class="tag tag-blue">Next.js 14 (App Router)</span></td>
+<td>SSR para SEO (noticias requieren indexación). Edge functions. Vercel deploy trivial.</td>
+<td>~$0–20/mes</td>
+<td>Nuxt.js</td>
+</tr>
+<tr>
+<td>Backend API</td>
+<td><span class="tag tag-teal">Node.js + Fastify</span></td>
+<td>Más rápido que Express. TypeScript nativo. Ideal para APIs de alta concurrencia.</td>
+<td>Infra: ~$20–50/mes</td>
+<td>Go Fiber</td>
+</tr>
+<tr>
+<td>Base de Datos</td>
+<td><span class="tag tag-gold">PostgreSQL + pgvector</span></td>
+<td>pgvector permite embeddings para recomendación sin vector DB externa. Supabase como BaaS inicial.</td>
+<td>~$0–25/mes (Supabase free)</td>
+<td>MongoDB</td>
+</tr>
+<tr>
+<td>Pagos</td>
+<td><span class="tag tag-muted">Stripe</span></td>
+<td>Suscripciones recurrentes. Soporte LATAM. SDK maduro.</td>
+<td>2.9% + $0.30 por txn</td>
+<td>Lemonsqueezy</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="section" id="tab-folders">
+<div class="section-heading">Estructura del Proyecto</div>
+<p class="section-desc">Monorepo · Arquitectura hexagonal · Clean code</p>
+<div class="grid-2" style="gap:20px; align-items:start;">
+<div class="card" style="grid-column:1/-1;">
+<div class="card-label">Raíz del monorepo</div>
+<div class="tree">
+<div><span class="d">moment-platform/</span></div>
+<div class="i1"><span class="f">package.json</span> <span class="c"># workspace root (pnpm workspaces)</span></div>
+<div class="i1"><span class="f">docker-compose.yml</span></div>
+<div class="i1"><span class="f">.env.example</span></div>
+<div class="i1"><span class="f">turbo.json</span> <span class="c"># Turborepo build orchestration</span></div>
+<div class="i1"><span class="d">apps/</span></div>
+<div class="i2"><span class="d">mobile/</span> <span class="c"># React Native + Expo</span></div>
+<div class="i2"><span class="d">web/</span> <span class="c"># Next.js 14</span></div>
+<div class="i2"><span class="d">api/</span> <span class="c"># Fastify backend (hexagonal)</span></div>
+<div class="i1"><span class="d">infra/</span></div>
+<div class="i2"><span class="d">terraform/</span> <span class="c"># IaC para producción</span></div>
+<div class="i2"><span class="d">docker/</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="tab-phases">
+<div class="section-heading">Fases de Desarrollo</div>
+<p class="section-desc">4 etapas de producto · Roadmap técnico detallado</p>
+<div class="timeline">
+<div class="phase-block">
+<div class="phase-title">Etapa 1 — MVP: El Filtro</div>
+<div class="phase-meta">
+<span class="phase-badge">Semanas 1–12</span>
+<span>Objetivo: 1,000 usuarios activos · Validación del producto</span>
+</div>
+<div class="grid-3" style="margin-bottom:20px;">
+<div class="card" style="padding:20px;">
+<div class="card-label">Sprint 1–2 · Infraestructura</div>
+<div class="task-list">
+<div class="task-item key"><span class="task-num">01</span>Monorepo setup (pnpm + Turborepo)</div>
+<div class="task-item key"><span class="task-num">02</span>Supabase: tablas core (articles, sources, users, topics)</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="tab-kpis">
+<div class="section-heading">KPIs &amp; Proyecciones Financieras</div>
+<p class="section-desc">Métricas de producto · Modelo de ingresos · Break-even</p>
+<blockquote>North Star Metric: <strong style="color:var(--gold)">Minutos de lectura calificada por usuario activo por semana</strong> — combina retención, engagement y calidad del contenido en una sola métrica.</blockquote>
+<div class="divider">KPIs por etapa</div>
+<div style="overflow-x:auto; margin-bottom:40px;">
+<table class="data-table">
+<thead>
+<tr>
+<th>Métrica</th>
+<th>MVP (3 meses)</th>
+<th>Etapa 2 (9 meses)</th>
+<th>Etapa 3 (18 meses)</th>
+<th>Etapa 4 (36 meses)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>MAU (usuarios activos/mes)</td><td>1,000</td><td>10,000</td><td>100,000</td><td>500,000+</td></tr>
+<tr><td>DAU/MAU ratio</td><td>&gt;25%</td><td>&gt;35%</td><td>&gt;40%</td><td>&gt;45%</td></tr>
+<tr><td>Tasa conversión Free→Premium</td><td>2–3%</td><td>4–6%</td><td>6–8%</td><td>8–12%</td></tr>
+<tr><td>MRR (ingresos recurrentes)</td><td>$200–500</td><td>$4,000–8,000</td><td>$40,000–80,000</td><td>$200,000+</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<script>
+function show(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body></html>
